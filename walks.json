@@ -985,6 +985,13 @@
     "id": 1465,
     "note": "Finish here, in what's thought to be London's oldest wine bar, founded in 1890 and still run by the Gordon family. Drink in the candlelit cellar or out on the terrace by Embankment Gardens."
    }
+  ],
+  "further": [
+   {
+    "name": "The Farting Lamp, Carting Lane",
+    "id": 14,
+    "note": "Two minutes from Gordon's, beside the Savoy, stands a Victorian-style lamp said to have burned gas from the sewers below. The one there today is a replica."
+   }
   ]
  },
  {
@@ -1393,5 +1400,948 @@
    "from": "11-15",
    "to": "01-06"
   }
+ },
+ {
+  "id": "mayfair",
+  "title": "Mayfair: spies, Beatles and garden squares",
+  "tag": "Cabbie's walks",
+  "series": "Cabbie's walks",
+  "meta": "About 2 hours · 9 stops",
+  "color": "#6B2E5F",
+  "isNew": true,
+  "intro": "Mayfair takes its name from a rowdy spring fair once held in the lanes of Shepherd Market. This loop takes in a KGB letter box, the roof where the Beatles played their last concert, the homes of Handel, Hendrix and Audrey Hepburn, and two of London's grandest squares, then ends with a pint back in Shepherd Market at Ye Grapes.",
+  "stops": [
+   {
+    "name": "Shepherd Market",
+    "lat": 51.50659,
+    "lng": -0.14654,
+    "id": 1266,
+    "note": "The May Fair that gave Mayfair its name was held on this ground from 1686 until it was shut down in 1764 for being too rowdy. Edward Shepherd built the little market and its lanes from 1735, and it still feels like a village tucked in behind Piccadilly."
+   },
+   {
+    "name": "The Spy Lamp Post, Audley Square",
+    "lat": 51.507232,
+    "lng": -0.150706,
+    "id": 37,
+    "note": "In the Cold War, Soviet agents used this ordinary-looking lamp post as a 'dead letter box', leaving messages behind the little door at its base, with a chalk mark on the post to show something was waiting. British intelligence is said to have learned about it only after the KGB officer Oleg Gordievsky was smuggled out of Moscow in 1985."
+   },
+   {
+    "name": "Audrey Hepburn's flat, 65 South Audley Street",
+    "lat": 51.50874,
+    "lng": -0.1517,
+    "id": 677,
+    "note": "Audrey Hepburn lived in a flat at No. 65 with her mother from about 1949 to 1954, the years she went from West End chorus girl to Hollywood star. English Heritage put the plaque up in October 2025, in line with the older plaque to the florist Constance Spry next door at No. 64."
+   },
+   {
+    "name": "Grosvenor Square",
+    "lat": 51.51139,
+    "lng": -0.15139,
+    "id": 1502,
+    "note": "Once nicknamed 'Eisenhower Platz': John Adams, the first American minister to Britain, lived at No. 9 from 1785, Eisenhower set up his wartime headquarters at No. 20, and the US Embassy stood on the west side until 2018. The garden reopened in July 2026 after a £25 million makeover, keeping the Roosevelt statue, the Eagle Squadrons memorial and the 9/11 memorial garden to the 67 British victims."
+   },
+   {
+    "name": "Handel & Hendrix House, Brook Street",
+    "lat": 51.512922,
+    "lng": -0.146362,
+    "id": 68,
+    "note": "Handel lived at No. 25 from 1723 until his death in 1759 and wrote Messiah here; Jimi Hendrix rented the top-floor flat next door at No. 23 from July 1968 to March 1969, so their two blue plaques sit side by side. The museum is open Wednesday to Sunday, 10am to 5pm, and one ticket covers both homes."
+   },
+   {
+    "name": "Savile Row and the Beatles' rooftop",
+    "lat": 51.510456,
+    "lng": -0.13962,
+    "id": 83,
+    "note": "On 30 January 1969 the Beatles, with Billy Preston on keyboards, played their last public concert on the roof of Apple's headquarters at No. 3, for about 42 minutes, until police from West End Central, the station at the end of the street, made them stop. The rest of the row still belongs to the tailors: Henry Poole & Co, at No. 15, says it cut the first dinner jacket for the future Edward VII in 1865."
+   },
+   {
+    "name": "Bond Street: the 'Allies' bench and Sotheby's",
+    "lat": 51.5101,
+    "lng": -0.1422,
+    "id": 537,
+    "note": "On New Bond Street, between Clifford Street and Grafton Street, Churchill and Roosevelt share a bronze bench: Lawrence Holofcener's 'Allies', unveiled in 1995 to mark 50 years of peace, with room between them for a photo. Just north at Nos. 34–35, look up at Sotheby's door for an ancient Egyptian head of the lion goddess Sekhmet, often called London's oldest outdoor sculpture; it has been there since the auction house moved in in 1917."
+   },
+   {
+    "name": "Berkeley Square",
+    "lat": 51.50972,
+    "lng": -0.14583,
+    "id": 1501,
+    "note": "The giant plane trees were planted in 1789 and are among the oldest in central London, and the square gave its name to the wartime song 'A Nightingale Sang in Berkeley Square', written in 1939. In Georgian days Gunter's tea shop on the east side was famous for its ices, which waiters carried out to customers under the trees."
+   },
+   {
+    "name": "Ye Grapes, Shepherd Market",
+    "lat": 51.50666,
+    "lng": -0.1463,
+    "id": 1267,
+    "note": "Finish back in Shepherd Market with a pint at Ye Grapes. There has been a coffee house or pub on this spot since 1742, the present building dates from 1882, and on warm evenings drinkers spill out into the lane."
+   }
+  ],
+  "further": [
+   {
+    "name": "Florence Nightingale plaque, 10 South Street",
+    "id": 694,
+    "note": "Two minutes from the spy lamp post: Florence Nightingale lived here from 1865 until she died in 1910."
+   },
+   {
+    "name": "Ziggy Stardust plaque, Heddon Street",
+    "id": 86,
+    "note": "Just off Regent Street, behind Savile Row: the spot where the cover photo for Bowie's Ziggy Stardust album was taken in 1972."
+   },
+   {
+    "name": "Tiny Mouse Mansion, Davies Street",
+    "id": 30,
+    "note": "A tiny shopfront for mice at 5 Davies Street, a short walk from Brook Street."
+   }
+  ]
+ },
+ {
+  "id": "soho",
+  "title": "Soho: noses, plaques and records",
+  "tag": "Cabbie's walks",
+  "series": "Cabbie's walks",
+  "meta": "About 1½ hours · 10 stops",
+  "color": "#B3261E",
+  "isNew": true,
+  "intro": "Soho packs more stories into a few streets than anywhere else in London: the first demonstration of television, Karl Marx's cramped rooms, Bowie's recording studio and the street on an Oasis album cover. Keep looking up for plaster noses on the walls, and finish with a half at The French House on Dean Street.",
+  "stops": [
+   {
+    "name": "The Stolperstein, Golden Square",
+    "lat": 51.511668,
+    "lng": -0.137043,
+    "id": 29,
+    "note": "In the pavement by 3 Golden Square is the UK's first Stolperstein, or 'stumbling stone', laid in May 2022 for Ada van Dantzig, a Dutch Jewish paintings conservator who worked at a restorer's studio here in the 1930s. She went back to the Netherlands in 1939 and was murdered at Auschwitz in 1943."
+   },
+   {
+    "name": "Carnaby Street",
+    "lat": 51.5131,
+    "lng": -0.1388,
+    "id": 442,
+    "note": "In the late 1950s a young Glaswegian, John Stephen, opened a menswear shop here, and by the mid-1960s Carnaby Street was the heart of Swinging London, dressing the Who, the Kinks and the Small Faces. It's still a car-free shopping street."
+   },
+   {
+    "name": "Berwick Street and its market",
+    "lat": 51.5133,
+    "lng": -0.1351,
+    "id": 441,
+    "note": "Traders have sold from barrows here since the 18th century, making this one of the West End's oldest street markets; these days it's mostly lunchtime street food. The cover of Oasis's (What's the Story) Morning Glory? was shot in this street in 1995, and there are still record shops to dig through."
+   },
+   {
+    "name": "The Seven Noses of Soho (Meard Street)",
+    "lat": 51.5133,
+    "lng": -0.133,
+    "id": 429,
+    "note": "Look up for small plaster noses stuck to the walls. The artist Rick Buckley put about 35 round London in 1997 as a protest against CCTV cameras, and the survivors are said to be on Meard Street, Dean Street, Bateman Street, D'Arblay Street and Great Windmill Street; legend says find all seven and you'll be rich."
+   },
+   {
+    "name": "David Bowie plaque, St Anne's Court",
+    "lat": 51.514368,
+    "lng": -0.134216,
+    "id": 87,
+    "note": "Trident Studios worked in this alley from 1968 to 1981. Bowie made Hunky Dory and Ziggy Stardust here, the Beatles recorded Hey Jude here in 1968, and the plaque went up in 2017."
+   },
+   {
+    "name": "Karl Marx plaque, 28 Dean Street",
+    "lat": 51.51428,
+    "lng": -0.13266,
+    "id": 692,
+    "note": "Marx, his wife Jenny and their children lived in two small rooms here from 1851 to 1856, very short of money. The ground floor is now the restaurant Quo Vadis, whose owner objected when the plaque went up in 1967."
+   },
+   {
+    "name": "Soho Square and Kirsty MacColl's bench",
+    "lat": 51.514952,
+    "lng": -0.132004,
+    "id": 89,
+    "note": "On the south side of the square is the bench fans paid for in 2001 in memory of the singer Kirsty MacColl, carved with words from her 1993 song 'Soho Square'. Every year fans meet here on the Sunday closest to her birthday, 10 October."
+   },
+   {
+    "name": "John Logie Baird plaque, 22 Frith Street",
+    "lat": 51.51342,
+    "lng": -0.1312,
+    "id": 681,
+    "note": "On 26 January 1926, in two attic rooms here, John Logie Baird showed moving television pictures to members of the Royal Institution, the first public demonstration of television. Bar Italia has been serving coffee downstairs since 1949."
+   },
+   {
+    "name": "Chinatown",
+    "lat": 51.5115,
+    "lng": -0.131,
+    "id": 525,
+    "note": "London's first Chinatown was down by the docks in Limehouse; it moved to Gerrard Street after the war, when rents here were cheap. The big gate on Wardour Street was made by Chinese craftsmen in Qing dynasty style and opened in 2016."
+   },
+   {
+    "name": "The French House, Dean Street",
+    "lat": 51.5127,
+    "lng": -0.1318,
+    "id": 1464,
+    "note": "Finish at the little pub that was the meeting place of the Free French in the war; de Gaulle is said to have written his rallying call to France here, though there's no real evidence. Beer comes in halves only, and phones are banned."
+   }
+  ],
+  "further": [
+   {
+    "name": "Mary Seacole plaque, 14 Soho Square",
+    "id": 707,
+    "note": "On the square, a few steps from Kirsty MacColl's bench."
+   },
+   {
+    "name": "The Farting Lamp, Carting Lane",
+    "id": 14,
+    "note": "Leave this one for the Covent Garden walk: it's off the Strand behind the Savoy, about 15 minutes' walk from Chinatown, but only a couple of minutes from Gordon's Wine Bar where that walk ends."
+   }
+  ]
+ },
+ {
+  "id": "city",
+  "title": "The hidden City",
+  "tag": "Cabbie's walks",
+  "series": "Cabbie's walks",
+  "meta": "About 2½ hours · 13 stops",
+  "color": "#4B5563",
+  "isNew": true,
+  "intro": "Two thousand years of London in a couple of hours: a Roman arena and temple, the stone where a rebel claimed the city, the lane where the Great Fire began and the corner where it stopped, and a bombed church turned into a garden. Go on a weekday, ideally Tuesday to Friday: St Helen's only opens to visitors on weekdays, most of Leadenhall's shops and the Hand & Shears close at weekends, and the Mithraeum is shut on Mondays.",
+  "stops": [
+   {
+    "name": "St Dunstan in the East",
+    "lat": 51.509691,
+    "lng": -0.082467,
+    "id": 24,
+    "note": "A medieval church, repaired after the Great Fire and given its tower and spire by Wren around 1700, was gutted in the Blitz in 1941; instead of rebuilding it, the City turned the ruins into a garden, with climbers trailing through the empty windows. Open daily from 8am until 7pm or dusk, whichever is earlier."
+   },
+   {
+    "name": "The Philpot Lane Mice",
+    "lat": 51.511283,
+    "lng": -0.084157,
+    "id": 31,
+    "note": "Look up at 23 Philpot Lane for two tiny mice fighting over a piece of cheese, often called London's smallest public sculpture. The story goes that two builders fell to their deaths in a row over a stolen sandwich that mice had really eaten, but nobody knows who put them there."
+   },
+   {
+    "name": "The Monument and Pudding Lane",
+    "lat": 51.5101,
+    "lng": -0.086,
+    "id": 362,
+    "note": "Wren and Robert Hooke's column, finished in 1677, is 202 feet tall, exactly its distance from Thomas Farriner's bakery in Pudding Lane, where the Great Fire started on 2 September 1666; a plaque marks the spot round the corner. Climb the 311 steps for the view: open daily, paid."
+   },
+   {
+    "name": "London Stone",
+    "lat": 51.5115,
+    "lng": -0.0897,
+    "id": 413,
+    "note": "A battered lump of limestone behind a grille at 111 Cannon Street, written about for around 900 years, though nobody knows what it was for. In 1450 the rebel Jack Cade struck it with his sword and declared himself lord of the city; it went back on show here in 2018 after the building was rebuilt."
+   },
+   {
+    "name": "The London Mithraeum",
+    "lat": 51.512352,
+    "lng": -0.090567,
+    "id": 60,
+    "note": "In 1954 builders clearing a bomb site found a third-century Roman temple to the god Mithras; since 2017 it has been back on its original spot, seven metres below the street under Bloomberg's offices, with a sound-and-light show. Free; closed Mondays, and booking a slot is advised."
+   },
+   {
+    "name": "Leadenhall Market",
+    "lat": 51.5128,
+    "lng": -0.0835,
+    "id": 431,
+    "note": "Horace Jones, the architect of Tower Bridge, rebuilt the market in painted iron and glass from 1881, over the site of Roman London's great basilica. It stood in for Diagon Alley in the first Harry Potter film; the lanes are open all the time, but most shops and bars trade on weekdays only."
+   },
+   {
+    "name": "St Helen's Bishopsgate",
+    "lat": 51.514762,
+    "lng": -0.081787,
+    "id": 50,
+    "note": "One of the few City churches to come through both the Great Fire and the Blitz, it was badly damaged by IRA bombs in 1992 and 1993 and restored. Shakespeare lived in the parish in the 1590s; visitors are welcome on weekdays, so ring the bell at reception."
+   },
+   {
+    "name": "London's Roman Amphitheatre, Guildhall Yard",
+    "lat": 51.51555,
+    "lng": -0.091448,
+    "id": 38,
+    "note": "The curve of dark stone across Guildhall Yard traces the arena of Roman London's amphitheatre, found in 1988 when the new art gallery was being built. You can see its walls in the basement of the Guildhall Art Gallery, which is free."
+   },
+   {
+    "name": "Postman's Park and the Watts Memorial",
+    "lat": 51.516891,
+    "lng": -0.09767,
+    "id": 25,
+    "note": "G.F. Watts's Memorial to Heroic Self-Sacrifice, opened in 1900: 54 glazed tablets remembering 62 ordinary people who died saving others, among them Alice Ayres, whose story plays a part in the film Closer (2004). Open daily from 8am until 7pm or dusk."
+   },
+   {
+    "name": "The Golden Boy of Pye Corner",
+    "lat": 51.5173,
+    "lng": -0.101617,
+    "id": 21,
+    "note": "This plump gilded boy at the corner of Cock Lane marks where the Great Fire is said to have been stopped in 1666; because it began in Pudding Lane and ended at Pye Corner, the inscription blames it on 'the Sin of Gluttony'. He used to stand on the front of a pub, the Fortune of War, pulled down in 1910."
+   },
+   {
+    "name": "St Bartholomew-the-Great",
+    "lat": 51.5189,
+    "lng": -0.0998,
+    "id": 416,
+    "note": "London's oldest surviving parish church, founded with a priory in 1123 by Rahere, a courtier of Henry I, whose tomb is by the altar; you go in through a Tudor gatehouse off West Smithfield. Its Norman interior turns up in Four Weddings and a Funeral and Shakespeare in Love; open Monday to Saturday 10am to 5pm and on Sundays between services, so check the website for any charge."
+   },
+   {
+    "name": "41–42 Cloth Fair",
+    "lat": 51.519126,
+    "lng": -0.099745,
+    "id": 1441,
+    "note": "The oldest house in the City, built between 1597 and 1614, which escaped the Great Fire because the old priory walls kept the flames away. It's a private home, so look from the street; John Betjeman lived next door at No. 43."
+   },
+   {
+    "name": "The Hand & Shears",
+    "lat": 51.5196,
+    "lng": -0.099,
+    "id": 1418,
+    "note": "Finish at this small, unspoilt pub on the corner of Middle Street, with 'Established 1532' over the door from the days of the cloth traders at Bartholomew Fair; the building itself is Victorian. Open Monday to Friday only."
+   }
+  ],
+  "further": [
+   {
+    "name": "Jamaica Wine House, St Michael's Alley",
+    "id": 1419,
+    "note": "An old City pub hidden in the alleys off Cornhill, a couple of minutes from Leadenhall Market, if you want a break halfway."
+   }
+  ]
+ },
+ {
+  "id": "bloomsbury",
+  "title": "Bloomsbury: squares, scholars and writers",
+  "tag": "Cabbie's walks",
+  "series": "Cabbie's walks",
+  "meta": "About 2½ hours · 11 stops",
+  "color": "#1F6F78",
+  "isNew": true,
+  "intro": "Leafy Georgian squares, the British Museum and the homes of Darwin, Dickens and Virginia Woolf's Bloomsbury Group, all a short stroll apart. Start under the columns of Sicilian Avenue, wind north through the squares, and finish at The Lamb, a Victorian pub that still has its snob screens.",
+  "stops": [
+   {
+    "name": "Sicilian Avenue",
+    "lat": 51.5184,
+    "lng": -0.12138,
+    "id": 1000,
+    "note": "A short pedestrian street built for the Bedford Estate between 1906 and 1910 by the architect R.J. Worley, with Italian-style columns at each end. Despite the name, it has no real link with Sicily; the name just suits the style."
+   },
+   {
+    "name": "The British Museum",
+    "lat": 51.5194,
+    "lng": -0.127,
+    "id": 377,
+    "note": "The world's first national public museum, founded in 1753, home to the Rosetta Stone, the Parthenon sculptures and the Sutton Hoo helmet. Free and open daily 10am to 5pm (8.30pm on Fridays); the Bayeux Tapestry is here in a paid exhibition until 11 July 2027, and tickets sell out early."
+   },
+   {
+    "name": "Bedford Square",
+    "lat": 51.51891,
+    "lng": -0.13011,
+    "id": 1503,
+    "note": "Built between 1775 and 1783, still lined on all four sides by its Georgian terraces, with front doors framed in Coade stone. The garden is private, but look for the plaques to Henry Cavendish, who discovered hydrogen, at No. 11, and Thomas Wakley, who founded The Lancet, at No. 35."
+   },
+   {
+    "name": "Virginia Woolf plaque, 29 Fitzroy Square",
+    "lat": 51.52401,
+    "lng": -0.13947,
+    "id": 660,
+    "note": "Virginia Woolf lived here from 1907 to 1911 and began her first novel, The Voyage Out; George Bernard Shaw had lived in the same house. The Bloomsbury Group began a few streets east at 46 Gordon Square, where Virginia, her sister Vanessa and their brothers moved in 1904 and held Thursday evenings for their brother Thoby's Cambridge friends."
+   },
+   {
+    "name": "Charles Darwin plaque, Gower Street",
+    "lat": 51.52357,
+    "lng": -0.1324,
+    "id": 698,
+    "note": "Fresh back from the voyage of the Beagle, Darwin lived in a house on this site from the end of 1838 to 1842 with his new wife Emma; they called it 'Macaw Cottage' for its loud colours. The house was destroyed by wartime bombing, and the plaque is now on a university biology building."
+   },
+   {
+    "name": "The Gandhi statue, Tavistock Square",
+    "lat": 51.52504,
+    "lng": -0.12904,
+    "id": 1505,
+    "note": "Fredda Brilliant's bronze of Gandhi sitting cross-legged was unveiled by the Prime Minister, Harold Wilson, in 1968; as a young man Gandhi studied law at University College nearby. In the south-west corner of the square is a bust of Virginia Woolf, who lived at No. 52 from 1924 to 1939."
+   },
+   {
+    "name": "Charles Dickens, Tavistock Square",
+    "lat": 51.526189,
+    "lng": -0.129076,
+    "id": 1442,
+    "note": "BMA House stands on the site of Tavistock House, where Dickens lived from 1851 to 1860 and wrote Bleak House, Hard Times, Little Dorrit and A Tale of Two Cities."
+   },
+   {
+    "name": "Russell Square",
+    "lat": 51.52167,
+    "lng": -0.12611,
+    "id": 1504,
+    "note": "One of London's biggest squares, with a garden first laid out by Humphry Repton and restored to his plan in 2002, with a fountain and a café. Look for the green cabmen's shelter, where cabbies still stop for a cuppa, and the plaque at Nos. 23–24 where T.S. Eliot worked for the publishers Faber & Faber."
+   },
+   {
+    "name": "The Foundling Museum",
+    "lat": 51.525076,
+    "lng": -0.121959,
+    "id": 69,
+    "note": "Thomas Coram opened the Foundling Hospital for abandoned babies in 1739, with Hogarth and Handel among its backers, and the tokens mothers left with their babies are the most moving thing here. Open Tuesday to Sunday, paid (free for 21 and under); look for Tracey Emin's tiny bronze mitten on the railings."
+   },
+   {
+    "name": "The Charles Dickens Museum",
+    "lat": 51.5235,
+    "lng": -0.1162,
+    "id": 398,
+    "note": "His only surviving London home, where he lived from 1837 to 1839, finished The Pickwick Papers and wrote Oliver Twist and Nicholas Nickleby. Open Wednesday to Sunday, 10am to 5pm, with Tuesday and later openings through December 2026."
+   },
+   {
+    "name": "The Lamb, Lamb's Conduit Street",
+    "lat": 51.523141,
+    "lng": -0.119177,
+    "id": 171,
+    "note": "Finish at this Victorian pub, named like the street after William Lamb, who rebuilt a water conduit nearby in 1577. It's one of the few pubs left with snob screens, the little swivelling glass panels round the bar, and Dickens is said to have drunk here."
+   }
+  ],
+  "further": [
+   {
+    "name": "Cabmen's shelter, Russell Square",
+    "id": 432,
+    "note": "Already mentioned at the Russell Square stop; it has its own entry in the app."
+   },
+   {
+    "name": "The Old Curiosity Shop, Portsmouth Street",
+    "id": 428,
+    "note": "About 15 minutes south, by Lincoln's Inn Fields, if you're carrying on towards the Dickens walk."
+   }
+  ]
+ },
+ {
+  "id": "marylebone",
+  "title": "Marylebone: from the gallows to Baker Street",
+  "tag": "Cabbie's walks",
+  "series": "Cabbie's walks",
+  "meta": "About 2 hours · 11 stops",
+  "color": "#7C5E10",
+  "isNew": true,
+  "intro": "From the site of London's gallows at Marble Arch to Sherlock Holmes's front door, by way of a Beatles flat, a French art treasure house and the shop where Michael Faraday learned his trade. Marylebone still feels like a village: browse the high street and Daunt Books, walk into Regent's Park, then finish at The Hart on Blandford Street. It joins up with the Sherlock and Beatles walks.",
+  "stops": [
+   {
+    "name": "The Tyburn Tree stone",
+    "lat": 51.513001,
+    "lng": -0.16151,
+    "id": 49,
+    "note": "A small round plaque on the traffic island at the top of Edgware Road marks roughly where the Tyburn 'tree' stood: a triangular gallows put up in 1571 that could hang 24 people at once. Hangings drew huge crowds until the last one, of the highwayman John Austin, in 1783, after which executions moved to Newgate; use the crossings to reach the island."
+   },
+   {
+    "name": "John Lennon plaque, 34 Montagu Square",
+    "lat": 51.5183,
+    "lng": -0.1597,
+    "id": 444,
+    "note": "Ringo Starr had this flat from 1965 and lent it to friends: Jimi Hendrix lived here from late 1966, and in 1968 John Lennon and Yoko Ono moved in, took the cover photo for their Two Virgins album here and were arrested in a police drugs raid that October. Yoko Ono unveiled the plaque in 2010."
+   },
+   {
+    "name": "Charles Babbage plaque, Dorset Street",
+    "lat": 51.5195,
+    "lng": -0.157,
+    "id": 705,
+    "note": "Charles Babbage, who designed the Difference Engine and the Analytical Engine, early mechanical computers, lived in a house on this site for more than 40 years until he died in 1871. He waged a long war on the organ-grinders who played under his window, and the row helped bring in the Street Music Act of 1864."
+   },
+   {
+    "name": "The Sherlock Holmes Museum, 221B Baker Street",
+    "lat": 51.5238,
+    "lng": -0.1586,
+    "id": 399,
+    "note": "Rooms set out as Holmes and Watson's Victorian lodgings at the most famous address in fiction, though Baker Street didn't run as far as 221 when Conan Doyle wrote the stories. Open daily 9.30am to 6pm, paid, and expect a queue."
+   },
+   {
+    "name": "Baker Street station and the Holmes statue",
+    "lat": 51.523131,
+    "lng": -0.156879,
+    "id": 1434,
+    "note": "Outside on Marylebone Road stands John Doubleday's 1999 statue of Holmes. Inside, platforms 5 and 6 on the Circle and Hammersmith & City lines are part of the world's first underground railway, opened in 1863."
+   },
+   {
+    "name": "Regent's Park and Queen Mary's Gardens",
+    "lat": 51.523996,
+    "lng": -0.152929,
+    "id": 129,
+    "note": "John Nash laid out the park for the Prince Regent, and it opened to the public in 1835. Go in by York Gate to Queen Mary's Gardens in the Inner Circle, London's largest collection of roses, with about 12,000 plants."
+   },
+   {
+    "name": "Daunt Books",
+    "lat": 51.52044,
+    "lng": -0.15229,
+    "id": 531,
+    "note": "Built in 1910 for the antiquarian bookseller Francis Edwards, with long oak galleries and a skylight, and run by Daunt Books since 1990. Travel books are shelved by country, with novels and history about each place alongside the guides."
+   },
+   {
+    "name": "Marylebone High Street",
+    "lat": 51.51972,
+    "lng": -0.15167,
+    "id": 1506,
+    "note": "Marylebone takes its name from St Mary by the bourne, the old parish church by the Tyburn stream; its site at the top of the high street is now a small garden with a memorial to the hymn writer Charles Wesley, who was buried there. On Sunday mornings a farmers' market sets up just off the street, 10am to 2pm."
+   },
+   {
+    "name": "The Wallace Collection",
+    "lat": 51.5175,
+    "lng": -0.1527,
+    "id": 59,
+    "note": "Hertford House on Manchester Square is full of the art the Hertford family and Sir Richard Wallace collected, left to the nation by Lady Wallace in 1897: Fragonard's The Swing, Frans Hals's Laughing Cavalier and rooms of French furniture and armour. Free and open daily, 10am to 5pm; the bequest says nothing may ever be lent out, so you can only see them here."
+   },
+   {
+    "name": "Michael Faraday plaque, 48 Blandford Street",
+    "lat": 51.5185,
+    "lng": -0.15429,
+    "id": 702,
+    "note": "Faraday was apprenticed to a bookbinder here at 14, in 1805, and read the science books he bound; tickets to Humphry Davy's lectures at the Royal Institution in 1812 set him on the road to becoming a great scientist. The plaque was put up by the Society of Arts in 1876."
+   },
+   {
+    "name": "The Hart, Blandford Street",
+    "lat": 51.518352,
+    "lng": -0.154588,
+    "id": 149,
+    "note": "Finish at The Hart, on the corner of Blandford Street and Chiltern Street, a few doors from the Faraday plaque. It opened in 2025 and is named after the Hart family, who ran a pub on this site in the 1840s."
+   }
+  ],
+  "further": [
+   {
+    "name": "La Fromagerie",
+    "id": 866,
+    "note": "A cheese shop with a café on Moxon Street, just off the high street, if you'd rather finish with coffee."
+   }
+  ],
+  "related": [
+   "sherlock",
+   "beatles"
+  ]
+ },
+ {
+  "id": "kensington",
+  "title": "Kensington: museums & royals",
+  "tag": "Cabbie's walks",
+  "series": "Cabbie's walks",
+  "meta": "About 2½ hours · 11 stops",
+  "color": "#2C3E8C",
+  "isNew": true,
+  "intro": "From the flat where Lady Diana Spencer lived before her engagement to the palace where Queen Victoria was born, then along the road of free museums that Prince Albert's Great Exhibition paid for. It's a walk of grand buildings, odd corners and a spy story, and it ends with tea in the world's first museum café.",
+  "stops": [
+   {
+    "name": "Diana, Princess of Wales plaque, Coleherne Court",
+    "lat": 51.4898,
+    "lng": -0.18796,
+    "id": 688,
+    "note": "Lady Diana Spencer shared Flat 60 here with three friends from 1979 until the night before her engagement to Prince Charles was announced in February 1981. English Heritage put up the plaque in 2021, in what would have been her 60th year. It's about 15 minutes' walk west of South Kensington, so it makes a good starting point from Earl's Court or Gloucester Road."
+   },
+   {
+    "name": "Kensington Palace",
+    "lat": 51.5058,
+    "lng": -0.1877,
+    "id": 356,
+    "note": "Queen Victoria was born here in 1819 and grew up in the palace. Paid entry, and this winter the Queen's State Apartments are closed until spring 2027 and the King's Gallery from 18 November 2026 until spring 2027, so check what's open before you buy a ticket."
+   },
+   {
+    "name": "Kensington Gardens",
+    "lat": 51.504933,
+    "lng": -0.180923,
+    "id": 51,
+    "note": "Once the palace's private gardens, now free to all. J.M. Barrie paid for the Peter Pan statue by the Long Water and had it put up secretly at the end of April 1912, so that children would think it had appeared by magic; a notice in The Times on 1 May told them where to find it."
+   },
+   {
+    "name": "The Albert Memorial",
+    "lat": 51.50241,
+    "lng": -0.17774,
+    "id": 1507,
+    "note": "Queen Victoria opened this memorial to her husband in 1872: George Gilbert Scott's Gothic canopy shelters a gilded Prince Albert holding the catalogue of his Great Exhibition of 1851, facing the hall named after him. The gilding was painted over for decades and only put back when the memorial was restored in the 1990s."
+   },
+   {
+    "name": "Royal Albert Hall",
+    "lat": 51.5009,
+    "lng": -0.1774,
+    "id": 453,
+    "note": "Opened in 1871; Queen Victoria was too overcome to speak, so the Prince of Wales gave the speech. The echo was so bad it was joked that this was the only place a composer could hear his work twice, until the fibreglass 'mushrooms' were hung from the roof in 1969."
+   },
+   {
+    "name": "Science Museum",
+    "lat": 51.4978,
+    "lng": -0.1745,
+    "id": 380,
+    "note": "Free (book a timed ticket online), with Puffing Billy, one of the oldest surviving steam locomotives, and the Apollo 10 command module that flew round the Moon in 1969. Some galleries, the IMAX and simulators cost extra."
+   },
+   {
+    "name": "Natural History Museum",
+    "lat": 51.4967,
+    "lng": -0.1764,
+    "id": 379,
+    "note": "Alfred Waterhouse's 'cathedral to nature', opened in 1881 and covered inside and out with carved animals and plants. Since 2017 the main hall has been ruled by Hope, a 25-metre blue whale skeleton, which replaced Dippy the dinosaur. Free; booking a timed slot helps at weekends and in the holidays."
+   },
+   {
+    "name": "The Thin House",
+    "lat": 51.494198,
+    "lng": -0.17128,
+    "id": 35,
+    "note": "From the corner of Thurloe Square this block looks about six feet wide. It's really a wedge: when the District Railway was dug behind the square, the leftover triangle of land was filled with artists' studios, and the building widens to over 30 feet at the back."
+   },
+   {
+    "name": "Brompton Oratory",
+    "lat": 51.49747,
+    "lng": -0.16982,
+    "id": 1292,
+    "note": "A grand Italian-style Catholic church, free to visit. During the Cold War Soviet spies are said to have used the gap between the pillars and the wall by the front entrance as a dead letter drop. Please don't wander about during Mass."
+   },
+   {
+    "name": "The V&A's bomb-scarred wall, Exhibition Road",
+    "lat": 51.496181,
+    "lng": -0.172202,
+    "id": 64,
+    "note": "The pits in the stone screen on Exhibition Road were left by two bombs that fell here in 1940. They were left unrepaired on purpose, and in 1987 the letter-cutter David Kindersley carved an inscription into the damaged stone explaining why."
+   },
+   {
+    "name": "the V&A Café",
+    "lat": 51.496181,
+    "lng": -0.172202,
+    "id": 64,
+    "note": "Finish inside the V&A, free, in the world's first museum restaurant: the Morris, Gamble and Poynter Rooms, opened in 1868 and decorated by William Morris, James Gamble and Edward Poynter. The café is open 10am to 5pm, and to 9pm on Friday late openings."
+   }
+  ],
+  "further": [
+   {
+    "name": "Agatha Christie plaque, 58 Sheffield Terrace",
+    "id": 661,
+    "note": "Off Kensington Church Street, about 10 minutes west of Kensington Palace."
+   },
+   {
+    "name": "Alfred Hitchcock plaque, 153 Cromwell Road",
+    "id": 673,
+    "note": "On Cromwell Road near Earl's Court Road, about 10 minutes' walk from Coleherne Court; easy to add if you start at Diana's flat."
+   },
+   {
+    "name": "Sir Winston Churchill plaque, 28 Hyde Park Gate",
+    "id": 689,
+    "note": "A short walk west of the Albert Memorial along Kensington Road."
+   }
+  ],
+  "related": [
+   "hyde-park"
+  ]
+ },
+ {
+  "id": "chelsea",
+  "title": "Chelsea",
+  "tag": "Cabbie's walks",
+  "series": "Cabbie's walks",
+  "meta": "About 2 hours · 11 stops",
+  "color": "#0E7C66",
+  "isNew": true,
+  "intro": "Down the King's Road where the miniskirt and punk took off, past the Chelsea Pensioners' Wren-built home, and along Cheyne Walk, where writers and painters have lived for 200 years. Look out for blue plaques to Dracula's author, Mark Twain and Oscar Wilde, and finish in a pub just off the river.",
+  "stops": [
+   {
+    "name": "King's Road",
+    "lat": 51.487,
+    "lng": -0.17,
+    "id": 538,
+    "note": "Until 1830 this was the king's private road, said to have been used by Charles II on the way to Kew; only people with a royal pass could use it. In 1955 Mary Quant opened her boutique Bazaar here and the Swinging Sixties followed, then punk at Malcolm McLaren and Vivienne Westwood's shop SEX further west."
+   },
+   {
+    "name": "Bram Stoker plaque, 18 St Leonard's Terrace",
+    "lat": 51.48858,
+    "lng": -0.16163,
+    "id": 671,
+    "note": "The author of Dracula lived here; the plaque went up in 1977. His day job was running Henry Irving's Lyceum Theatre."
+   },
+   {
+    "name": "Saatchi Gallery",
+    "lat": 51.4904,
+    "lng": -0.1585,
+    "id": 390,
+    "note": "Contemporary art in the Duke of York's Headquarters, a former army building just off the King's Road; the gallery moved here in 2008. Many shows are free, so it's worth a look inside."
+   },
+   {
+    "name": "Royal Hospital Chelsea",
+    "lat": 51.48639,
+    "lng": -0.15778,
+    "id": 1508,
+    "note": "Charles II founded this home for old soldiers in 1682 and Christopher Wren designed it; about 300 Chelsea Pensioners still live here, in scarlet coats on ceremonial days. Nell Gwyn is said to have suggested it, and the red coats. Paid tours led by a pensioner run most days except Mondays (book ahead), and the Chelsea Flower Show has been held in the grounds every May since 1913."
+   },
+   {
+    "name": "National Army Museum",
+    "lat": 51.4855,
+    "lng": -0.1595,
+    "id": 404,
+    "note": "The story of the British Army, next door to the Royal Hospital. Free, Tuesday to Sunday 10am to 5.30pm (closed Mondays)."
+   },
+   {
+    "name": "Oscar Wilde plaque, 34 Tite Street",
+    "lat": 51.48554,
+    "lng": -0.16084,
+    "id": 666,
+    "note": "Wilde leased this house (then No. 16) after his marriage in 1884 and lived here with his family until his downfall in 1895. The plaque calls him simply 'wit and dramatist'."
+   },
+   {
+    "name": "Mark Twain plaque, 23 Tedworth Square",
+    "lat": 51.4871,
+    "lng": -0.16225,
+    "id": 665,
+    "note": "Twain lived here from autumn 1896 to June 1897, writing about his travels round the world. It was during this London stay that he answered a report of his death by saying it had been exaggerated."
+   },
+   {
+    "name": "Chelsea Physic Garden",
+    "lat": 51.4843,
+    "lng": -0.16334,
+    "id": 501,
+    "note": "London's oldest botanic garden, founded by the Apothecaries in 1673 to grow medicinal plants, behind a high wall by the river. Paid entry; open Sunday to Friday and closed on Saturdays."
+   },
+   {
+    "name": "Cheyne Walk: Rossetti and George Eliot",
+    "lat": 51.484,
+    "lng": -0.16608,
+    "id": 713,
+    "note": "After his wife died in 1862 Dante Gabriel Rossetti moved to No. 16 and kept a menagerie in the big garden behind, including a peacock, kangaroos, armadillos and his beloved wombats. A few doors along at No. 4, the novelist George Eliot died in December 1880, only weeks after moving in."
+   },
+   {
+    "name": "James McNeill Whistler plaque, 96 Cheyne Walk",
+    "lat": 51.48223,
+    "lng": -0.17444,
+    "id": 712,
+    "note": "Whistler's most important home, from 1866 to 1878, and where he painted the portrait of his mother in 1871. He died further along at No. 74."
+   },
+   {
+    "name": "The Pig's Ear",
+    "lat": 51.484302,
+    "lng": -0.172267,
+    "id": 141,
+    "note": "Walk a few steps back up Old Church Street to finish at The Pig's Ear, a Chelsea local reopened in 2024 by the Gladwin brothers, with food from their family farm in Sussex."
+   }
+  ],
+  "further": [
+   {
+    "name": "The Cadogan Arms, King's Road",
+    "id": 1038,
+    "note": "If you'd rather end back on the King's Road: about 300 metres north of The Pig's Ear up Old Church Street."
+   }
+  ]
+ },
+ {
+  "id": "notting-hill",
+  "title": "Notting Hill",
+  "tag": "Cabbie's walks",
+  "series": "Cabbie's walks",
+  "meta": "About 1½ hours · 9 stops",
+  "color": "#C0367A",
+  "isNew": true,
+  "intro": "Portobello Road's market, the bookshop and blue door that inspired a film, pastel houses, and the record shop that started a label. Go on a Saturday for the full antiques market, or a Friday if you'd rather dodge the crowds, and finish with a pint in a proper Victorian pub.",
+  "stops": [
+   {
+    "name": "Portobello Road Market",
+    "lat": 51.516,
+    "lng": -0.205,
+    "id": 513,
+    "note": "The road takes its name from Porto Bello, captured by Admiral Vernon in 1739, and was a country lane to a farm until the 1800s. Saturday is the big day, with all the antique dealers out; Friday is quieter, and most of the market is shut on Sundays. At No. 142 is the shop front used as the travel bookshop in the film Notting Hill, now a souvenir shop."
+   },
+   {
+    "name": "Electric Cinema, Portobello",
+    "lat": 51.51552,
+    "lng": -0.20507,
+    "id": 900,
+    "note": "One of Britain's oldest working cinemas, built in 1910 and opened in 1911. Inside there are armchairs, footstools and even beds in the front row."
+   },
+   {
+    "name": "The Notting Hill Bookshop",
+    "lat": 51.51567,
+    "lng": -0.20541,
+    "id": 1509,
+    "note": "The real shop behind the film: the Travel Bookshop traded here from 1979 to 2011, Richard Curtis was a customer, and it gave him the idea for Hugh Grant's shop. The film itself wasn't shot inside; today it's the Notting Hill Bookshop, still selling books."
+   },
+   {
+    "name": "Jawaharlal Nehru plaque, 60 Elgin Crescent",
+    "lat": 51.51413,
+    "lng": -0.20861,
+    "id": 696,
+    "note": "A minute from the bookshop: Jawaharlal Nehru, India's first prime minister, lodged here as a young law student in London."
+   },
+   {
+    "name": "The blue door, 280 Westbourne Park Road",
+    "lat": 51.51673,
+    "lng": -0.20652,
+    "id": 1510,
+    "note": "Richard Curtis's own house, used as Hugh Grant's front door in Notting Hill. The original door was sold at a Christie's charity auction in 1999, but the replacement is painted the same blue. It's a private home, so take your photo from the pavement."
+   },
+   {
+    "name": "Lancaster Road's colourful houses",
+    "lat": 51.5175,
+    "lng": -0.207,
+    "id": 1511,
+    "note": "Often called the most brightly painted street in Notting Hill. So many people came to pose for photos that in 2025 some residents repainted their houses black or grey to put them off, so be quick and quiet, and don't use the doorsteps."
+   },
+   {
+    "name": "Rough Trade West",
+    "lat": 51.5168,
+    "lng": -0.2034,
+    "id": 456,
+    "note": "Geoff Travis opened the first Rough Trade shop round the corner on Kensington Park Road in 1976, and it moved here to Talbot Road in 1982; the Rough Trade record label grew out of the shop. Still small, crammed and much loved."
+   },
+   {
+    "name": "St Luke's Mews",
+    "lat": 51.51785,
+    "lng": -0.20276,
+    "id": 1512,
+    "note": "The cobbled mews where Mark holds up his cue cards to Juliet in Love Actually; the bright pink house at No. 27 is the one everyone photographs. Private homes, so keep the noise down."
+   },
+   {
+    "name": "The Pelican",
+    "lat": 51.518773,
+    "lng": -0.204414,
+    "id": 148,
+    "note": "Round the corner on All Saints Road, finish at The Pelican, a big old Victorian pub reopened under its old name in 2022, with a Michelin Bib Gourmand for its British cooking."
+   }
+  ],
+  "further": [
+   {
+    "name": "J.M. Barrie plaque, 100 Bayswater Road",
+    "id": 670,
+    "note": "By Kensington Gardens, about 25 minutes' walk east; it fits better with the Kensington walk or Hyde Park."
+   },
+   {
+    "name": "Alan Turing plaque, 2 Warrington Crescent",
+    "id": 703,
+    "note": "In Maida Vale, about 25 minutes north-east of Westbourne Park; a short bus ride from the end of the walk."
+   }
+  ]
+ },
+ {
+  "id": "shoreditch",
+  "title": "Spitalfields & Brick Lane",
+  "tag": "Cabbie's walks",
+  "series": "Cabbie's walks",
+  "meta": "About 1½ hours · 7 stops",
+  "color": "#5A3E2B",
+  "isNew": true,
+  "intro": "Huguenot silk weavers, Jewish tailors and Bangladeshi families have all made their homes in these few streets, and the buildings still show it. Walk from Hawksmoor's great church through the Georgian weavers' houses to Brick Lane's bagels, markets and murals, and finish in a small East End local. Go on a Sunday for the markets, or a weekday for quieter streets.",
+  "stops": [
+   {
+    "name": "Whitechapel Gallery",
+    "lat": 51.516,
+    "lng": -0.0705,
+    "id": 394,
+    "note": "Opened in 1901 to bring great art to the people of the East End. Picasso's Guernica was shown here on its tour of Britain as part of an Aid Spain fundraiser, and at his request visitors left boots under the painting to be sent to Republican fighters. Free displays, Tuesday to Sunday (late on Thursdays); the main show is ticketed."
+   },
+   {
+    "name": "Christ Church Spitalfields",
+    "lat": 51.51862,
+    "lng": -0.07412,
+    "id": 990,
+    "note": "Nicholas Hawksmoor's towering church, built between 1714 and 1729 under the Fifty New Churches Act. Usually open free on weekdays 10am to 4pm and on Sunday afternoons, but it closes for events, so check first."
+   },
+   {
+    "name": "Dennis Severs' House",
+    "lat": 51.520754,
+    "lng": -0.077569,
+    "id": 75,
+    "note": "Behind the shutters of 18 Folgate Street, the American Dennis Severs created the candlelit home of an imaginary Huguenot silk-weaving family, as if they'd just left the room. Visits are in silence on set days with timed tickets; the Christmas season runs to 10 January 2027."
+   },
+   {
+    "name": "Fournier Street's Huguenot houses",
+    "lat": 51.5194,
+    "lng": -0.0721,
+    "id": 1513,
+    "note": "Most of these houses went up in the 1720s for Huguenot master weavers and silk merchants; look up at the wide attic windows, built to give the looms upstairs the best light. The artists Gilbert & George have lived here since 1968. At the Brick Lane end, the 1743 Huguenot chapel became a synagogue and then, in 1976, a mosque; its sundial still reads 'Umbra sumus', we are shadows."
+   },
+   {
+    "name": "Brick Lane",
+    "lat": 51.52089,
+    "lng": -0.0722,
+    "id": 519,
+    "note": "Named after the brick and tile making on the local clay; the name was in use by 1550. Walk up past the curry houses to the old Truman Brewery, home of the Sunday UpMarket, and on to the two 24-hour beigel shops near the top, the white Beigel Bake at No. 159 and the yellow Beigel Shop at No. 155."
+   },
+   {
+    "name": "Hanbury Street street art",
+    "lat": 51.5205,
+    "lng": -0.0712,
+    "id": 1514,
+    "note": "The walls around Brick Lane change all the time, but on Hanbury Street just east of Brick Lane look up for the Belgian artist Roa's giant crane, painted in 2010. He'd planned a heron, then switched to a crane, a bird the local Bangladeshi community holds dear. For Banksy, follow the 'Banksy: City & Shoreditch' walk, which ends about 15 minutes' walk away on Rivington Street."
+   },
+   {
+    "name": "The Pride of Spitalfields",
+    "lat": 51.5193,
+    "lng": -0.07,
+    "id": 1410,
+    "note": "Finish just off Brick Lane at the Pride of Spitalfields on Heneage Street, a small, unfussy East End local in the Good Beer Guide and Time Out's top East End pub in 2026."
+   }
+  ],
+  "further": [
+   {
+    "name": "The Ten Bells",
+    "id": 991,
+    "note": "Opposite Christ Church, if you'd rather finish where you started; the Jack the Ripper pub."
+   },
+   {
+    "name": "Beigel Bake, 159 Brick Lane",
+    "id": 1518,
+    "note": "Five minutes up Brick Lane, the 24-hour beigel bakery: get the hot salt beef beigel with mustard."
+   }
+  ],
+  "related": [
+   "banksy-city"
+  ]
+ },
+ {
+  "id": "south-bank",
+  "title": "South Bank riverside",
+  "tag": "Cabbie's walks",
+  "series": "Cabbie's walks",
+  "meta": "About 1½ hours · 8 stops",
+  "color": "#1565A6",
+  "isNew": true,
+  "intro": "A riverside stroll from Westminster Bridge to the Millennium Bridge, past the London Eye, a legal graffiti tunnel, street food and an Art Deco tower that dodged an advertising ban. It's flat, step-free along the river and busy at weekends, and at the end you can carry straight on into the Bankside walk.",
+  "stops": [
+   {
+    "name": "Westminster Bridge",
+    "lat": 51.50083,
+    "lng": -0.12194,
+    "id": 1516,
+    "note": "Thomas Page's bridge opened in 1862, replacing the first bridge of 1750, from which Wordsworth wrote 'Earth has not anything to show more fair' in 1802. It's painted green, said to match the benches in the House of Commons at this end of Parliament; Lambeth Bridge, by the Lords' end, is red."
+   },
+   {
+    "name": "The London Eye",
+    "lat": 51.503341,
+    "lng": -0.119442,
+    "id": 5,
+    "note": "Opened to the paying public in March 2000 and only meant to stay for five years, it became permanent instead. There are 32 capsules, one for each London borough, numbered to 33 because there's no capsule 13, and one turn takes about 30 minutes."
+   },
+   {
+    "name": "Leake Street Arches",
+    "lat": 51.501844,
+    "lng": -0.115488,
+    "id": 28,
+    "note": "A 300-metre road tunnel under Waterloo station where graffiti is allowed. Banksy launched it as a legal wall with his Cans Festival in May 2008, and the walls are repainted almost daily."
+   },
+   {
+    "name": "Southbank Centre Food Market",
+    "lat": 51.50577,
+    "lng": -0.1168,
+    "id": 521,
+    "note": "Street food behind the Royal Festival Hall, the only building left from the 1951 Festival of Britain. The market runs Friday to Sunday and on bank holidays."
+   },
+   {
+    "name": "Oxo Tower Wharf",
+    "lat": 51.50827,
+    "lng": -0.10855,
+    "id": 1515,
+    "note": "When the makers of Oxo cubes rebuilt this old power station as a cold store in 1928–29, they were refused permission for illuminated adverts, so the architect put the name into the tower's windows instead. Take the lift to the eighth floor for the free public viewing gallery next to the restaurant. Next door, Gabriel's Wharf closed in September 2026 for redevelopment."
+   },
+   {
+    "name": "The Founders Arms",
+    "lat": 51.5084,
+    "lng": -0.1027,
+    "id": 1409,
+    "note": "A Young's pub right on the river path with a terrace facing St Paul's, a good place for a drink before the last two stops."
+   },
+   {
+    "name": "Tate Modern",
+    "lat": 51.5076,
+    "lng": -0.0994,
+    "id": 381,
+    "note": "Giles Gilbert Scott's Bankside Power Station shut in 1981 and reopened as Tate Modern in 2000. The collection is free, and so is Level 10 of the Blavatnik Building, with views over the river and St Paul's."
+   },
+   {
+    "name": "The Millennium Bridge",
+    "lat": 51.51017,
+    "lng": -0.09844,
+    "id": 1517,
+    "note": "Opened on 10 June 2000 and closed two days later because it swayed under the crowds; it was nicknamed the Wobbly Bridge and reopened in February 2002 with dampers fitted. Death Eaters destroy it in the film Harry Potter and the Half-Blood Prince. Join the Bankside walk from here: it starts next door at Shakespeare's Globe."
+   }
+  ],
+  "further": [
+   {
+    "name": "The Mulberry Bush",
+    "id": 1115,
+    "note": "A pub on Upper Ground by the old Gabriel's Wharf, halfway along, if you want a break."
+   }
+  ],
+  "related": [
+   "bankside"
+  ]
  }
 ]
