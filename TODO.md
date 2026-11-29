@@ -7,7 +7,7 @@ Tick items off (`- [x]`) when they're done, and add anything new Matt asks for.
 - [ ] Re-check New Year's Eve prices nearer the day, especially Oscar (£45 may be old), Kinz (not yet confirmed for NYE) and the Thames cruises
 
 ## Photos (check sheet, 29 Nov)
-- [ ] Photo check sheet live – waiting for Matt's list (Netlify Forms → photocheck). Sheet: https://explorelondon.allblacktaxis.co.uk/photo-check.html (not linked from the app). The "Wrong photo?" link in the app now also sends to the same form
+- [ ] Photo check sheet live – waiting for Matt's list (Netlify Forms → photocheck). Sheet: https://explorelondon.allblacktaxis.co.uk/photo-check.html (not linked from the app) – 250 places have a photo to check. The "Wrong photo?" link in the app now also sends to the same form
 - [ ] Photo check Part 2 (after Matt sends his list): save the right photos in places.json (`photo` field), `"photo": false` for the wrong ones (plus any ids from his About list), change loadPhoto() to use them and fold PHOTO_BLOCK in, then report saved / blocked / no photo by category
 - [ ] After Part 2: each batch of new places gets added to the check sheet (run scripts/photo_check.py), and the sheet gets an "Only new / unchecked" filter
 
