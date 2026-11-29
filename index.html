@@ -448,7 +448,12 @@ const afterDay = (m, d) => { const n = new Date(); return n.getMonth() + 1 > m |
 const AZ_COLL = (() => { try { return new Intl.Collator('en', {sensitivity: 'base', numeric: true}); } catch { return null; } })();
 const azKey = n => String(n || '').replace(/^(The|Ye Olde)\s+/i, '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/^[^\p{L}\p{N}]+/u, '');
 const byAZ = L => L.map(p => [azKey(p.name), p]).sort((a, b) => AZ_COLL ? AZ_COLL.compare(a[0], b[0]) : a[0].localeCompare(b[0])).map(x => x[1]);
-let SORT_PICK = null;   /* the sort someone picked on a category page, kept for the rest of this visit */
+let SORT_PICK = null;
+/* walks, day plans and day trips: A to Z by the name shown (in the app's language); "The" ignored in English.
+   A seasonal walk (e.g. Christmas lights) goes first while it's showing. */
+const byTitle = (L, f = x => x.title) => { let c; try { c = new Intl.Collator(LOCALE(), {sensitivity: 'base', numeric: true}); } catch { c = null; }
+  const k = x => { let s = String(f(x) || ''); if (LANG === 'en') s = s.replace(/^(The|Ye Olde)\s+/i, ''); return s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); };
+  return L.slice().sort((a, b) => (!!b.season - !!a.season) || (c ? c.compare(k(a), k(b)) : k(a).localeCompare(k(b)))); };   /* the sort someone picked on a category page, kept for the rest of this visit */
 const tagIs = (p, ...t) =>p.tags.some(x => t.some(y => x.toLowerCase() === y.toLowerCase()));
 const kw = re => p => re.test(TXT(p));
 function yearOf(p) {
@@ -1453,7 +1458,7 @@ async function loadPlans() { if (!PLANS) { try { PLANS = await fetch('plans.json
 async function plansScreen() {
   setTitle(t('Free day plans')); await loadPlans();
   app.innerHTML = `<div class="top"><div class="row">${backBtn('#/')}<div style="display:flex;flex-direction:column"><h1 style="margin:0;font-weight:800;font-size:22px">${t('I’ve got a free day')}</h1><span style="font-size:14px;color:#C9D3E6">${t('Day plans from the cabbies, hour by hour')}</span></div></div></div>
-    <div class="content">${PLANS.map(pl => `<a class="row-card" href="#/plan/${pl.n}"><span class="thumb" style="background:#FFF4E8;overflow:hidden"><img src="img/cab-small.webp" alt="" style="width:46px;height:auto;display:block"></span><span class="rc-t"><span class="rc-n">${esc(pl.title)}</span><span class="rc-m">${esc(pl.meta)}</span><span class="rc-l">${esc(pl.sub)}</span></span></a>`).join('')}</div>${tabs('Explore')}`;
+    <div class="content">${byTitle(PLANS).map(pl => `<a class="row-card" href="#/plan/${pl.n}"><span class="thumb" style="background:#FFF4E8;overflow:hidden"><img src="img/cab-small.webp" alt="" style="width:46px;height:auto;display:block"></span><span class="rc-t"><span class="rc-n">${esc(pl.title)}</span><span class="rc-m">${esc(pl.meta)}</span><span class="rc-l">${esc(pl.sub)}</span></span></a>`).join('')}</div>${tabs('Explore')}`;
 }
 async function planScreen(n) {
   await loadPlans(); const pl = PLANS.find(x => String(x.n) === String(n)); if (!pl) return plansScreen();
@@ -1477,7 +1482,7 @@ async function dayTrips() {
   setTitle(t('Day trips'));
   await loadTrips();
   app.innerHTML = `<div class="top"><div class="row">${backBtn('#/')}<div style="display:flex;flex-direction:column"><h1 style="margin:0;font-weight:800;font-size:22px">${t('Day trips')}</h1><span style="font-size:14px;color:#C9D3E6">${t('Beyond London, by train or by black cab')}</span></div></div></div>
-    <div class="content">${TRIPS.map(tp => `<a class="row-card" href="#/trip/${tp.id}"><span class="thumb" style="background:${tp.color}">${svg('train', 24, '#F5D9A8')}</span><span class="rc-t"><span class="rc-n">${esc(tp.title)}</span><span class="rc-m">${esc(tp.sub)}</span><span class="rc-l">${esc(tp.train.split('.')[0])}</span></span></a>`).join('')}
+    <div class="content">${byTitle(TRIPS).map(tp => `<a class="row-card" href="#/trip/${tp.id}"><span class="thumb" style="background:${tp.color}">${svg('train', 24, '#F5D9A8')}</span><span class="rc-t"><span class="rc-n">${esc(tp.title)}</span><span class="rc-m">${esc(tp.sub)}</span><span class="rc-l">${esc(tp.train.split('.')[0])}</span></span></a>`).join('')}
       <a class="bigbtn orange" href="#/transfers">${svg('cab', 20, '#0F1E3D', 2.2)} ${t('Book a day trip by black cab')}</a></div>${tabs('Explore')}`;
 }
 async function tripScreen(id) {
@@ -2198,8 +2203,8 @@ async function shareWalk(w) {
 
 function walkRows(all) {
   const hp = WALKS.filter(w => w.id.startsWith('hp-'));
-  const items = all ? WALKS.filter(w => !w.series).map(w => ({href:'#/walk/' + w.id, title:w.title, meta:w.meta, line:w.intro, color:w.color, tag:w.tag, isNew:w.isNew}))
-    : [WALKS.find(w => w.id === 'christmas-lights'), WALKS.find(w => w.id === 'covent-garden'), WALKS.find(w => w.id === 'hyde-park'), {id:'hp', title:t('Harry Potter in London'), meta:t('Film & TV') + ' · ' + t('{n} walks', {n: hp.length}), intro:t('King’s Cross, Westminster and the City.'), color:'#3B2F5C', tag:'Film & TV', isNew:true}, WALKS.find(w => w.id === 'greenwich'), WALKS.find(w => w.id === 'ted-lasso'), WALKS.find(w => w.id === 'dickens'), WALKS.find(w => w.id === 'music-trail'), WALKS.find(w => w.id === 'lgbtq-soho'), WALKS.find(w => w.id === 'changing-guard')].filter(Boolean)
+  const items = all ? byTitle(WALKS.filter(w => !w.series)).map(w => ({href:'#/walk/' + w.id, title:w.title, meta:w.meta, line:w.intro, color:w.color, tag:w.tag, isNew:w.isNew}))
+    : byTitle([WALKS.find(w => w.id === 'christmas-lights'), WALKS.find(w => w.id === 'covent-garden'), WALKS.find(w => w.id === 'hyde-park'), {id:'hp', title:t('Harry Potter in London'), meta:t('Film & TV') + ' · ' + t('{n} walks', {n: hp.length}), intro:t('King’s Cross, Westminster and the City.'), color:'#3B2F5C', tag:'Film & TV', isNew:true}, WALKS.find(w => w.id === 'greenwich'), WALKS.find(w => w.id === 'ted-lasso'), WALKS.find(w => w.id === 'dickens'), WALKS.find(w => w.id === 'music-trail'), WALKS.find(w => w.id === 'lgbtq-soho'), WALKS.find(w => w.id === 'changing-guard')].filter(Boolean))
       .map(w => ({href: w.id === 'hp' ? '#/walks/all' : '#/walk/' + w.id, title:w.title, meta: w.id === 'hp' ? w.meta : t(w.tag) + ' · ' + w.meta.replace(/^About /, '').split(' · ')[0] + (w.id === 'greenwich' ? ' · ' + t('through the foot tunnel') : w.id === 'hyde-park' ? ' · ' + t('{n} stops', {n: w.stops.length}) : ''), line: w.id === 'changing-guard' ? t('Foot guards and mounted guard, with the times to be in each spot.') : w.intro, color:w.color, tag:w.tag, isNew:w.isNew}));
   return items.map(w => `<a class="row-card" href="${w.href}"><span class="thumb" style="background:${w.color}">${svg(WICON[w.tag] || 'walk', 24, '#F5D9A8')}</span><span class="rc-t"><span class="rc-n">${esc(w.title)}${w.isNew ? ' <span class="badge" style="background:var(--orange);font-size:10.5px;vertical-align:2px">' + t('NEW') + '</span>' : ''}</span><span class="rc-m">${esc(w.meta)}</span><span class="rc-l">${esc(w.line)}</span></span></a>`).join('');
 }
@@ -2219,7 +2224,7 @@ function walks(all) {
     <div class="content">
       <div class="sec"><h2>${t('Ready-made walks')}</h2><a href="#/walks/all">${t('See all')}</a></div>
       ${walkRows(all)}
-      ${(() => { const A = WALKS.filter(w => w.series === 'Cabbie\'s walks'); return A.length ? `<div class="sec" id="areawalks"><h2>${t('Cabbie’s walks: one for every area')}</h2></div>` + A.map(w => `<a class="row-card" href="#/walk/${w.id}"><span class="thumb" style="background:${w.color}">${svg('cab', 24, '#F5D9A8')}</span><span class="rc-t"><span class="rc-n">${esc(w.title)}${w.isNew ? ' <span class="badge" style="background:var(--orange);font-size:10.5px;vertical-align:2px">' + t('NEW') + '</span>' : ''}</span><span class="rc-m">${esc(w.meta)}</span><span class="rc-l">${esc(w.intro)}</span></span></a>`).join('') : ''; })()}
+      ${(() => { const A = byTitle(WALKS.filter(w => w.series === 'Cabbie\'s walks')); return A.length ? `<div class="sec" id="areawalks"><h2>${t('Cabbie’s walks: one for every area')}</h2></div>` + A.map(w => `<a class="row-card" href="#/walk/${w.id}"><span class="thumb" style="background:${w.color}">${svg('cab', 24, '#F5D9A8')}</span><span class="rc-t"><span class="rc-n">${esc(w.title)}${w.isNew ? ' <span class="badge" style="background:var(--orange);font-size:10.5px;vertical-align:2px">' + t('NEW') + '</span>' : ''}</span><span class="rc-m">${esc(w.meta)}</span><span class="rc-l">${esc(w.intro)}</span></span></a>`).join('') : ''; })()}
     </div>${tabs('Walks')}`;
   wptUI('start'); wptUI('end');
   app.querySelectorAll('.chip[data-k]').forEach(b => b.onclick = () => { const k = b.dataset.k; st.i.has(k) ? st.i.delete(k) : st.i.add(k); b.classList.toggle('on'); store.set('el_int', [...st.i]); });

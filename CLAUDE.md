@@ -8,3 +8,4 @@
 - Group changes into batches rather than going live after every small change, because each Netlify build uses credits.
 - Before adding a place, check `places.json`, since it may already be in the app.
 - TODO.md is the shared to-do list. Read it at the start, tick off what you finish, add anything new Matt asks for.
+- Keep every list in the app in alphabetical order (A to Z by the name shown, ignoring "The"), unless another order clearly makes more sense: stops inside a walk go in walking order, "Nearest" lists by distance, "London's oldest" by age, search results by best match, and a seasonal walk (e.g. Christmas lights) at the top while it's showing. The app sorts walks, day plans, day trips and category lists itself, so new additions fall into place; check this after every batch.
