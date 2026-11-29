@@ -248,6 +248,8 @@ html[lang|=zh] h1,html[lang|=zh] h2,html[lang|=zh] h3,html[lang|=zh] .disp{font-
 <body>
 <!-- "Suggest a place": this hidden copy lets Netlify find the form; the real one is drawn by suggest() -->
 <form name="suggest" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="type"><input name="place"><input name="where"><input name="good_for"><textarea name="comment"></textarea><input name="first_name"><input name="ok_to_quote"><input name="from_page"></form>
+<!-- photo check: the check sheet (photo-check.html) and the "Wrong photo?" link both send to this Netlify form -->
+<form name="photocheck" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="source"><input name="wrong_ids"><input name="wrong_names"><input name="total_checked"><input name="place"><input name="from_page"></form>
 <div id="launch" aria-hidden="true"><picture>
 <!-- launch-sources:start -->
 <source media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" srcset="icons/splash/apple-splash-1320x2868.jpg?v=4">
@@ -441,7 +443,13 @@ const XMAS = p => tagIs(p, 'Christmas Day', 'New Year\'s Eve', 'New Year’s Eve
 const NEXT_SEASON_PILL = () => afterDay(11, 26) ? ['Christmas & New Year', '56086acdd234c0b824913f7de1b23cc1', '#D5EBD6', XMAS, 'Christmas Day lunches and New Year’s Eve are coming soon.'] : ['Thanksgiving', 'img/c/turkey.svg', '#FBE0C8', p => tagIs(p, 'Thanksgiving'), 'Thanksgiving dinners will be back next November.'];
 // True once today's date is past the given month/day (1-based), in the current year.
 const afterDay = (m, d) => { const n = new Date(); return n.getMonth() + 1 > m || (n.getMonth() + 1 === m && n.getDate() > d); };
-const tagIs = (p, ...t) => p.tags.some(x => t.some(y => x.toLowerCase() === y.toLowerCase()));
+/* A to Z by name: ignores a leading "The" / "Ye Olde" (The Ivy files under I) and accents (Côte sits with the Cs).
+   Names stay in English A to Z whatever language the app is in. */
+const AZ_COLL = (() => { try { return new Intl.Collator('en', {sensitivity: 'base', numeric: true}); } catch { return null; } })();
+const azKey = n => String(n || '').replace(/^(The|Ye Olde)\s+/i, '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/^[^\p{L}\p{N}]+/u, '');
+const byAZ = L => L.map(p => [azKey(p.name), p]).sort((a, b) => AZ_COLL ? AZ_COLL.compare(a[0], b[0]) : a[0].localeCompare(b[0])).map(x => x[1]);
+let SORT_PICK = null;   /* the sort someone picked on a category page, kept for the rest of this visit */
+const tagIs = (p, ...t) =>p.tags.some(x => t.some(y => x.toLowerCase() === y.toLowerCase()));
 const kw = re => p => re.test(TXT(p));
 function yearOf(p) {
   if (p.year) return p.year;   /* a set year in places.json wins over reading it from the description */
@@ -619,9 +627,16 @@ const here = () => FROM || (meReal ? me : STAY ? [STAY.lat, STAY.lng, STAY.label
 /* short = without the word "walk" (for lists) */
 function walkTime(p, short) { if (p.lat == null) return ''; const m = mins(dist(here()[0], here()[1], p.lat, p.lng)); return m > 60 ? t(short ? '{n} hr' : '{n} hr walk', {n: Math.round(m/6)/10}) : t(short ? '{n} min' : '{n} min walk', {n: m}); }
 
+/* a walk with "season": {"from": "11-15", "to": "01-06"} (month-day) only shows between those dates, every year */
+function inSeason(w) {
+  if (!w.season) return true;
+  const n = new Date(), md = (n.getMonth() + 1) * 100 + n.getDate(), num = x => { const [m, d] = String(x).split('-').map(Number); return m * 100 + d; };
+  const a = num(w.season.from), b = num(w.season.to);
+  return a <= b ? md >= a && md <= b : md >= a || md <= b;
+}
 async function load() {
   const [a, b] = await Promise.all([fetch('places.json').then(r => r.json()), fetch('walks.json').then(r => r.json())]);
-  P = a; WALKS = b; byId = Object.fromEntries(P.map(p => [p.id, p])); applyTx();
+  P = a; WALKS = b.filter(inSeason); byId = Object.fromEntries(P.map(p => [p.id, p])); applyTx();
   applyGeoCache(); geocodeMissing();
 }
 
@@ -1497,7 +1512,7 @@ function stayCard() {
   return `<div style="display:flex;flex-direction:column;gap:8px"><div class="sec"><h2>${esc(t('Near {place}', {place: t(STAY.label)}))}</h2><a href="#/nearstay">${t('See all')}</a></div>
     <div class="hscroll">${picks.map(([p, l, d]) => `<a class="ncard" href="#/place/${p.id}">${thumb(p, 56)}<span style="font-size:12px;font-weight:700;color:#A8551A;text-transform:uppercase;letter-spacing:.4px">${esc(t(l))}</span><b>${esc(p.name)}</b><span>${t('{n} min walk', {n: mins(d)})}</span></a>`).join('') || `<span class="note">${t('Nothing in the app close by yet.')}</span>`}<a class="ncard more" href="#/stay"><b>${t('Change')}</b>${svg('home2', 22, '#fff')}</a></div></div>`;
 }
-function stayScreen() {
+function stayScreen(back) {
   setTitle(t('Where are you staying?'));
   let who = (STAY && STAY.who) || 'visit';
   const AREAS = Object.entries(P.reduce((m, p) => { if (p.lat != null && p.area && !/London|Beyond/.test(p.area)) (m[p.area] = m[p.area] || []).push(p); return m; }, {})).filter(([, ps]) => ps.length >= 5).map(([a, ps]) => [a, ps.reduce((s, p) => s + p.lat, 0) / ps.length, ps.reduce((s, p) => s + p.lng, 0) / ps.length]).sort((a, b) => a[0].localeCompare(b[0]));
@@ -1521,7 +1536,7 @@ function stayScreen() {
   const msg = x => document.getElementById('stmsg').textContent = t(x);
   const done = (lat, lng, label, pc) => {
     if (!(lat > 51.25 && lat < 51.75 && lng > -0.6 && lng < 0.35)) return msg('That’s outside London. Try a London postcode or pick an area.');
-    STAY = {lat, lng, label, who, pc: pc || ''}; store.set('el_stay', STAY); location.hash = '#/nearstay';
+    STAY = {lat, lng, label, who, pc: pc || ''}; store.set('el_stay', STAY); location.hash = back === 'walks' ? '#/walks' : '#/nearstay';
   };
   document.getElementById('savepc').onclick = async () => {
     const pc = document.getElementById('pc').value.trim().toUpperCase().replace(/\s+/g, ' ');
@@ -1594,6 +1609,32 @@ function never() {
     <div class="content"><div style="display:flex;flex-direction:column;gap:6px">${neverList().map(([p, hook]) => row(p, undefined, t(hook))).join('')}</div></div>${tabs('Explore')}`;
 }
 
+/* ---------- language collections: French, Spanish, German, Italian and Chinese London (places tagged e.g. "French London").
+   The one for the app's language shows near the top of Home; all five link to each other. */
+const LANG_COLL = {
+  fr: ['French London', '__INTRO_fr__'],
+  es: ['Spanish London', '__INTRO_es__'],
+  de: ['German London', '__INTRO_de__'],
+  it: ['Italian London', '__INTRO_it__'],
+  zh: ['Chinese London', '__INTRO_zh__']
+};
+const langCollList = l => byAZ(P.filter(p => tagIs(p, LANG_COLL[l][0])));
+function langCollCard(l) {
+  if (!LANG_COLL[l]) return '';
+  const n = langCollList(l).length; if (!n) return '';
+  return `<a href="#/coll/${l}" style="display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:9px 12px;color:var(--ink);text-decoration:none;box-shadow:0 1px 3px rgba(15,30,61,.1);border-left:5px solid var(--orange)"><svg width="36" height="24" viewBox="0 0 30 20" style="border-radius:4px;flex-shrink:0;box-shadow:0 0 0 1px rgba(15,30,61,.15)" aria-hidden="true">${FLAG[l]}</svg><span style="display:flex;flex-direction:column;flex:1;min-width:0"><b class="disp" style="font-size:16px">${esc(t(LANG_COLL[l][0]))}</b><span style="font-size:13px;color:var(--muted)">${esc(t('{n} places', {n}))}</span></span>${svg('chev', 16)}</a>`;
+}
+function langCollScreen(l) {
+  if (!LANG_COLL[l]) return home();
+  const [tag, intro] = LANG_COLL[l];
+  setTitle(t(tag));
+  /* each place's link to that country is the last sentence of its Cabbie's Story */
+  const L = langCollList(l);
+  app.innerHTML = `<div class="top"><div class="row">${backBtn('#/')}<div style="display:flex;flex-direction:column"><h1 style="margin:0;font-weight:800;font-size:22px;display:flex;align-items:center;gap:8px"><svg width="30" height="20" viewBox="0 0 30 20" style="border-radius:3px;flex-shrink:0" aria-hidden="true">${FLAG[l]}</svg>${esc(t(tag))}</h1><span style="font-size:14px;color:#C9D3E6">${esc(t(intro))}</span></div></div></div>
+    <div class="content"><div style="display:flex;flex-direction:column;gap:6px">${L.map(p => row(p).replace(/<span class="rc-l">[^<]*<\/span>/, `<span class="rc-l" style="white-space:normal;color:var(--ink)">${esc(PT(p, 'link') || PT(p, 'line'))}</span>`)).join('')}</div>
+    <div class="row" style="gap:8px;flex-wrap:wrap">${Object.keys(LANG_COLL).filter(x => x !== l).map(x => `<a class="ghost" href="#/coll/${x}" style="height:40px;gap:6px"><svg width="21" height="14" viewBox="0 0 30 20" aria-hidden="true">${FLAG[x]}</svg>${esc(t(LANG_COLL[x][0]))}</a>`).join('')}</div></div>${tabs('Explore')}`;
+}
+
 /* ---------- London's oldest (Home collection): every place tagged "London's oldest", with its claim ---------- */
 const oldestList = () => P.filter(p => tagIs(p, 'London\'s oldest')).sort((a, b) => (a.since || yearOf(a) || 9999) - (b.since || yearOf(b) || 9999));
 function oldestScreen() {
@@ -1619,7 +1660,7 @@ function home() {
     <div class="content">
       <div id="results" style="display:none;flex-direction:column;gap:6px"></div>
       <div id="homebody" style="display:flex;flex-direction:column;gap:14px">
-        ${a2Strip()}${stayCard()}
+        ${a2Strip()}${langCollCard(LANG)}${stayCard()}
         <div class="hquick"><a class="qbtn" href="#/map">${svg('near', 20, '#F28C38', 2.2)}<span>${t('Near me now')}</span></a><a class="qbtn red" href="#/around">${svg('train', 20, '#fff', 2)}<span>${t('Tube &amp; Trains')}</span></a></div>
         <h2 class="hh">${t('Things to do in London')}</h2>
         <div class="hgl">${HOME_GROUPS.map(([g, ks], i) => { const c0 = CAT[ks[0]], on = i === homeOpen; return `<div class="hgrp">
@@ -1732,7 +1773,9 @@ function category(k) {
   const oldest = k === 'Pubs' ? Math.min(...list.map(yearOf).filter(Boolean)) : null;
   const areas = [...new Set(list.map(p => p.area))].sort();
   const cuisines = k === 'Restaurants' ? [...new Set(list.flatMap(p => (p.cuisine || '').split(',').map(x => x.trim())).filter(Boolean))].sort() : [];
-  const st = {pill: null, banner: false, area: '', cuisine: '', price: 0, sort: 'near'};
+  /* lists open A to Z; if someone picks another order it's remembered for this visit (every category) */
+  let sort0 = SORT_PICK || 'az'; if (sort0 === 'stay' && !STAY) sort0 = 'az'; if (sort0 === 'old' && k !== 'Pubs' && k !== 'Shopping') sort0 = 'az';
+  const st = {pill: null, banner: false, area: '', cuisine: '', price: 0, sort: sort0};
   const banHTML = b ? `<a href="#" id="banner" style="display:flex;align-items:center;gap:10px;background:var(--orange);color:var(--navy);border-radius:14px;padding:8px 12px;text-decoration:none">
       ${b.badge ? `<span style="width:32px;height:32px;border-radius:16px;background:#0F1E3D;color:#F5B83D;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:'Archivo';font-weight:800;font-size:${b.badge === 'oldest' ? 11 : 14}px">${b.badge === 'oldest' ? oldest : b.badge}</span>` : `<span style="width:32px;height:32px;border-radius:16px;background:${b.bg};display:flex;align-items:center;justify-content:center;flex-shrink:0"><img src="${b.icon}" alt="" style="width:22px;height:22px"></span>`}
       <span class="disp" style="font-weight:800;font-size:16px;flex-grow:1">${esc(t(b.label))} <span style="font-family:'Source Sans 3';font-weight:600;font-size:14px">· ${b.sub ? esc(t(b.sub)) : (bset ? bset.size : '')}</span></span>
@@ -1746,7 +1789,7 @@ function category(k) {
     </div>
     <div class="content">
       <div class="filters${k === 'Restaurants' ? ' four' : ''}">${k === 'Restaurants' ? `<select id="cuisine" aria-label="${esc(t('Cuisine'))}"><option value="">${t('Cuisine')}</option>${cuisines.map(a => `<option value="${esc(a)}">${esc(t(a))}</option>`).join('')}</select><select id="price" aria-label="${esc(t('Price'))}"><option value="0">${t('Price')}</option>${[1, 2, 3, 4].map(i => `<option value="${i}">${PRICE[i]} ${t(PRICE_SHORT[i])}</option>`).join('')}</select>` : ''}<select id="area" aria-label="${esc(t('Area'))}"><option value="">${t('Area')}</option>${areas.map(a => `<option>${esc(a)}</option>`).join('')}</select>
-      <select id="sort" aria-label="${esc(t('Sort'))}"><option value="near">${t('Nearest')}</option>${STAY ? `<option value="stay">${esc(t('Nearest to {place}', {place: STAY.label.length > 18 ? t('my stay') : t(STAY.label)}))}</option>` : ''}<option value="az">${t('A to Z')}</option>${k === 'Pubs' || k === 'Shopping' ? `<option value="old">${t('Oldest first')}</option>` : ''}</select></div>
+      <select id="sort" aria-label="${esc(t('Sort'))}">${[['az', t('A to Z')], ['near', t('Nearest')]].concat(STAY ? [['stay', esc(t('Nearest to {place}', {place: STAY.label.length > 18 ? t('my stay') : t(STAY.label)}))]] : [], k === 'Pubs' || k === 'Shopping' ? [['old', t('Oldest first')]] : []).map(([v, l]) => `<option value="${v}"${v === st.sort ? ' selected' : ''}>${l}</option>`).join('')}</select></div>
       <div id="list" style="display:flex;flex-direction:column;gap:6px"></div>
       ${k === 'Blue Plaques' ? '' : suggestLink(k)}
     </div>${tabs('Explore')}`;
@@ -1756,7 +1799,7 @@ function category(k) {
     if (st.sort === 'old' || (st.banner && b && b.test === 'oldest10')) L = L.slice().sort((a, b) => (yearOf(a) || 9999) - (yearOf(b) || 9999));
     else if (st.sort === 'stay' && STAY) L = L.slice().sort((a, b) => (a.lat == null) - (b.lat == null) || dist(STAY.lat, STAY.lng, a.lat ?? 0, a.lng ?? 0) - dist(STAY.lat, STAY.lng, b.lat ?? 0, b.lng ?? 0));
     else if (st.sort === 'near') L = L.slice().sort((a, b) => (a.lat == null) - (b.lat == null) || dist(...here().slice(0,2), a.lat ?? 0, a.lng ?? 0) - dist(...here().slice(0,2), b.lat ?? 0, b.lng ?? 0));
-    else L = L.slice().sort((a, b) => a.name.replace(/^(The|Ye Olde) /, '').localeCompare(b.name.replace(/^(The|Ye Olde) /, '')));
+    else L = byAZ(L);
     if (st.sort === 'stay' && STAY) FROM = [STAY.lat, STAY.lng];
     document.getElementById('list').innerHTML = L.length ? L.map(p => catRow(p, k)).join('') : `<div class="empty">${esc(t(pl && pl.empty ? pl.empty : 'Nothing here with those filters yet.'))}</div>`;
     FROM = null;
@@ -1769,9 +1812,10 @@ function category(k) {
   document.getElementById('area').onchange = e => { st.area = e.target.value; draw(); };
   const cu = document.getElementById('cuisine'); if (cu) cu.onchange = e => { st.cuisine = e.target.value; draw(); };
   const pz = document.getElementById('price'); if (pz) pz.onchange = e => { st.price = +e.target.value; draw(); };
-  document.getElementById('sort').onchange = e => { st.sort = e.target.value; if (st.sort === 'near' && !meReal) locate(draw); draw(); };
+  document.getElementById('sort').onchange = e => { st.sort = SORT_PICK = e.target.value; if (st.sort === 'near' && !meReal) locate(draw); draw(); };
   draw();
-  if (!meReal) locate(() => meReal && draw());
+  /* only ask for location when the list is sorted by nearest */
+  if (st.sort === 'near' && !meReal) locate(() => meReal && draw());
 }
 
 function place(id) {
@@ -1840,6 +1884,13 @@ async function gettingThere(p) {
 const PHOTO_BLOCK = new Set([298]);
 /* businesses rarely have their own Wikipedia article, so a "near and sounds similar" match is usually a different building */
 const BIZ = ['Restaurants', 'Pubs', 'Bars & Nightlife', 'Food Shops', 'Shopping', 'Games & Activities', 'Spas & Wellness', 'Markets & Food Halls', 'Theatre & Shows', 'Sport', 'Car hire'];
+/* "Wrong photo?" also tells us, quietly (Netlify form "photocheck"), so every report reaches the team */
+function reportBadPhoto(p, ph) {
+  try {
+    const body = new URLSearchParams({'form-name': 'photocheck', 'bot-field': '', source: 'Wrong photo? button', wrong_ids: String(p.id), wrong_names: p.name + ' (' + p.id + ')', total_checked: '', place: ph && ph.page ? ph.page : '', from_page: 'Place page' + (LANG !== 'en' ? ' (' + LANG + ')' : '')});
+    fetch(NATIVE ? SITE_URL : '/', {method: 'POST', mode: NATIVE ? 'no-cors' : 'same-origin', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: body.toString()}).catch(() => {});
+  } catch (e) {}
+}
 async function loadPhoto(p) {
   if (p.lat == null || p.cats.includes('Blue Plaques') || PHOTO_BLOCK.has(p.id) || store.get('el_badphoto', []).includes(p.id)) return;
   const cache = store.get('el_photo2', {});
@@ -1876,7 +1927,7 @@ async function loadPhoto(p) {
     const h = document.getElementById('hero');
     h.style.backgroundImage = `url("${ph.src}")`; h.querySelector('.heroic')?.remove();
     document.getElementById('credit').innerHTML = `${t('Photo')}: ${esc(ph.by)}, ${esc(ph.lic)}, via <a href="${esc(ph.page)}" target="_blank" rel="noopener">Wikimedia Commons</a> · <a href="#" id="badph" style="color:#C8262B;font-weight:700">${t('Wrong photo?')}</a>`;
-    document.getElementById('badph').onclick = e => { e.preventDefault(); const b = store.get('el_badphoto', []); if (!b.includes(p.id)) b.push(p.id); store.set('el_badphoto', b); h.style.backgroundImage = ''; document.getElementById('credit').textContent = t('Photo removed. Thanks, it’s on your list in About.'); };
+    document.getElementById('badph').onclick = e => { e.preventDefault(); const b = store.get('el_badphoto', []); if (!b.includes(p.id)) b.push(p.id); store.set('el_badphoto', b); h.style.backgroundImage = ''; document.getElementById('credit').textContent = t('Photo removed. Thanks, it’s on your list in About.'); reportBadPhoto(p, ph); };
   }
 }
 
@@ -2036,6 +2087,115 @@ const INTERESTS = {
   'LGBTQ+': p => p.tags.includes('LGBTQ+'),
 };
 const WICON = {'Writers':'scroll','Royal':'arch','Royal Parks':'tree','Film & TV':'bolt','Day out':'arch','Music':'note','LGBTQ+':'heart'};
+/* ---------- Make My Walk: where the walk starts and (if wanted) finishes ----------
+   Kept on the phone: el_wstart / el_wend = {k: 'here' | 'stay' | 'stn' | 'place' | 'map', lat, lng, label, id}.
+   'here' = the phone's location (as before); 'stay' always uses the current saved STAY. */
+async function loadSTN() { try { if (!STN) STN = await fetch('stations.json').then(r => r.json()); } catch { STN = []; } return STN; }
+const WPT_KINDS = [['here', 'Where I am'], ['stay', 'My stay'], ['stn', 'A station'], ['place', 'A place in the app'], ['map', 'Pick on the map']];
+const WPT_OPEN = {};
+const wptKey = which => which === 'end' ? 'el_wend' : 'el_wstart';
+function wptGet(which) {
+  const v = store.get(wptKey(which), null);
+  if (v && v.k === 'stay') return STAY ? {k: 'stay', lat: STAY.lat, lng: STAY.lng} : which === 'start' ? {k: 'here'} : null;
+  if (v && v.k !== 'here' && v.lat != null) return v;
+  return which === 'start' ? {k: 'here'} : null;
+}
+const wptName = v => !v ? '' : v.k === 'here' ? t('where you are') : v.k === 'stay' ? t('where you’re staying') : v.k === 'map' ? (v.label || t('your spot on the map')) : v.label;
+function wptLine(which) {
+  const v = wptGet(which);
+  if (which === 'end') return v ? t('Finish near: {place}', {place: v.k === 'stay' ? t('My stay') : v.label || t('Spot on the map')}) : '';
+  return t('Start: {place}', {place: v.k === 'here' ? t('Where I am') : v.k === 'stay' ? t('My stay') : v.label || t('Spot on the map')});
+}
+function wptMatches(kind, q) {
+  const n = sNorm(q).replace(/^the /, ''); if (n.length < 2) return [];
+  const score = name => { const x = sNorm(name).replace(/^the /, ''); return x.startsWith(n) ? 0 : (' ' + x).includes(' ' + n) ? 1 : x.includes(n) ? 2 : 9; };
+  const L = kind === 'stn'
+    ? (STN || []).map(s => ({label: s[0], lat: s[1], lng: s[2], sub: s[3].join(' · ')}))
+    : P.filter(p => p.lat != null).map(p => ({label: p.name, lat: p.lat, lng: p.lng, id: p.id, sub: p.area}));
+  return L.map(x => [x, score(x.label)]).filter(x => x[1] < 9).sort((a, b) => a[1] - b[1] || a[0].label.length - b[0].label.length).slice(0, 6).map(x => x[0]);
+}
+/* the "Start from" / "Finish near" choices on the Make My Walk card */
+function wptUI(which) {
+  const box = document.getElementById('wpt-' + which); if (!box) return;
+  const cur = wptGet(which), open = WPT_OPEN[which];
+  if (which === 'end' && !cur && !open) {
+    box.innerHTML = `<button type="button" class="wadd" style="align-self:flex-start;border:0;background:none;padding:2px 0;font:inherit;font-size:14px;font-weight:700;color:#A8551A">+ ${t('Finish near… (optional)')}</button>`;
+    box.querySelector('.wadd').onclick = () => { WPT_OPEN.end = 'pick'; wptUI('end'); };
+    return;
+  }
+  const on = open && open !== 'pick' ? open : cur ? cur.k : 'none';
+  const kinds = (which === 'end' ? [['none', 'No finish']] : []).concat(WPT_KINDS.filter(([k]) => which === 'start' || k !== 'here'));
+  const search = open === 'stn' || open === 'place';
+  box.innerHTML = `${which === 'end' ? `<span class="lbl">${t('Finish near (optional)')}</span>` : ''}
+    <div class="chips">${kinds.map(([k, l]) => k === 'stay' && !STAY ? `<a class="chip" href="#/stay/walks" style="display:inline-flex;align-items:center;text-decoration:none;border-style:dashed">${t('Set my stay')}</a>` : `<button type="button" class="chip${on === k ? ' on' : ''}" data-wk="${k}">${esc(t(l))}</button>`).join('')}</div>
+    ${search ? `<div style="display:flex;flex-direction:column;gap:4px"><input class="wq" type="search" enterkeyhint="search" autocomplete="off" aria-label="${esc(t(open === 'stn' ? 'Find a station' : 'Find a place'))}" placeholder="${esc(t(open === 'stn' ? 'Type a station, e.g. Baker Street' : 'Type a place, e.g. British Museum'))}" style="height:44px;border-radius:12px;border:1px solid #C9D1DE;padding:0 12px;font-size:16px;width:100%"><div class="wres" style="display:flex;flex-direction:column"></div></div>` : ''}
+    ${(which === 'start' || cur) && !search ? `<span class="wline" style="font-size:14px;font-weight:700;color:var(--navy)">${esc(wptLine(which))}</span>` : ''}`;
+  box.querySelectorAll('[data-wk]').forEach(b => b.onclick = () => {
+    const k = b.dataset.wk;
+    if (k === 'stn' || k === 'place') { WPT_OPEN[which] = k; wptUI(which); const q = box.querySelector('.wq'); if (q) q.focus(); if (k === 'stn') loadSTN(); return; }
+    if (k === 'map') { location.hash = '#/pickspot/' + which; return; }
+    WPT_OPEN[which] = null;
+    store.set(wptKey(which), k === 'none' ? null : {k});
+    wptUI(which);
+  });
+  const q = box.querySelector('.wq');
+  if (q) q.oninput = async () => {
+    if (open === 'stn') await loadSTN();
+    const res = box.querySelector('.wres'), M = wptMatches(open, q.value);
+    res.innerHTML = q.value.trim().length < 2 ? '' : M.length ? M.map((x, i) => `<button type="button" data-i="${i}" style="display:flex;flex-direction:column;align-items:flex-start;border:0;border-bottom:1px solid #EEF1F5;background:none;text-align:left;padding:8px 4px;min-height:46px;font:inherit;color:var(--ink)"><b style="font-size:15px">${esc(x.label)}</b><span style="font-size:12.5px;color:var(--muted)">${esc(x.sub || '')}</span></button>`).join('') : `<span style="font-size:14px;color:var(--muted);padding:6px 4px">${t('Nothing found. Try another spelling.')}</span>`;
+    res.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { const x = M[+b.dataset.i]; store.set(wptKey(which), {k: open, lat: x.lat, lng: x.lng, label: x.label, id: x.id}); WPT_OPEN[which] = null; wptUI(which); });
+  };
+}
+/* full-screen map: tap a spot to start (or finish) the walk there */
+function pickSpot(which) {
+  which = which === 'end' ? 'end' : 'start';
+  setTitle(t('Pick on the map'));
+  const was = store.get(wptKey(which), null);
+  let pt = was && was.k === 'map' ? [was.lat, was.lng] : null, mk = null;
+  app.innerHTML = `<div class="top"><div class="row">${backBtn('#/walks')}<div style="display:flex;flex-direction:column"><h1 style="margin:0;font-weight:800;font-size:22px">${t(which === 'end' ? 'Where should it finish?' : 'Where should it start?')}</h1><span style="font-size:14px;color:#C9D3E6">${t('Tap the map to drop a pin')}</span></div></div></div>
+    <div style="position:relative"><div id="leaf" style="height:calc(100vh - 250px);min-height:320px"></div>
+      <div class="overlay" style="bottom:12px;left:12px;right:12px"><button class="bigbtn orange" id="usespot" style="height:48px;width:100%" disabled>${t('Use this spot')}</button></div></div>
+    ${tabs('Walks')}`;
+  const btn = document.getElementById('usespot');
+  const drop = (m, q) => { pt = q; if (mk) mk.setLngLat(lngLat(q)); else mk = domMarker(m, q, `<div style="width:26px;height:26px;border-radius:13px 13px 13px 0;transform:rotate(-45deg);background:#C8262B;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)"></div>`, 'bottom', [0, -4]); btn.disabled = false; };
+  loadSTN();
+  makeMap('leaf', {center: pt || (STAY ? [STAY.lat, STAY.lng] : CONFIG.demoStart), zoom: 14}).then(m => {
+    if (!m) return;
+    if (pt) drop(m, pt);
+    m.on('click', e => drop(m, [e.lngLat.lat, e.lngLat.lng]));
+  }).catch(e => console.error('Map could not start', e));
+  btn.onclick = () => {
+    if (!pt) return;
+    if (!(pt[0] > 51.25 && pt[0] < 51.75 && pt[1] > -0.6 && pt[1] < 0.35)) return toast('Pick a spot in London');
+    const ns = (STN || []).map(s => [s[0], dist(pt[0], pt[1], s[1], s[2])]).sort((a, b) => a[1] - b[1])[0];
+    store.set(wptKey(which), {k: 'map', lat: pt[0], lng: pt[1], label: ns && ns[1] < 800 ? t('Near {place}', {place: ns[0]}) : t('Spot on the map')});
+    WPT_OPEN[which] = null;
+    location.hash = '#/walks';
+  };
+}
+/* ---------- saved walks (My List → My walks), kept on the phone so they work on the day, even offline ----------
+   A ready-made walk is kept by its id (so it stays up to date and in the app's language); anything else is kept whole. */
+const savedWalks = () => store.get('el_mywalks', []);
+const walkKey = w => WALKS.some(x => x.id === w.id && x._en) ? w.id : w.savedId || null;
+function isWalkSaved(w) { const k = walkKey(w); return !!k && savedWalks().some(x => (x.ref || x.id) === k); }
+function saveWalk(w) {
+  const L = savedWalks();
+  if (WALKS.some(x => x.id === w.id && x._en)) { if (!L.some(x => x.ref === w.id)) L.unshift({ref: w.id, title: w.title, at: Date.now()}); }
+  else {
+    const id = 'saved-' + Date.now().toString(36);
+    L.unshift({id, title: w.title, meta: w.meta, intro: w.intro, color: w.color || '#F28C38', tag: 'My walk', start: w.start || null, at: Date.now(),
+      stops: w.stops.map(s => ({name: s.name, lat: s.lat, lng: s.lng, note: s.note || '', id: s.id || undefined, route: s.route || undefined})), further: w.further || undefined});
+    w.savedId = id;
+  }
+  store.set('el_mywalks', L);
+}
+function unsaveWalk(key) { store.set('el_mywalks', savedWalks().filter(x => (x.ref || x.id) !== key)); }
+async function shareWalk(w) {
+  const gm = w.stops.length ? `https://www.google.com/maps/dir/?api=1&travelmode=walking&origin=${w.stops[0].lat},${w.stops[0].lng}&destination=${w.stops.at(-1).lat},${w.stops.at(-1).lng}&waypoints=${w.stops.slice(1, -1).slice(0, 9).map(s => s.lat + ',' + s.lng).join('|')}` : '';
+  const txt = w.title + '\n' + w.stops.map((s, i) => (i + 1) + '. ' + s.name).join('\n') + (gm ? '\n\n' + t('Walking route:') + ' ' + gm : '') + '\n\n' + t('From Explore London, a cabbie’s guide');
+  try { if (navigator.share) await navigator.share({title: w.title, text: txt}); else { await navigator.clipboard.writeText(txt); toast('Walk copied'); } } catch {}
+}
+
 function walkRows(all) {
   const hp = WALKS.filter(w => w.id.startsWith('hp-'));
   const items = all ? WALKS.map(w => ({href:'#/walk/' + w.id, title:w.title, meta:w.meta, line:w.intro, color:w.color, tag:w.tag, isNew:w.isNew}))
@@ -2052,13 +2212,16 @@ function walks(all) {
         <div class="row"><span style="width:36px;height:36px;border-radius:18px;background:var(--orange);display:flex;align-items:center;justify-content:center">${svg('walk', 20, '#0F1E3D', 2.2)}</span><span style="display:flex;flex-direction:column"><b class="disp" style="font-size:17px">${t('Make My Walk')}</b><span style="font-size:13px;color:var(--muted)">${t('Pick what you like and how long you’ve got')}</span></span></div>
         <span class="lbl">${t('I’m into')}</span><div class="chips">${Object.keys(INTERESTS).map(k => `<button class="chip${st.i.has(k) ? ' on' : ''}" data-k="${k}">${esc(t(k))}</button>`).join('')}</div>
         <span class="lbl">${t('I’ve got')}</span><div class="mins">${[[30, t('{n} min', {n: 30})], [60, t('1 hour')], [120, t('{n} hours', {n: 2})], [240, t('Half day')]].map(([m, l]) => `<button data-t="${m}" class="${m === st.t ? 'on' : ''}" style="height:36px"><b>${l}</b></button>`).join('')}</div>
-        <button class="bigbtn orange" id="build" style="height:46px">${t('Build my walk from here')} ${svg('arrow', 18, '#0F1E3D', 2.4)}</button>
+        <span class="lbl">${t('Start from')}</span><div id="wpt-start" style="display:flex;flex-direction:column;gap:8px"></div>
+        <div id="wpt-end" style="display:flex;flex-direction:column;gap:8px"></div>
+        <button class="bigbtn orange" id="build" style="height:46px">${t('Build my walk')} ${svg('arrow', 18, '#0F1E3D', 2.4)}</button>
       </div></div>
     <div class="content">
       <div class="sec"><h2>${t('Ready-made walks')}</h2><a href="#/walks/all">${t('See all')}</a></div>
       ${walkRows(all)}
     </div>${tabs('Walks')}`;
-  app.querySelectorAll('.chip').forEach(b => b.onclick = () => { const k = b.dataset.k; st.i.has(k) ? st.i.delete(k) : st.i.add(k); b.classList.toggle('on'); store.set('el_int', [...st.i]); });
+  wptUI('start'); wptUI('end');
+  app.querySelectorAll('.chip[data-k]').forEach(b => b.onclick = () => { const k = b.dataset.k; st.i.has(k) ? st.i.delete(k) : st.i.add(k); b.classList.toggle('on'); store.set('el_int', [...st.i]); });
   app.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { st.t = +b.dataset.t; store.set('el_time', st.t); app.querySelectorAll('[data-t]').forEach(x => x.classList.toggle('on', x === b)); });
   document.getElementById('build').onclick = () => { if (!st.i.size) return toast('Pick at least one interest'); location.hash = '#/mywalk'; };
   app.querySelectorAll('.soon').forEach(a => a.onclick = e => { e.preventDefault(); toast('Coming in the next version'); });
@@ -2067,17 +2230,26 @@ function walks(all) {
 function buildWalk() {
   const ints = store.get('el_int', ['Music', 'Blue plaques']), T = store.get('el_time', 60);
   const ok = p => p.lat != null && ints.some(k => INTERESTS[k] && INTERESTS[k](p));
-  const [a, b] = here(); const reach = T * CONFIG.walkSpeed * 0.5;
-  let pool = P.filter(ok).filter(p => dist(a, b, p.lat, p.lng) <= reach);
-  const stops = []; let cur = [a, b], left = T;
+  const S = wptGet('start'), E = wptGet('end'), sp = CONFIG.walkSpeed;
+  const [a, b] = S.k === 'here' ? here() : [S.lat, S.lng];
+  const end = E && dist(a, b, E.lat, E.lng) > 150 ? E : null, toEnd = (x, y) => end ? dist(x, y, end.lat, end.lng) : 0;
+  /* with a finish point: stops are picked inside the stretch between start and finish, each one heading that way, leaving time to get there */
+  const direct = toEnd(a, b) / sp, T0 = end ? Math.max(T, Math.ceil(direct) + 10) : T;
+  const reach = end ? Math.max(T * sp * 0.6, toEnd(a, b) * 1.25) : T * sp * 0.5;
+  let pool = P.filter(ok).filter(p => end ? dist(a, b, p.lat, p.lng) + toEnd(p.lat, p.lng) <= reach : dist(a, b, p.lat, p.lng) <= reach);
+  if (end && end.id) pool = pool.filter(p => p.id !== end.id);
+  const stops = []; let cur = [a, b], left = T0;
+  const dwell = T >= 120 ? 12 : 7, cost = p => dist(cur[0], cur[1], p.lat, p.lng) + (end ? 0.6 * Math.max(0, toEnd(p.lat, p.lng) - toEnd(cur[0], cur[1])) : 0);
   while (pool.length && stops.length < 12) {
-    pool.sort((x, y) => dist(cur[0], cur[1], x.lat, x.lng) - dist(cur[0], cur[1], y.lat, y.lng));
-    const n = pool[0], walk = dist(cur[0], cur[1], n.lat, n.lng) / CONFIG.walkSpeed, dwell = T >= 120 ? 12 : 7;
-    if (walk + dwell > left) break;
-    stops.push({name: n.name, lat: n.lat, lng: n.lng, note: PT(n, 'story') || PT(n, 'line'), id: n.id, at: Math.round(T - left + walk)});
-    left -= walk + dwell; cur = [n.lat, n.lng]; pool = pool.slice(1);
+    pool.sort((x, y) => cost(x) - cost(y));
+    const i = pool.findIndex(n => dist(cur[0], cur[1], n.lat, n.lng) / sp + dwell + toEnd(n.lat, n.lng) / sp <= left);
+    if (i < 0) break;
+    const n = pool[i], walk = dist(cur[0], cur[1], n.lat, n.lng) / sp;
+    stops.push({name: n.name, lat: n.lat, lng: n.lng, note: PT(n, 'story') || PT(n, 'line'), id: n.id, at: Math.round(T0 - left + walk)});
+    left -= walk + dwell; cur = [n.lat, n.lng]; pool.splice(i, 1);
   }
-  return {id: 'mine', title: t('My walk: {list}', {list: ints.map(x => t(x)).join(', ')}), meta: t('{n} stops · about {time}', {n: stops.length, time: T >= 60 ? (T === 60 ? t('1 hour') : t('{n} hours', {n: T / 60})) : t('{n} min', {n: T})}), intro: meReal ? t('Built from where you are now.') : t('Built from {place}. In London with location on, it starts where you are.', {place: CONFIG.demoStart[2]}), color: '#F28C38', stops, start: [a, b]};
+  if (end) { const ep = end.id && byId[end.id]; stops.push({name: end.k === 'stay' ? t('Where you’re staying') : end.k === 'map' ? end.label : end.label, lat: end.lat, lng: end.lng, note: ep ? PT(ep, 'line') : t('The end of your walk.'), id: ep ? ep.id : undefined, at: Math.round(T0 - left + toEnd(cur[0], cur[1]) / sp)}); }
+  return {id: 'mine', title: t('My walk: {list}', {list: ints.map(x => t(x)).join(', ')}), meta: t('{n} stops · about {time}', {n: stops.length, time: T >= 60 ? (T === 60 ? t('1 hour') : t('{n} hours', {n: T / 60})) : t('{n} min', {n: T})}), intro: (S.k !== 'here' ? t('Built from {place}.', {place: wptName(S)}) : meReal ? t('Built from where you are now.') : t('Built from {place}. In London with location on, it starts where you are.', {place: CONFIG.demoStart[2]})) + (end ? ' ' + t('Finishes near {place}.', {place: wptName(end)}) : ''), color: '#F28C38', stops, start: [a, b]};
 }
 /* two-route walks (Changing the Guard): number badges coloured by route – red foot guards, gold mounted guard, navy for both */
 function numSty(s) { return s.route === 'foot' ? 'background:#C8102E;color:#fff' : s.route === 'mounted' ? 'background:#F9B10F;color:#0F1E3D' : 'background:#0F1E3D;color:#fff'; }
@@ -2127,21 +2299,35 @@ function walkScreen(id) {
   let w = id === 'mine' ? buildWalk() : WALKS.find(x => x.id === id);
   if (!w && id && id.startsWith('plan-') && PLANS) { const pl = PLANS.find(x => 'plan-' + x.n === id); if (pl) { const st = pl.stops.filter(x => !x.meal).map(x => (x.ids || []).map(i => byId[i]).find(q => q && q.lat != null)).filter(Boolean); w = {id, title: t('{name}: the route', {name: pl.title}), meta: t('{n} stops', {n: st.length}), intro: pl.sub + '. ' + t('Meal stops are left out of the map.'), color: '#0F1E3D', stops: st.filter((q, i, A) => A.indexOf(q) === i).map(q => ({name: q.name, lat: q.lat, lng: q.lng, note: q.line, id: q.id}))}; } }
   if (!w && id && id.startsWith('trip-') && TRIPS) { const tp = TRIPS.find(x => 'trip-' + x.id === id); if (tp) w = {id, title: t('{name}: walking route', {name: tp.title}), meta: t('{n} stops · from the station', {n: tp.stops.length}), intro: tp.intro, color: tp.color, stops: tp.stops}; }
+  if (!w && id && id.startsWith('saved-')) w = savedWalks().find(x => x.id === id);
   if (!w) return walks();
+  if (id && id.startsWith('saved-')) w.savedId = id;
   setTitle(w.title);
+  const ready = WALKS.some(x => x.id === w.id && x._en), canSave = w.stops.length && !w.routes || ready;
   const total = w.stops.reduce((s, x, i, A) => s + (i ? dist(A[i-1].lat, A[i-1].lng, x.lat, x.lng) : 0), 0);
   const gm = w.stops.length ? `https://www.google.com/maps/dir/?api=1&travelmode=walking&origin=${w.stops[0].lat},${w.stops[0].lng}&destination=${w.stops.at(-1).lat},${w.stops.at(-1).lng}&waypoints=${w.stops.slice(1, -1).slice(0, 9).map(s => s.lat + ',' + s.lng).join('|')}` : '';
   app.innerHTML = `<div class="top"><div class="row">${backBtn('#/walks')}<div style="display:flex;flex-direction:column;min-width:0"><h1 style="margin:0;font-weight:800;font-size:20px;line-height:1.15">${esc(w.title)}</h1><span style="font-size:13.5px;color:#C9D3E6">${esc(w.meta)}${total && !w.routes ? ' · ' + t('{n} km walking', {n: (total / 1000).toFixed(1)}) : ''}</span></div></div></div>
     <div style="height:300px;position:relative"><div id="leaf"></div></div>
     <div class="content">
+      ${ready ? `<button type="button" id="wsave1" style="align-self:flex-start;display:flex;align-items:center;gap:6px;border:0;background:#FFF4E8;border-radius:16px;padding:6px 12px;font:inherit;font-size:14px;font-weight:700;color:#A8551A">${svg('heart', 16, '#A8551A', 2.2)} <span id="wsave1l"></span></button>` : ''}
       <p style="margin:0;font-size:15px;line-height:1.45">${esc(w.intro)}</p>
       ${w.stops.length ? `<button class="bigbtn orange" id="alerts" style="height:46px">${svg('walk', 18, '#0F1E3D', 2.2)} <span id="alertlbl">${t('Start walk: buzz me at each stop')}</span></button><span class="note" id="alertnote" style="display:none"></span>` : ''}
       ${w.legend ? `<div class="row" style="gap:14px;flex-wrap:wrap">${w.legend.map(([l, c]) => `<span style="display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700"><i style="width:22px;height:5px;border-radius:3px;background:${c}"></i>${esc(t('{name} route', {name: t(l)}))}</span>`).join('')}</div>` : ''}
-      ${w.routes ? '' : w.stops.length ? `<div class="row" style="gap:8px"><a class="bigbtn" style="flex:1;height:46px" target="_blank" rel="noopener" href="${gm}">${svg('walk', 18, '#F28C38', 2.2)} ${t('Open in Google Maps')}</a>${id === 'mine' ? `<a class="ghost" href="#/mywalk" onclick="setTimeout(()=>route(),0)">${t('Rebuild')}</a>` : ''}</div>` : `<div class="empty">${t('No matching places close enough. Try more interests or more time.')}</div>`}
+      ${w.routes ? '' : w.stops.length ? `<div class="row" style="gap:8px"><a class="bigbtn" style="flex:1;height:46px" target="_blank" rel="noopener" href="${gm}">${svg('walk', 18, '#F28C38', 2.2)} ${t('Open in Google Maps')}</a>${id === 'mine' ? `<a class="ghost" href="#/mywalk" onclick="setTimeout(()=>route(),0)">${t('Rebuild')}</a>` : ''}</div>${!ready && canSave ? `<div class="row" style="gap:8px"><button class="ghost" id="wsave2" style="flex:1">${svg('heart', 18, 'currentColor', 2.2)}&nbsp;<span id="wsave2l"></span></button><button class="ghost" id="wshare" style="flex:1">${svg('share', 18)}&nbsp;${t('Share')}</button></div>` : ''}` : `<div class="empty">${t('No matching places close enough. Try more interests or more time.')}</div>`}
       ${w.stops.map((s, i) => `<div class="stop"><span class="num" style="flex-shrink:0${s.route ? ';' + numSty(s) : ''}">${i + 1}</span><span style="display:flex;flex-direction:column;gap:2px"><b class="disp" style="font-size:15px">${s.id ? `<a href="#/place/${s.id}" style="text-decoration:none">${esc(s.name)}</a>` : esc(s.name)}</b><span style="font-size:14px;line-height:1.4">${esc(s.note)}</span></span></div>`).join('')}
+      ${(w.related || []).map(r => WALKS.find(x => x.id === r)).filter(Boolean).map(r => `<a href="#/walk/${r.id}" class="row-card" style="padding:8px"><span class="thumb" style="width:44px;height:44px;background:${r.color}">${svg(WICON[r.tag] || 'walk', 22, '#F5D9A8')}</span><span class="rc-t"><span class="rc-m" style="font-weight:700;color:#A8551A">${t('Try this walk too')}</span><span class="rc-n">${esc(r.title)}</span></span></a>`).join('')}
       ${(w.further || []).length ? `<div class="story" style="gap:8px"><b class="k">${t('Further afield')}</b>${w.further.map(x => `<span style="font-size:14px;line-height:1.4">${x.id ? `<a href="#/place/${x.id}" style="font-weight:700;color:inherit">${esc(x.name)}</a>` : `<b>${esc(x.name)}</b>`} · ${esc(x.note)}</span>`).join('')}</div>` : ''}
       <p class="note">${w.routes ? t('Routes are a guide to where the guards go. Timings are for a weekday ceremony day.') : t('Route lines are drawn straight between stops. Google Maps gives the real walking route.')}</p>
     </div>${tabs('Walks')}`;
+  /* save for later (My List → My walks) and share */
+  const sv = () => {
+    const on = isWalkSaved(w), l1 = document.getElementById('wsave1l'), l2 = document.getElementById('wsave2l');
+    if (l1) l1.textContent = on ? t('Saved in My List · tap to remove') : t('Plan ahead: save this walk');
+    if (l2) l2.textContent = on ? t('Saved in My List') : t('Save this walk');
+  };
+  ['wsave1', 'wsave2'].forEach(x => { const b = document.getElementById(x); if (b) b.onclick = () => { if (isWalkSaved(w)) { unsaveWalk(walkKey(w)); toast('Taken off My List'); if (w.savedId) w.savedId = null; } else { saveWalk(w); toast('Saved in My List'); } sv(); }; });
+  sv();
+  const shb = document.getElementById('wshare'); if (shb) shb.onclick = () => shareWalk(w);
   const ab = document.getElementById('alerts');
   if (ab) ab.onclick = () => {
     const lbl = document.getElementById('alertlbl'), nt = document.getElementById('alertnote');
@@ -2173,7 +2359,7 @@ function walkScreen(id) {
     if (w.start) domMarker(m, w.start, '<div class="me"></div>');
     w.stops.forEach((s, i) => domMarker(m, [s.lat, s.lng], `<div class="num" title="${esc(s.time ? s.time + ' · ' + s.name : s.name)}"${s.route ? ` style="${numSty(s)}"` : ''}>${i + 1}</div>`));
   }).catch(e => console.error('Map could not start', e));
-  if (id === 'mine' && !meReal) locate(() => { if (meReal) walkScreen('mine'); });
+  if (id === 'mine' && !meReal && wptGet('start').k === 'here') locate(() => { if (meReal) walkScreen('mine'); });
 }
 
 /* ---------- my list ---------- */
@@ -2189,15 +2375,19 @@ function myList(view) {
   const groups = {}; L0.forEach(p => (groups[p.area] = groups[p.area] || []).push(p));
   const big = Object.entries(groups).sort((a, b) => b[1].length - a[1].length)[0];
   const plaques = P.filter(p => p.cats.includes('Blue Plaques')), seen = plaques.filter(p => visited.has(p.id)).length;
+  const MW = savedWalks().map(x => x.ref ? [x.ref, WALKS.find(y => y.id === x.ref)] : [x.id, x]).filter(x => x[1]);
+  const myWalks = MW.length ? `<div class="sec" style="margin-top:2px"><h2>${t('My walks')}</h2></div><div style="display:flex;flex-direction:column;gap:6px">${MW.map(([key, w]) => `<div class="row-card" style="padding:8px"><span class="thumb" style="width:44px;height:44px;background:${w.color || '#F28C38'}">${svg(WICON[w.tag] || 'walk', 22, '#F5D9A8')}</span><a href="#/walk/${esc(key)}" class="rc-t" style="text-decoration:none"><span class="rc-n">${esc(w.title)}</span><span class="rc-m">${esc(t('{n} stops', {n: w.stops.length}))}</span></a><button class="iconbtn light wdel" data-w="${esc(key)}" aria-label="${esc(t('Remove'))}" style="width:36px;height:36px;box-shadow:none;flex-shrink:0">✕</button></div>`).join('')}</div>` : '';
   app.innerHTML = `<div class="top"><div class="row" style="justify-content:space-between"><div style="display:flex;flex-direction:column"><h1 style="margin:0;font-weight:800;font-size:24px">${t('My List')}</h1><span style="font-size:14px;color:#C9D3E6">${t('{n} saved · {v} visited · kept on this phone', {n: L0.length, v: L0.filter(p => visited.has(p.id)).length})}</span></div>
       <button class="iconbtn" id="share" aria-label="${esc(t('Share my list'))}" style="width:auto;padding:0 14px;gap:6px;font-weight:700">${svg('share', 16)} ${t('Share')}</button></div>
       <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--navy2);border-radius:14px;padding:4px;gap:4px">${[['area','By area'],['near','Nearest'],['map','On the map']].map(([v, l]) => `<a href="#/list/${v}" style="height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.05;text-decoration:none;font-weight:700;font-size:${LANG === 'en' ? 15 : 14}px;${view === v ? 'background:#fff;color:var(--navy)' : 'color:#fff'}">${t(l)}</a>`).join('')}</div></div>
     <div class="content">
       ${big && big[1].length >= 3 ? `<a href="#/daywalk/${encodeURIComponent(big[0])}" style="display:flex;align-items:center;gap:12px;background:var(--orange);border-radius:16px;padding:10px 12px;text-decoration:none"><span style="width:40px;height:40px;border-radius:20px;background:#F5D9A8;display:flex;align-items:center;justify-content:center;flex-shrink:0">${svg('walk', 22, '#0F1E3D', 2.2)}</span><span style="display:flex;flex-direction:column"><b class="disp">${t('Make a day of it')}</b><span style="font-size:13.5px">${t(big[1].length * 12 / 60 >= 1.5 ? '{n} of your places are in {area}. Walk them in about {h} hours.' : '{n} of your places are in {area}. Walk them in about {h} hour.', {n: big[1].length, area: esc(big[0]), h: Math.max(1, Math.round(big[1].length * 12 / 60))})}</span></span></a>` : ''}
+      ${myWalks}
       <div style="display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:8px 12px;box-shadow:0 1px 2px rgba(15,30,61,.08)"><span class="plaquedot" style="width:30px;height:30px;flex-shrink:0"></span><span style="display:flex;flex-direction:column;gap:4px;flex:1"><span style="display:flex;justify-content:space-between;font-size:13.5px"><b>${t('Plaque collector')}</b><span style="color:var(--muted)">${t('{n} of {total} spotted', {n: seen, total: plaques.length})}</span></span><span style="height:6px;border-radius:3px;background:#E3E8F0;display:block"><span style="display:block;width:${plaques.length ? Math.round(seen / plaques.length * 100) : 0}%;height:6px;border-radius:3px;background:var(--plaque)"></span></span></span></div>
-      ${view === 'map' ? `<div style="height:420px;border-radius:16px;overflow:hidden;position:relative"><div id="leaf"></div></div>` : view === 'near' && L0.length ? L0.slice().sort((a, b) => (a.lat == null) - (b.lat == null) || dist(...here().slice(0,2), a.lat ?? 0, a.lng ?? 0) - dist(...here().slice(0,2), b.lat ?? 0, b.lng ?? 0)).map(p => listRow(p)).join('') : L0.length ? Object.entries(groups).sort((x, y) => y[1].length - x[1].length || x[0].localeCompare(y[0])).map(([a, ps]) => `<h2 style="margin:4px 0 0;font-size:15px;font-weight:800;display:flex;justify-content:space-between"><span>${esc(a)}</span><span style="font-family:'Source Sans 3';color:var(--muted)">${ps.length}</span></h2>${ps.map(p => listRow(p)).join('')}`).join('')
+      ${view === 'map' ? `<div style="height:420px;border-radius:16px;overflow:hidden;position:relative"><div id="leaf"></div></div>` : view === 'near' && L0.length ? L0.slice().sort((a, b) => (a.lat == null) - (b.lat == null) || dist(...here().slice(0,2), a.lat ?? 0, a.lng ?? 0) - dist(...here().slice(0,2), b.lat ?? 0, b.lng ?? 0)).map(p => listRow(p)).join('') : L0.length ? Object.entries(groups).sort((x, y) => y[1].length - x[1].length || x[0].localeCompare(y[0])).map(([a, ps]) => `<h2 style="margin:4px 0 0;font-size:15px;font-weight:800;display:flex;justify-content:space-between"><span>${esc(a)}</span><span style="font-family:'Source Sans 3';color:var(--muted)">${ps.length}</span></h2>${byAZ(ps).map(p => listRow(p)).join('')}`).join('')
         : `<div class="empty">${t('Tap the heart on any place to save it here. Your list stays on this phone, no sign-up needed.')}</div>`}
     </div>${tabs('My List')}`;
+  app.querySelectorAll('.wdel').forEach(b => b.onclick = () => { unsaveWalk(b.dataset.w); myList(view); });
   app.querySelectorAll('.tick').forEach(b => b.onclick = () => { const i = +b.dataset.id; visited.has(i) ? visited.delete(i) : visited.add(i); persist(); myList(view); });
   if (view === 'map') {
     /* saved places: the same pin layer as the Map tab; tap a pin to open the place */
@@ -2439,10 +2629,12 @@ function route() {
   if (a === 'plans') return plansScreen();
   if (a === 'plan') return planScreen(b);
   if (a === 'trip') return tripScreen(b);
-  if (a === 'stay') return stayScreen();
+  if (a === 'stay') return stayScreen(b);
+  if (a === 'pickspot') return pickSpot(b);
   if (a === 'nearstay') return nearStayScreen();
   if (a === 'never') return never();
   if (a === 'oldest') return oldestScreen();
+  if (a === 'coll') return langCollScreen(b);
   if (a === 'about') return about(b);
   if (a === 'otd') return otdScreen(b);
   if (a === 'suggest') return suggest(b);

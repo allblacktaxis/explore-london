@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Photo check · Explore London</title>
+<!-- Matt's photo check sheet. Not linked from the app. It shows the photo the app finds on Wikipedia for each place
+     (from photo-check.json, made by scripts/photo_check.py). Every card starts as Right; tap Wrong on the bad ones,
+     then "Send my list" posts the wrong ids to the Netlify form "photocheck". Choices are kept on this phone. -->
+<style>
+:root{--navy:#0F1E3D;--orange:#F28C38;--ink:#14213D;--muted:#5D6B82;--line:#DDE3EC;--bg:#F4F6FA;--red:#C8262B;--green:#2F7A4A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:12px 16px 10px;display:flex;flex-direction:column;gap:8px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+h1{margin:0;font-size:20px}
+#count{font-size:15px;color:#C9D3E6}
+#count b{color:#fff}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+select{height:44px;border-radius:12px;border:0;padding:0 10px;font-size:15px;background:#fff;color:var(--ink);width:100%;min-width:0}
+.only{display:flex;align-items:center;gap:8px;font-size:14px;color:#C9D3E6}
+.only input{width:22px;height:22px}
+main{max-width:640px;margin:0 auto;padding:12px 16px 120px;display:flex;flex-direction:column;gap:14px}
+.help{background:#FFF4E8;border-radius:14px;padding:10px 12px;font-size:14.5px}
+.card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 1px 3px rgba(15,30,61,.12);border:3px solid transparent}
+.card.wrong{border-color:var(--red)}
+.ph{width:100%;aspect-ratio:4/3;background:#E3E8F0 center/cover no-repeat;display:block}
+.body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:3px}
+.name{font-weight:800;font-size:18px;line-height:1.2}
+.meta{font-size:14px;color:var(--muted)}
+.art{font-size:14px;color:#8A94A6;word-break:break-word}
+.art a{color:#8A94A6}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.btns button{height:54px;border-radius:14px;border:2px solid var(--line);background:#fff;font-size:18px;font-weight:800;color:var(--ink)}
+.btns .r.on{background:var(--green);border-color:var(--green);color:#fff}
+.btns .w.on{background:var(--red);border-color:var(--red);color:#fff}
+.foot{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#fff;box-shadow:0 -2px 10px rgba(15,30,61,.15);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.foot div{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:6px}
+#send{height:54px;border-radius:27px;border:0;background:var(--orange);color:var(--navy);font-size:18px;font-weight:800;width:100%}
+#send:disabled{opacity:.6}
+#sent{font-size:15px;text-align:center;color:var(--green);font-weight:700}
+.empty{text-align:center;color:var(--muted);padding:30px 10px}
+</style>
+</head>
+<body>
+<!-- hidden copy so Netlify finds the form (the same fields as in index.html) -->
+<form name="photocheck" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="source"><input name="wrong_ids"><input name="wrong_names"><input name="total_checked"><input name="place"><input name="from_page"></form>
+<header>
+  <h1>Photo check</h1>
+  <span id="count">Loading…</span>
+  <div class="filters">
+    <select id="area" aria-label="Area"><option value="">All areas</option></select>
+    <select id="cat" aria-label="Category"><option value="">All categories</option></select>
+  </div>
+  <label class="only"><input type="checkbox" id="onlywrong"> Show only the ones I've marked wrong</label>
+</header>
+<main id="list"><div class="empty">Loading the photos…</div></main>
+<div class="foot"><div>
+  <button id="send">Send my list</button>
+  <span id="sent" hidden>Thanks, your list has been sent.</span>
+</div></div>
+<script>
+const KEY = 'pc_wrong', KEY_SENT = 'pc_sent';
+const load = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+let wrong = new Set(load(KEY, [])), ITEMS = [];
+const st = {area: '', cat: '', only: false};
+
+function counter() {
+  document.getElementById('count').innerHTML = `<b>${ITEMS.length}</b> photos · <b>${wrong.size}</b> marked wrong`;
+}
+function draw() {
+  const L = ITEMS.filter(x => (!st.area || x.p.area === st.area) && (!st.cat || x.p.cats.includes(st.cat)) && (!st.only || wrong.has(x.id)));
+  const list = document.getElementById('list');
+  if (!L.length) { list.innerHTML = '<div class="empty">Nothing to show with these filters.</div>'; return; }
+  list.innerHTML = `<div class="help">Every photo starts as <b>✓ Right</b>. Just tap <b>✗ Wrong</b> on any that don't show the place. Your choices stay on this phone, so you can stop and carry on later. Showing ${L.length}.</div>` +
+    L.map(x => `<div class="card${wrong.has(x.id) ? ' wrong' : ''}" data-id="${x.id}">
+      <img class="ph" src="${esc(x.thumb)}" alt="" loading="lazy">
+      <div class="body">
+        <span class="name">${esc(x.p.name)}</span>
+        <span class="meta">${esc(x.p.cats.join(', '))} · ${esc(x.p.area)}</span>
+        <span class="art">Matched to: <a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>${x.dist != null ? ` · ${x.dist} m from the pin` : ''}</span>
+        <div class="btns"><button class="r${wrong.has(x.id) ? '' : ' on'}" data-v="right" aria-pressed="${!wrong.has(x.id)}">✓ Right</button><button class="w${wrong.has(x.id) ? ' on' : ''}" data-v="wrong" aria-pressed="${wrong.has(x.id)}">✗ Wrong</button></div>
+      </div></div>`).join('');
+}
+document.getElementById('list').addEventListener('click', e => {
+  const b = e.target.closest('[data-v]'); if (!b) return;
+  const card = b.closest('.card'), id = +card.dataset.id, isWrong = b.dataset.v === 'wrong';
+  isWrong ? wrong.add(id) : wrong.delete(id);
+  save(KEY, [...wrong]);
+  card.classList.toggle('wrong', isWrong);
+  card.querySelector('.r').classList.toggle('on', !isWrong); card.querySelector('.r').setAttribute('aria-pressed', !isWrong);
+  card.querySelector('.w').classList.toggle('on', isWrong); card.querySelector('.w').setAttribute('aria-pressed', isWrong);
+  counter(); document.getElementById('sent').hidden = true;
+});
+['area', 'cat'].forEach(k => document.getElementById(k).onchange = e => { st[k] = e.target.value; draw(); scrollTo(0, 0); });
+document.getElementById('onlywrong').onchange = e => { st.only = e.target.checked; draw(); };
+document.getElementById('send').onclick = async () => {
+  const btn = document.getElementById('send'), ids = [...wrong].sort((a, b) => a - b);
+  const names = ids.map(id => { const x = ITEMS.find(y => y.id === id); return x ? x.p.name + ' (' + id + ')' : String(id); });
+  btn.disabled = true; btn.textContent = 'Sending…';
+  try {
+    const body = new URLSearchParams({'form-name': 'photocheck', 'bot-field': '', source: 'Check sheet', wrong_ids: ids.join(', ') || 'none', wrong_names: names.join('; ') || 'none', total_checked: String(ITEMS.length), place: '', from_page: 'photo-check.html'});
+    const r = await fetch('/', {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: body.toString()});
+    if (!r.ok) throw new Error(r.status);
+    save(KEY_SENT, Date.now());
+    document.getElementById('sent').hidden = false;
+    btn.textContent = 'Send my list again';
+  } catch (e) {
+    alert('Sorry, that didn’t send. Please check your connection and try again.');
+    btn.textContent = 'Send my list';
+  }
+  btn.disabled = false;
+};
+Promise.all([fetch('places.json').then(r => r.json()), fetch('photo-check.json', {cache: 'no-cache'}).then(r => r.json())]).then(([places, pc]) => {
+  const byId = Object.fromEntries(places.map(p => [p.id, p]));
+  ITEMS = (pc.photos || []).filter(x => byId[x.id]).map(x => ({...x, p: byId[x.id]}));
+  ITEMS.sort((a, b) => a.p.area.localeCompare(b.p.area) || a.p.name.localeCompare(b.p.name));
+  const areas = [...new Set(ITEMS.map(x => x.p.area))].sort(), cats = [...new Set(ITEMS.flatMap(x => x.p.cats))].sort();
+  document.getElementById('area').insertAdjacentHTML('beforeend', areas.map(a => `<option>${esc(a)}</option>`).join(''));
+  document.getElementById('cat').insertAdjacentHTML('beforeend', cats.map(a => `<option>${esc(a)}</option>`).join(''));
+  if (load(KEY_SENT, 0)) document.getElementById('send').textContent = 'Send my list again';
+  counter(); draw();
+}).catch(() => { document.getElementById('list').innerHTML = '<div class="empty">Sorry, the photos didn’t load. Please refresh.</div>'; });
+</script>
+</body>
+</html>

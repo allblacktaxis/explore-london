@@ -22,7 +22,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 SITE = 'https://explorelondon.allblacktaxis.co.uk'
 
 # top-level files and folders that are not part of the website
-SKIP_TOP = {'app', 'app-bundle', 'branding', 'tiles', 'netlify.toml', 'CLAUDE.md', 'README.md', 'Claude outputs', 'node_modules'}
+SKIP_TOP = {'app', 'app-bundle', 'branding', 'tiles', 'netlify.toml', 'CLAUDE.md', 'README.md', 'Claude outputs', 'node_modules', 'scripts', 'photo-check.html', 'photo-check.json'}
 
 
 def website_files():
