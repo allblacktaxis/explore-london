@@ -347,6 +347,9 @@
     "lng": -0.1352,
     "note": "Home of the 1976 Punk Special. Check what's on tonight."
    }
+  ],
+  "related": [
+   "beatles"
   ]
  },
  {
@@ -881,5 +884,514 @@
     "note": "Banksy's flag statue, a suited man striding off his plinth with a flag over his face, which appeared in April 2026 beside Edward VII, Florence Nightingale and the Crimean War Memorial. Westminster Council has spent tens of thousands of pounds protecting it."
    }
   ]
+ },
+ {
+  "id": "covent-garden",
+  "title": "Covent Garden curiosities",
+  "tag": "Curiosities",
+  "meta": "About 2 hours · 13 stops",
+  "color": "#9C3D54",
+  "isNew": true,
+  "intro": "Giant doors, a coat hook for a policeman, the narrowest alley in the West End and the longest-running show in the world, all within a few streets. Start at the edge of St Giles and wind down through Seven Dials and the Piazza, then finish with a glass in the candlelit cellar at Gordon's.",
+  "stops": [
+   {
+    "name": "London's tallest door (Flitcroft Street)",
+    "lat": 51.51505,
+    "lng": -0.128711,
+    "id": 1466,
+    "note": "The towering green doors of the Elms Lester Painting Rooms, built in 1903–4 so that huge painted theatre backcloths could be lowered out of the studio above. It's often called London's tallest door, and the building is Grade II listed."
+   },
+   {
+    "name": "Seven Dials and St Martin's Theatre",
+    "lat": 51.51375,
+    "lng": -0.127028,
+    "id": 1474,
+    "note": "Thomas Neale laid out these seven streets in the 1690s; the pillar has six sundials, with the column itself acting as the seventh. The original was taken down in 1773 and this copy went up in 1989. A few steps away on West Street, St Martin's Theatre has staged The Mousetrap since 1974, when it moved next door from the Ambassadors, where it opened in 1952."
+   },
+   {
+    "name": "Neal's Yard",
+    "lat": 51.51443,
+    "lng": -0.12642,
+    "id": 1475,
+    "note": "A once-forgotten yard used as a dump by the old market, brought back to life from 1976 by Nicholas Saunders, whose wholefood shops started its colourful second career. Michael Palin and Terry Gilliam had Monty Python's editing and recording studios here from 1976."
+   },
+   {
+    "name": "Freemasons' Hall",
+    "lat": 51.5151,
+    "lng": -0.121,
+    "id": 1467,
+    "note": "A huge Art Deco building of 1927–33, built as a memorial to more than 3,000 Freemasons killed in the First World War, and often used for filming (it was MI5's headquarters in Spooks). The Museum of Freemasonry inside is free, Tuesday to Saturday; guided tours of the Grand Temple are paid and best booked ahead."
+   },
+   {
+    "name": "Bow Street",
+    "lat": 51.513611,
+    "lng": -0.121667,
+    "id": 1471,
+    "note": "A magistrates' court opened here in 1740, and Henry Fielding founded the Bow Street Runners, an early police force, around 1749. Oscar Wilde, the Pankhursts and the Kray twins all stood in the dock before the court closed in 2006; it's now a hotel, and the old police station cells house the Bow Street Museum of Crime and Justice (open Friday to Sunday)."
+   },
+   {
+    "name": "Royal Opera House terrace",
+    "lat": 51.5131,
+    "lng": -0.1228,
+    "id": 1477,
+    "note": "You don't need a ticket to go in: from about midday the public areas are open, and you can go up through the glass Paul Hamlyn Hall to the covered terrace on the top floor, with a view down over the Piazza."
+   },
+   {
+    "name": "The Piazza and St Paul's, the actors' church",
+    "lat": 51.511389,
+    "lng": -0.124167,
+    "id": 1470,
+    "note": "Inigo Jones built St Paul's in 1633; told to make it plain, \"not much better than a barn\", he is said to have promised \"the handsomest barn in England\". The first recorded Punch and Judy show was under its portico in 1662, and inside are memorials to Charlie Chaplin, Vivien Leigh and other stars; the way in is round the back, through the churchyard."
+   },
+   {
+    "name": "The Lamb and Flag",
+    "lat": 51.511667,
+    "lng": -0.125656,
+    "id": 176,
+    "note": "A pub since 1772 in a building that's probably older still, once nicknamed the Bucket of Blood for the bare-knuckle fights held upstairs. In 1679 the poet John Dryden was beaten up nearby by men said to have been sent by Charles II, and Dickens drank here."
+   },
+   {
+    "name": "Great Newport Street: the Policeman's Coat Hook and the Agatha Christie Memorial",
+    "lat": 51.51203,
+    "lng": -0.127677,
+    "id": 13,
+    "note": "Beside No. 4 is a small hook said to have been put up for a traffic policeman to hang his cape on; historians doubt the story, and its 'Metropolitan Police' sign went missing in 2023. Across the road, a bronze book with Christie's face at its centre was put up in 2012 for The Mousetrap's 60th anniversary."
+   },
+   {
+    "name": "Goodwin's Court",
+    "lat": 51.510556,
+    "lng": -0.127222,
+    "id": 1468,
+    "note": "A narrow, gas-lit passage of bow-windowed fronts; a plaque dates the houses to 1690. Fans often link it to Harry Potter's Knockturn Alley, though J.K. Rowling has said no real street was the model."
+   },
+   {
+    "name": "Cecil Court",
+    "lat": 51.510556,
+    "lng": -0.1275,
+    "id": 1469,
+    "note": "Booksellers' Row, with around a dozen antiquarian and second-hand bookshops. In 1764 the eight-year-old Mozart lodged here for about four months, and in Edwardian times it was the centre of the British film trade, nicknamed Flicker Alley."
+   },
+   {
+    "name": "Brydges Place",
+    "lat": 51.509734,
+    "lng": -0.126516,
+    "id": 18,
+    "note": "Squeeze down the side of the Coliseum: at its narrowest this alley is only about 15 inches (38cm) wide, and it's usually called the narrowest in London."
+   },
+   {
+    "name": "Gordon's Wine Bar",
+    "lat": 51.507943,
+    "lng": -0.123319,
+    "id": 1465,
+    "note": "Finish here, in what's thought to be London's oldest wine bar, founded in 1890 and still run by the Gordon family. Drink in the candlelit cellar or out on the terrace by Embankment Gardens."
+   }
+  ]
+ },
+ {
+  "id": "st-james",
+  "title": "St James's: a gentleman's London",
+  "tag": "Historic shops",
+  "meta": "About 1½ hours · 8 stops",
+  "color": "#24477A",
+  "isNew": true,
+  "intro": "Hatters, wine merchants, shirtmakers and cheesemongers that have served the same streets for centuries, between Piccadilly and the Mall. Look out for a famous martini, a dog's grave and London's smallest square, and finish with the view down the Mall.",
+  "stops": [
+   {
+    "name": "Burlington Arcade and the Royal Academy",
+    "lat": 51.50918,
+    "lng": -0.14031,
+    "id": 528,
+    "note": "Opened in 1819 beside Burlington House, the arcade is still patrolled by top-hatted Beadles, and whistling is banned because it's said to have been a signal to pickpockets. Next door, the Royal Academy (founded 1768) has been at Burlington House since 1868, and parts of its collection are free to see."
+   },
+   {
+    "name": "Fortnum & Mason and the Double Helix staircase",
+    "lat": 51.508424,
+    "lng": -0.13836,
+    "id": 246,
+    "note": "Founded in 1707 by William Fortnum, a footman in Queen Anne's household, and his landlord Hugh Mason. Above the door, models of the two founders bow to each other on the hour, and inside the new double helix staircase, two stairs winding round each other, was opened by the King in November 2025."
+   },
+   {
+    "name": "Jermyn Street: Floris and Paxton & Whitfield",
+    "lat": 51.5085,
+    "lng": -0.137,
+    "id": 535,
+    "note": "The home of the gentleman's shirt, watched over by a statue of the dandy Beau Brummell (2002) at the Piccadilly Arcade end. Floris has sold scent at No. 89 since 1730, and Paxton & Whitfield has been selling cheese at No. 93 since 1894; Churchill is said to have remarked that a gentleman buys his cheese there."
+   },
+   {
+    "name": "St James's Square and the Ada Lovelace plaque",
+    "lat": 51.507222,
+    "lng": -0.135278,
+    "id": 1478,
+    "note": "Ada Lovelace, Byron's daughter, lived at No. 12 from 1837 to 1846. Her notes on Charles Babbage's Analytical Engine are why the blue plaque calls her a pioneer of computing."
+   },
+   {
+    "name": "Dukes Bar",
+    "lat": 51.50554,
+    "lng": -0.13966,
+    "id": 631,
+    "note": "A small hotel bar famous for martinis mixed at a trolley by your table. Ian Fleming was a regular, and it's said to have inspired Bond's \"shaken, not stirred\", though there's no proof."
+   },
+   {
+    "name": "St James's Street: Lock & Co, Berry Bros & Rudd and Pickering Place",
+    "lat": 51.50545,
+    "lng": -0.138,
+    "id": 529,
+    "note": "Lock & Co, founded in 1676 and at No. 6 since 1765, made the hat Nelson wore at Trafalgar, and the bowler was first ordered here in 1849. Berry Bros & Rudd has sold wine since 1698 and kept a record of customers weighed on its giant coffee scales, Lord Byron among them; the shop is now round the corner at 63 Pall Mall. Through the panelled passage beside No. 3 is Pickering Place, London's smallest square, where the Republic of Texas had its legation from 1842 to 1845."
+   },
+   {
+    "name": "Carlton House Terrace: Giro the dog and Charles de Gaulle",
+    "lat": 51.506046,
+    "lng": -0.132062,
+    "id": 19,
+    "note": "By the Duke of York Steps is the grave of Giro, the German ambassador's terrier, who died in 1934 after chewing through a cable. Round the corner at 4 Carlton Gardens, de Gaulle set up the Free French headquarters in 1940; his statue stands opposite."
+   },
+   {
+    "name": "The Duke of York Column",
+    "lat": 51.506333,
+    "lng": -0.131806,
+    "id": 1480,
+    "note": "Put up in 1832–34 for Frederick, Duke of York, the army's commander-in-chief, and said to have been paid for partly by docking a day's pay from every soldier. Wits joked that he was put up so high to keep him out of reach of his creditors. Look down the Mall to Buckingham Palace."
+   }
+  ]
+ },
+ {
+  "id": "bankside",
+  "title": "Bankside & Borough",
+  "tag": "History",
+  "meta": "About 1½ hours · 8 stops",
+  "color": "#8A5A1F",
+  "isNew": true,
+  "intro": "Theatres, bishops, prisons and pirates on the south bank, where Shakespeare's London went to be entertained. Walk past the Globe and a ruined palace to London's oldest food market, and finish at London's last galleried coaching inn.",
+  "stops": [
+   {
+    "name": "Shakespeare's Globe",
+    "lat": 51.5081,
+    "lng": -0.0972,
+    "id": 367,
+    "note": "A reconstruction of the 1599 Globe, opened in 1997 thanks to the American actor Sam Wanamaker, about 230 metres from the original site. Its thatched roof was the first allowed in London since the Great Fire. Tours run all year."
+   },
+   {
+    "name": "The Rose Playhouse",
+    "lat": 51.5072,
+    "lng": -0.09547,
+    "id": 1491,
+    "note": "Bankside's first playhouse, built in 1587, where Marlowe's plays and Shakespeare's Titus Andronicus and Henry VI were performed. Its foundations were found in 1989 and lie under a modern building on Park Street; they're open for occasional tours and shows."
+   },
+   {
+    "name": "Winchester Palace ruins",
+    "lat": 51.5071,
+    "lng": -0.091,
+    "id": 423,
+    "note": "The Bishops of Winchester's London home from the 12th century. The wall of the great hall survives with its 14th-century rose window; the bishops also took rents from the local brothels, whose women were nicknamed 'Winchester geese'."
+   },
+   {
+    "name": "The Clink Prison Museum",
+    "lat": 51.507,
+    "lng": -0.0918,
+    "id": 421,
+    "note": "On the site of the bishops' prison, which ran from the 1100s until rioters burnt it in 1780, and which gave us 'in the clink' for jail."
+   },
+   {
+    "name": "The Golden Hinde",
+    "lat": 51.5074,
+    "lng": -0.0905,
+    "id": 422,
+    "note": "A full-size replica of Francis Drake's ship, built in Devon and launched in 1973; it has sailed around the world and has been moored here since 1996. You can go on board."
+   },
+   {
+    "name": "Southwark Cathedral",
+    "lat": 51.5061,
+    "lng": -0.0897,
+    "id": 438,
+    "note": "London's first Gothic church, a cathedral only since 1905. Look for the Shakespeare memorial and window; his brother Edmund was buried here in 1607, and John Harvard, who helped found Harvard University, was baptised here the same year."
+   },
+   {
+    "name": "Borough Market",
+    "lat": 51.505376,
+    "lng": -0.090604,
+    "id": 42,
+    "note": "There has been a market by London Bridge since at least the 13th century, and today it's one of London's best food markets. Open Tuesday to Sunday; closed on most Mondays."
+   },
+   {
+    "name": "The George Inn",
+    "lat": 51.504359,
+    "lng": -0.090221,
+    "id": 159,
+    "note": "Finish at London's only surviving galleried coaching inn, rebuilt after a Southwark fire in the 1670s and owned by the National Trust since 1937. Dickens knew it and mentions it in Little Dorrit."
+   }
+  ]
+ },
+ {
+  "id": "bond-spies",
+  "title": "Bond & Spies",
+  "tag": "Film & TV",
+  "meta": "About 3 hours · 8 stops",
+  "color": "#1A1A1A",
+  "isNew": true,
+  "intro": "From a real KGB dead-letter box in Mayfair to James Bond's tailor, his creator's home and the gallery where 007 meets Q, ending across the river at the MI6 building itself. Further afield, SPYSCAPE in Covent Garden lets you find out what kind of spy you'd make.",
+  "stops": [
+   {
+    "name": "The Spy Lamp Post",
+    "lat": 51.507232,
+    "lng": -0.150706,
+    "id": 37,
+    "note": "From the 1950s this ordinary-looking lamp post in Audley Square is said to have been used by the KGB as a dead-letter box: messages went behind a little door at its base, and a chalk mark on the post signalled a drop."
+   },
+   {
+    "name": "Turnbull & Asser, Jermyn Street",
+    "lat": 51.507439,
+    "lng": -0.139255,
+    "id": 1473,
+    "note": "Shirtmakers on Jermyn Street since 1903, who made Sean Connery's shirts for Dr. No in 1962, and dressed Daniel Craig's Bond in Casino Royale."
+   },
+   {
+    "name": "Dukes Bar",
+    "lat": 51.50554,
+    "lng": -0.13966,
+    "id": 631,
+    "note": "Ian Fleming drank here, and the bar is said to have inspired Bond's \"shaken, not stirred\". Martinis are mixed at a trolley by your table."
+   },
+   {
+    "name": "The National Gallery",
+    "lat": 51.5089,
+    "lng": -0.1283,
+    "id": 378,
+    "note": "In Skyfall (2012), Bond meets the new Q in front of Turner's The Fighting Temeraire. It's still in Room 34, and entry is free."
+   },
+   {
+    "name": "Whitehall and the Old War Office",
+    "lat": 51.505074,
+    "lng": -0.125954,
+    "id": 253,
+    "note": "Fleming worked in Naval Intelligence during the war, and this 1906 building played MI6 headquarters in Octopussy, A View to a Kill, Licence to Kill, Skyfall and Spectre. Since 2023 it has been a hotel, Raffles London at The OWO."
+   },
+   {
+    "name": "The Churchill War Rooms",
+    "lat": 51.5022,
+    "lng": -0.1291,
+    "id": 355,
+    "note": "The underground command centre where Churchill's war cabinet met. It was left untouched when staff walked out on 16 August 1945, and opened to the public in 1984. Open daily; book ahead."
+   },
+   {
+    "name": "Ian Fleming's blue plaque, 22B Ebury Street",
+    "lat": 51.49114,
+    "lng": -0.15234,
+    "id": 667,
+    "note": "Fleming lived here from 1936 into the war years, before he created James Bond. The plaque was unveiled in 1996 by Desmond Llewellyn, Q in the films."
+   },
+   {
+    "name": "The MI6 building, Vauxhall Cross (from outside)",
+    "lat": 51.487222,
+    "lng": -0.124167,
+    "id": 1481,
+    "note": "The real home of the Secret Intelligence Service since 1994. On screen it's bombed in The World Is Not Enough, blown up in Skyfall and demolished in Spectre, and in real life it was hit by a rocket in 2000. Look at it from across the river or from Vauxhall Bridge; there's no public access."
+   }
+  ],
+  "further": [
+   {
+    "name": "SPYSCAPE",
+    "id": 576,
+    "note": "An interactive spy experience at 45 Wellington Street, on the corner of Covent Garden Piazza, opened in 2025. Play the games and find out what kind of spy you'd make."
+   }
+  ]
+ },
+ {
+  "id": "sherlock",
+  "title": "Sherlock Holmes's London",
+  "tag": "Writers",
+  "meta": "About 2 hours plus the Tube · 7 stops",
+  "color": "#3E5A4C",
+  "isNew": true,
+  "intro": "Start at 221B Baker Street, then take the Tube or a cab to the West End to follow Holmes and Watson from the bar where Watson first heard his name to the hospital where they met. On the way there's a pub with Holmes's sitting room upstairs and the restaurant where he planned a good dinner.",
+  "stops": [
+   {
+    "name": "The Sherlock Holmes Museum",
+    "lat": 51.5238,
+    "lng": -0.1586,
+    "id": 399,
+    "note": "Holmes and Watson's Victorian rooms recreated at '221B'. There was no such number when Conan Doyle wrote the stories. Open daily 9:30–18:00, and there's often a queue."
+   },
+   {
+    "name": "The Holmes statue at Baker Street station",
+    "lat": 51.523131,
+    "lng": -0.156879,
+    "id": 1434,
+    "note": "John Doubleday's statue stands outside the station on Marylebone Road. It was unveiled in 1999, paid for by Abbey National, whose offices stood on the site of 221B."
+   },
+   {
+    "name": "The Criterion, Piccadilly Circus",
+    "lat": 51.509775,
+    "lng": -0.134015,
+    "id": 1482,
+    "note": "In A Study in Scarlet (1887), Watson is standing at the Criterion Bar when his old dresser Stamford tells him about a man looking for someone to share rooms. The Criterion's Long Bar, with its gold mosaic ceiling, is now the Masala Zone restaurant."
+   },
+   {
+    "name": "The Sherlock Holmes pub, Northumberland Street",
+    "lat": 51.507368,
+    "lng": -0.125179,
+    "id": 1483,
+    "note": "Upstairs, behind glass, is a recreation of Holmes's sitting room, made for the 1951 Festival of Britain. The building is said by some Holmes fans to be the Northumberland Hotel from The Hound of the Baskervilles."
+   },
+   {
+    "name": "Simpson's in the Strand",
+    "lat": 51.51069,
+    "lng": -0.12061,
+    "id": 1485,
+    "note": "Holmes suggests something nutritious at Simpson's in The Dying Detective, and he and Watson eat there in The Illustrious Client. It reopened in March 2026, with roast beef carved from silver trolleys once again."
+   },
+   {
+    "name": "The Lyceum Theatre",
+    "lat": 51.511556,
+    "lng": -0.11975,
+    "id": 1484,
+    "note": "In The Sign of Four, Mary Morstan is told to wait at the third pillar from the left outside the Lyceum, and Holmes and Watson go with her. The pillared front from 1834 survived when the theatre was rebuilt in 1904, and The Lion King has played here since 1999."
+   },
+   {
+    "name": "St Bartholomew's Hospital",
+    "lat": 51.5175,
+    "lng": -0.1001,
+    "id": 1486,
+    "note": "Finish where Stamford takes Watson to meet Holmes in the hospital's chemical laboratory: \"You have been in Afghanistan, I perceive.\" A plaque from 1953 marks the meeting, and in the BBC's Sherlock this is the rooftop he falls from in The Reichenbach Fall."
+   }
+  ],
+  "further": [
+   {
+    "name": "Speedy's Café",
+    "id": 1487,
+    "note": "The sandwich bar at 187 North Gower Street, near Euston, whose red awning sits below 221B's front door in the BBC's Sherlock. It's a working café that keeps early hours, so check before you go."
+   }
+  ]
+ },
+ {
+  "id": "beatles",
+  "title": "The Beatles' London",
+  "tag": "Music",
+  "meta": "About 2 hours plus the Tube · 6 stops",
+  "color": "#C2410C",
+  "isNew": true,
+  "intro": "Take the Tube to St John's Wood for the zebra crossing at Abbey Road, then walk south through Marylebone past the station from A Hard Day's Night, the Apple shop and the flats where John and Paul lived. Finish in Savile Row, under the roof where the Beatles played their last gig.",
+  "stops": [
+   {
+    "name": "Abbey Road Studios and the crossing",
+    "lat": 51.531898,
+    "lng": -0.177837,
+    "id": 81,
+    "note": "Most of the Beatles' recordings were made here. The cover of Abbey Road was shot on the zebra crossing outside on 8 August 1969 and in 2010 the crossing was listed as a historic landmark. It's a busy road, so take care."
+   },
+   {
+    "name": "Marylebone station",
+    "lat": 51.5223,
+    "lng": -0.1634,
+    "id": 1488,
+    "note": "The opening chase of A Hard Day's Night, with screaming fans running after the band down the platforms, was filmed here on Sundays in April 1964."
+   },
+   {
+    "name": "The Apple Boutique site, 94 Baker Street",
+    "lat": 51.520278,
+    "lng": -0.156667,
+    "id": 1489,
+    "note": "The Beatles' psychedelic clothes shop opened here on 7 December 1967, with a mural over the front that the council soon made them paint over. It lasted less than eight months: when it closed at the end of July 1968, the band gave all the stock away for free."
+   },
+   {
+    "name": "The John Lennon blue plaque, 34 Montagu Square",
+    "lat": 51.5183,
+    "lng": -0.1597,
+    "id": 444,
+    "note": "Ringo leased this flat, and Jimi Hendrix lived here before John Lennon and Yoko Ono moved in during 1968. The cover of their album Two Virgins was shot here, and police raided the flat that October."
+   },
+   {
+    "name": "57 Wimpole Street",
+    "lat": 51.51923,
+    "lng": -0.148965,
+    "id": 1490,
+    "note": "Paul McCartney lived in the attic of his girlfriend Jane Asher's family home in the mid-1960s. He and John wrote I Want to Hold Your Hand in the basement, and Paul said the tune of Yesterday came to him in a dream while he was living here. It's a private building, so look from the street."
+   },
+   {
+    "name": "3 Savile Row, the rooftop concert",
+    "lat": 51.510456,
+    "lng": -0.13962,
+    "id": 83,
+    "note": "Finish at Apple's old headquarters. On 30 January 1969 the Beatles played on the roof for 42 minutes, with Billy Preston on keyboards, until the police arrived. It was their last public performance."
+   }
+  ],
+  "further": [
+   {
+    "name": "The British Library",
+    "id": 988,
+    "note": "The free Treasures gallery has long shown Beatles lyrics in their own handwriting, alongside Magna Carta and Shakespeare. Items change, so check before going specially."
+   },
+   {
+    "name": "The City Barge, Strand-on-the-Green",
+    "id": 972,
+    "note": "A riverside pub in Chiswick whose outside appears in Help! (1965); the scene where Ringo falls through a trapdoor to a tiger in the cellar was shot in the studio."
+   }
+  ],
+  "related": [
+   "music-trail"
+  ]
+ },
+ {
+  "id": "christmas-lights",
+  "title": "Christmas lights walk",
+  "tag": "Seasonal",
+  "meta": "About 1½ hours · 6 stops · after dark",
+  "color": "#0F6B3A",
+  "isNew": true,
+  "intro": "The West End's Christmas lights, at their best after dark: the angels over Regent Street, Carnaby's neon, Seven Dials and the giant bells in Covent Garden, then the stars of Leicester Square. Finish at Fortnum & Mason's Christmas windows on Piccadilly.",
+  "stops": [
+   {
+    "name": "Regent Street",
+    "lat": 51.513647,
+    "lng": -0.139967,
+    "id": 1492,
+    "note": "The 'Spirit of Christmas' angels float above the whole curve of Regent Street and on down through St James's. They were switched on on 5 November 2026, and stay lit from mid-afternoon until late."
+   },
+   {
+    "name": "Carnaby Street",
+    "lat": 51.5131,
+    "lng": -0.1388,
+    "id": 442,
+    "note": "Carnaby's 2026 lights are called 'Press Play on Christmas', a neon nod to a 1990s Christmas, switched on on 4 November."
+   },
+   {
+    "name": "Seven Dials",
+    "lat": 51.51375,
+    "lng": -0.127028,
+    "id": 1474,
+    "note": "Lights are strung down all seven streets from the sundial pillar, part of the Covent Garden display switched on on 12 November."
+   },
+   {
+    "name": "Covent Garden Piazza",
+    "lat": 51.51206,
+    "lng": -0.12294,
+    "id": 516,
+    "note": "A 50ft tree stands in the West Piazza, and the Market Building is hung with giant golden bells, mirror balls and baubles. Lit since 12 November."
+   },
+   {
+    "name": "Leicester Square",
+    "lat": 51.5104,
+    "lng": -0.1301,
+    "id": 1493,
+    "note": "Star-shaped lights for the home of film premieres, with a Christmas market and ice rink in the square until early January."
+   },
+   {
+    "name": "Fortnum & Mason's windows",
+    "lat": 51.508424,
+    "lng": -0.13836,
+    "id": 246,
+    "note": "Finish on Piccadilly, where Fortnum's 2026 windows show seven rooms of a house getting ready for Christmas, from a hamper on the doorstep to the table laid for dinner, with Fortnum's mice at play."
+   }
+  ],
+  "further": [
+   {
+    "name": "Bond Street",
+    "id": 537,
+    "note": "Bond Street's 'Crown Jewels' lights, switched on on 12 November 2026, for their last year before a new design. It's about 10 minutes up from Fortnum's via the Royal Arcade or Albemarle Street, if you'd like a longer loop."
+   }
+  ],
+  "season": {
+   "from": "11-15",
+   "to": "01-06"
+  }
  }
 ]
