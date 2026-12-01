@@ -889,7 +889,7 @@
   "id": "covent-garden",
   "title": "Covent Garden curiosities",
   "tag": "Curiosities",
-  "meta": "About 2 hours · 13 stops",
+  "meta": "About 2 hours · 14 stops",
   "color": "#9C3D54",
   "isNew": true,
   "intro": "Giant doors, a coat hook for a policeman, the narrowest alley in the West End and the longest-running show in the world, all within a few streets. Start at the edge of St Giles and wind down through Seven Dials and the Piazza, then finish with a glass in the candlelit cellar at Gordon's.",
@@ -977,6 +977,14 @@
     "lng": -0.126516,
     "id": 18,
     "note": "Squeeze down the side of the Coliseum: at its narrowest this alley is only about 15 inches (38cm) wide, and it's usually called the narrowest in London."
+   },
+   {
+    "name": "Lower Robert Street (the Bat Cave)",
+    "lat": 51.5087,
+    "lng": -0.1228,
+    "id": 1519,
+    "note": "Duck into York Buildings and down this winding road through the old brick vaults under the Adelphi, built by the Adam brothers in the 1770s. Cabbies call it the Bat Cave, and it's home to the ghost story of 'Poor Jenny'. Come back up by the Embankment and Gordon's is a few minutes away.",
+    "ghost": "legend"
    },
    {
     "name": "Gordon's Wine Bar",
@@ -2342,6 +2350,133 @@
   ],
   "related": [
    "bankside"
+  ]
+ },
+ {
+  "id": "haunted-west-end",
+  "title": "Haunted London: the West End",
+  "tag": "Ghosts",
+  "meta": "About 1½ hours · 7 stops · best after dark",
+  "color": "#2B2140",
+  "isNew": true,
+  "intro": "Theatre ghosts, a murdered actor who still waits for his train, and a dark tunnel under the Strand. Start at the Haymarket and wind east through theatreland, then finish with dinner at Rules on Maiden Lane, a few doors from where the story of William Terriss began. Best after dark. Each stop says whether its ghost is a legend, a hoax or real history.",
+  "stops": [
+   {
+    "name": "Theatre Royal Haymarket",
+    "lat": 51.5086,
+    "lng": -0.1314,
+    "id": 1522,
+    "ghost": "legend",
+    "note": "The resident ghost is John Baldwin Buckstone, who ran the theatre from 1853 to 1876 and is said to turn up backstage when a comedy or a hit is on. Patrick Stewart is among the actors who say they've seen him."
+   },
+   {
+    "name": "London Coliseum, St Martin's Lane",
+    "lat": 51.50972,
+    "lng": -0.12639,
+    "ghost": "legend",
+    "note": "London's biggest theatre, home of English National Opera. The story goes that a young soldier came to a show here on his last night of leave in 1918, was killed in France, and was later seen walking down the dress circle to his seat."
+   },
+   {
+    "name": "Lower Robert Street (the Bat Cave)",
+    "lat": 51.5087,
+    "lng": -0.1228,
+    "id": 1519,
+    "ghost": "legend",
+    "note": "Go in from York Buildings, off John Adam Street, and follow the road down through the brick vaults under the old Adelphi. 'Poor Jenny' is said to have been strangled down here and her screams to echo through the tunnel. It's reportedly gated overnight, from around midnight, so come early. Back up York Buildings and along the Strand to Maiden Lane."
+   },
+   {
+    "name": "The Adelphi Theatre stage door, Maiden Lane",
+    "lat": 51.5105,
+    "lng": -0.12362,
+    "ghost": "history",
+    "note": "On 16 December 1897 the actor William Terriss, the star of the Adelphi's melodramas, was stabbed to death at the theatre's private door here by a jealous out-of-work actor, Richard Archer Prince. A green plaque by the stage door remembers him."
+   },
+   {
+    "name": "Covent Garden tube station",
+    "lat": 51.51276,
+    "lng": -0.12448,
+    "ghost": "legend",
+    "note": "From 1955 staff here reported a tall man in grey, old-fashioned clothes in the passages; one picked out a photo of Terriss, who used to come through Covent Garden. The station only opened in 1907, ten years after his murder, but the sightings went on into the 1970s."
+   },
+   {
+    "name": "Theatre Royal Drury Lane",
+    "lat": 51.51306,
+    "lng": -0.12028,
+    "id": 1433,
+    "ghost": "legend",
+    "note": "Said to be the most haunted theatre in London. The Man in Grey, in a tricorn hat and riding boots, is said to cross the upper circle in daylight, and a skeleton with a knife in its ribs is said to have been found in a bricked-up wall there in the 1800s. The clown Grimaldi is meant to guide nervous actors round the stage. Look out for its late-night ghost tours around Halloween."
+   },
+   {
+    "name": "Rules, Maiden Lane",
+    "lat": 51.511007,
+    "lng": -0.122466,
+    "id": 222,
+    "note": "Finish here, at London's oldest restaurant, open since 1798 and a few doors from the Terriss plaque. Classic British food, with game in season; best to book."
+   }
+  ]
+ },
+ {
+  "id": "haunted-city",
+  "title": "Haunted London: the City",
+  "tag": "Ghosts",
+  "meta": "About 2 hours · 6 stops",
+  "color": "#3A2A4F",
+  "isNew": true,
+  "intro": "A famous ghost hoax, a sister who waited for her hanged brother, and the queens of the Tower. Start at Smithfield and walk through the City to the Tower of London, then finish with a drink at St Katharine Docks. Each stop says whether its ghost is a legend, a hoax or real history. Further afield: the Ten Bells in Spitalfields, a Victorian pub tied to the Whitechapel murders of 1888.",
+  "stops": [
+   {
+    "name": "St Bartholomew-the-Great",
+    "lat": 51.51887,
+    "lng": -0.09966,
+    "id": 416,
+    "ghost": "legend",
+    "note": "Founded in 1123 by Rahere, a courtier turned monk, and the oldest parish church in London. Some say a monk-like figure, Rahere himself, has been seen near the altar, but the real draw is the church: dark, ancient and beautiful."
+   },
+   {
+    "name": "Cock Lane and the Golden Boy of Pye Corner",
+    "lat": 51.51723,
+    "lng": -0.10235,
+    "id": 21,
+    "ghost": "hoax",
+    "note": "In 1762 all London came to hear the knocking ghost 'Scratching Fanny' in a house here, which seemed to accuse a man of murder. Dr Johnson helped investigate, and the 11-year-old daughter of the house was caught making the noises with a small board; her father ended up in the pillory. On the corner, the Golden Boy marks where the Great Fire of 1666 stopped."
+   },
+   {
+    "name": "The Viaduct Tavern",
+    "lat": 51.51621,
+    "lng": -0.10173,
+    "id": 1521,
+    "ghost": "legend",
+    "note": "A Victorian gin palace opposite the Old Bailey, on the site of the old Newgate Prison. Staff blame a ghost called Fred for lights going off in the cellars, which are often said to be old prison cells, though that's doubtful."
+   },
+   {
+    "name": "The Bank of England, Threadneedle Street",
+    "lat": 51.51389,
+    "lng": -0.08833,
+    "ghost": "history",
+    "note": "Philip Whitehead, a clerk at the Bank, was hanged for forgery in 1812. His sister Sarah, dressed in black, came here every day for years asking for him, until the Bank paid her to stay away. She became the 'Black Nun', said to haunt Threadneedle Street and the Bank's garden."
+   },
+   {
+    "name": "The Tower of London",
+    "lat": 51.50806,
+    "lng": -0.07611,
+    "id": 347,
+    "ghost": "history",
+    "note": "Every ghost here comes from real history. Anne Boleyn, beheaded inside the walls in 1536, is said to walk near the Chapel of St Peter ad Vincula, where she's buried; the Countess of Salisbury's terrible execution in 1541 is said to replay; and in 1817 the Keeper of the Jewel House swore a strange glowing tube floated over his supper table."
+   },
+   {
+    "name": "Dickens Inn, St Katharine Docks",
+    "lat": 51.50644,
+    "lng": -0.07024,
+    "id": 477,
+    "note": "Finish with a drink in this three-storey timber pub beside the boats of St Katharine Docks, a few minutes past the Tower."
+   }
+  ],
+  "further": [
+   {
+    "name": "The Ten Bells, Spitalfields",
+    "id": 991,
+    "note": "A Victorian pub opposite Christ Church, about 20 minutes' walk north. Two of the women murdered in Whitechapel in 1888 are said to have known it; go for the history and the old tiles."
+   }
   ]
  }
 ]
