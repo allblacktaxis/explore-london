@@ -125,6 +125,17 @@ nav.tabs a.on{color:#fff}nav.tabs a.on i{background:var(--orange)}
 .tag{font-size:13px;font-weight:700;background:#F5D9A8;border-radius:12px;padding:3px 10px}
 .story{background:var(--cream);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:6px}
 .story b.k{color:#A8551A}
+.myth{background:#fff;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px;box-shadow:0 1px 3px rgba(15,30,61,.1);border-left:5px solid #7A4FB0}
+.myth .mk{font-size:12px;font-weight:800;color:#7A4FB0;text-transform:uppercase;letter-spacing:.5px}
+.myth .mc{margin:0;font-size:16.5px;line-height:1.35;font-weight:700}
+.myth .ma{display:flex;flex-direction:column;gap:6px}
+.myth .ma p{margin:0;font-size:14.5px;line-height:1.45}
+.myth .rv{align-self:flex-start;height:38px;border-radius:19px;border:0;background:var(--navy);color:#fff;font:inherit;font-weight:700;font-size:15px;padding:0 18px}
+.vb{align-self:flex-start;font-size:13px;font-weight:800;border-radius:10px;padding:3px 10px;color:#fff;text-transform:uppercase;letter-spacing:.4px}
+.vb.v-True{background:#2E7D32}.vb.v-Myth{background:#C8102E}.vb.v-Half{background:#F2A900;color:#0F1E3D}.vb.v-Legend{background:#7A4FB0}
+.gl{align-self:flex-start;font-size:12px;font-weight:800;border-radius:10px;padding:2px 9px;background:#EEE6F8;color:#5B3A8C}
+.qbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qbtns button{height:54px;border-radius:16px;border:0;font-family:'Archivo',sans-serif;font-weight:800;font-size:18px;color:#fff}
 .credit{font-size:11.5px;color:var(--muted);padding:4px 16px 0}
 .map{height:calc(100dvh - 200px);min-height:380px;position:relative}
 #leaf{position:absolute;inset:0}
@@ -429,7 +440,7 @@ const ICONS = {
   shop:'<path d="M4 10l1.5-5h13L20 10"/><path d="M4 10a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5 12v8h14v-8M10 20v-5h4v5"/>',
   pin:'<path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.3"/>',
   train:'<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10h14M9 21l1.5-4M15 21l-1.5-4"/><circle cx="9" cy="13.5" r="1"/><circle cx="15" cy="13.5" r="1"/>',
-  chat:'<path d="M4 20l1.5-4A8 8 0 1 1 8 18.5z"/>', chev:'<path d="M9 6l6 6-6 6"/>'
+  chat:'<path d="M4 20l1.5-4A8 8 0 1 1 8 18.5z"/>', ghost:'<path d="M6 20.5V11a6 6 0 0 1 12 0v9.5l-2-1.6-2 1.6-2-1.6-2 1.6-2-1.6z"/><path d="M10 11v.5M14 11v.5"/>', chev:'<path d="M9 6l6 6-6 6"/>'
 };
 const svg = (n, s = 22, col = 'currentColor', w = 2) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -479,7 +490,7 @@ const COLL = {
   'Museums & Galleries': {banner: {label: 'Free to visit', icon: D('a56391e2fe4e86026463a39abd278e12'), bg: '#D5EBD6', test: p => tagIs(p, 'Free to visit')}, def: D('f10c743945a204f748defe5f0f23b931'),
     pills: [['Art', 'a780b6b7695ed4f265fe7fb6bd078c77', '#F5D9A8', p => tagIs(p, 'Art')], ['History', 'd74acca3ed3a07a60017eee95d61c7dc', '#FDEBC2', p => tagIs(p, 'History')], ['Science', 'b0ccae1b3a1e90ecf818ec5761628ef3', '#CFF0EB', p => tagIs(p, 'Science')], ['Hidden gems', '179d592528c2d6a003fc16ccfec90ee7', '#E6DBF4', p => tagIs(p, 'Hidden gems')], ['Immersive', '656fffdcabf0d2504dd1ca9c32fefa95', '#F8D3E1', p => tagIs(p, 'Immersive') || /immersive|interactive/.test(TXT(p))], ['Now showing', '95f1c0f511911438f0ec27cf4edb7603', '#FBE0C8', kw(/exhibition|now showing|on show until/)]]},
   'History & Curiosities': {banner: {label: 'Cabbie’s stories', icon: D('18f4667faefbd283d686181978ee0e7a'), bg: '#FFFFFF', test: p => !!p.story}, def: D('fbfd3e214ca9e17e2818cb654e64e882'),
-    pills: [['London’s oldest', 'img/d/oldest.svg', '#FBE0C8', p => tagIs(p, 'London\'s oldest')], ['Curiosities', '381fff08dcb363e395055851a404fe6a', '#D3E6F8', p => tagIs(p, 'Curiosities', 'Hidden gems')], ['Roman London', 'd74acca3ed3a07a60017eee95d61c7dc', '#FDEBC2', kw(/roman|londinium/)], ['Great Fire', '367a7d377aac76c259dc211968e5bb5e', '#FBE0C8', kw(/great fire|1666/)], ['Dark history', '50a7cd1285b67199f1ac5bd65f7a357c', '#E6DBF4', p => tagIs(p, 'Dark history') || /execut|plague|murder|ghost|ripper|hanged/.test(TXT(p))], ['Music', 'cc643c3b939cac0019456bfa7e50d0ee', '#CFF0EB', p => tagIs(p, 'Music')], ['Film & TV', 'f4f1d7e35414be511fe95ddcb3790a5e', '#F8D3E1', p => tagIs(p, 'Film & TV') || /\bfilm(ed)?\b|movie|harry potter|bridgerton/.test(TXT(p))]]},
+    pills: [['London’s oldest', 'img/d/oldest.svg', '#FBE0C8', p => tagIs(p, 'London\'s oldest')], ['Curiosities', '381fff08dcb363e395055851a404fe6a', '#D3E6F8', p => tagIs(p, 'Curiosities', 'Hidden gems')], ['Roman London', 'd74acca3ed3a07a60017eee95d61c7dc', '#FDEBC2', kw(/roman|londinium/)], ['Great Fire', '367a7d377aac76c259dc211968e5bb5e', '#FBE0C8', kw(/great fire|1666/)], ['Dark history', '50a7cd1285b67199f1ac5bd65f7a357c', '#E6DBF4', p => tagIs(p, 'Dark history') || /execut|plague|murder|ghost|ripper|hanged/.test(TXT(p))], ['Haunted London', 'img/d/ghost.svg', '#EEE6F8', p => tagIs(p, 'Haunted')], ['Music', 'cc643c3b939cac0019456bfa7e50d0ee', '#CFF0EB', p => tagIs(p, 'Music')], ['Film & TV', 'f4f1d7e35414be511fe95ddcb3790a5e', '#F8D3E1', p => tagIs(p, 'Film & TV') || /\bfilm(ed)?\b|movie|harry potter|bridgerton/.test(TXT(p))]]},
   'Theatre & Shows': {banner: {label: 'Tickets for tonight', sub: 'how to get them', icon: D('65b03e7a22f5305da805c49c2f22c353'), bg: '#0F1E3D', info: 'For tonight: try the TKTS booth in Leicester Square (official half-price booth), the theatre’s own box office when doors open for returns, or day seats and lotteries (TodayTix runs many). Black cabs know the finish times and wait outside, so there’s no need to walk away to find one.'}, def: null,
     pills: [['Musicals', 'cc643c3b939cac0019456bfa7e50d0ee', '#CFF0EB', kw(/musical/)], ['Plays', 'f7873558efcc5e56251bf93efc83d1a5', '#FDEBC2', kw(/\bplay\b|drama|shakespeare/)], ['Comedy', '2b440527022fbd5d231ee1d6720de513', '#F8D3E1', kw(/comedy|stand-up|comedian/)], ['Opera & ballet', '3976e4724b6c4aec29a1c1d9930189a6', '#E6DBF4', kw(/opera|ballet/)], ['Christmas', '56086acdd234c0b824913f7de1b23cc1', '#D5EBD6', kw(/christmas|panto/)], ['Cinemas', 'f4f1d7e35414be511fe95ddcb3790a5e', '#FBE0C8', p => tagIs(p, 'Cinema')]]},
   'Sport': {banner: {label: 'Match day', sub: 'eat & drink by the ground', icon: D('fd59a71fc3c66ce47d696652d6c5c3bb'), bg: '#D5EBD6', info: 'Match-day pubs by each ground are coming soon. We’re picking them from our own knowledge, including which ones are home fans only.'}, def: null,
@@ -621,7 +632,7 @@ function a2Wire() {
 }
 
 /* ---------- data ---------- */
-let P = [], WALKS = [], byId = {};
+let P = [], WALKS = [], MYTHS = [], byId = {};
 let me = null, meReal = false;
 const R = d => d * Math.PI / 180;
 function dist(a, b, c, d) { const x = R(c - a), y = R(d - b); const h = Math.sin(x/2)**2 + Math.cos(R(a))*Math.cos(R(c))*Math.sin(y/2)**2; return 6371000 * 2 * Math.asin(Math.sqrt(h)); }
@@ -640,8 +651,8 @@ function inSeason(w) {
   return a <= b ? md >= a && md <= b : md >= a || md <= b;
 }
 async function load() {
-  const [a, b] = await Promise.all([fetch('places.json').then(r => r.json()), fetch('walks.json').then(r => r.json())]);
-  P = a; WALKS = b.filter(inSeason); byId = Object.fromEntries(P.map(p => [p.id, p])); applyTx();
+  const [a, b, c] = await Promise.all([fetch('places.json').then(r => r.json()), fetch('walks.json').then(r => r.json()), fetch('myths.json').then(r => r.json()).catch(() => [])]);
+  P = a; WALKS = b.filter(inSeason); MYTHS = Array.isArray(c) ? c : []; byId = Object.fromEntries(P.map(p => [p.id, p])); applyTx();
   applyGeoCache(); geocodeMissing();
 }
 
@@ -1649,6 +1660,130 @@ function oldestScreen() {
     <p class="note" style="margin:0">${t('Where a record is disputed, we say the place claims it.')}</p></div>${tabs('Explore')}`;
 }
 
+
+/* ---------- Myth busters: "True or myth?" cards (myths.json, translations in lang/xx-text.json → myths) ----------
+   Each card: id, topic, claim, verdict ("True" | "Myth" | "Half true" | "Legend"), answer, places (ids), checked (date).
+   Cards show on place pages, as a daily card on Home (same card for everyone that day), and on the Myth busters page with a quiz. */
+const VERDICTS = ['True', 'Myth', 'Half true', 'Legend'];
+const MYTH_TOPICS = ['Cabbies', 'Landmarks', 'Royals', 'History', 'Everyday London'];
+const MT = (m, f) => (TXL && TXL.myths && TXL.myths[m.id] && TXL.myths[m.id][f]) || m[f];
+const vBadge = v => `<span class="vb v-${esc(v.split(' ')[0])}">${esc(t(v))}</span>`;
+const dayNo = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
+/* today's card: steps through the list by the date, so everyone sees the same one on the same day */
+function mythOfDay() {
+  const n = MYTHS.length; if (!n) return null;
+  const step = [7, 11, 13, 17, 19].find(s => n % s) || 1;
+  return MYTHS[(dayNo() * step) % n];
+}
+function mythCard(m, opts = {}) {
+  const pl = opts.places === false ? [] : (m.places || []).map(i => byId[i]).filter(Boolean).filter(q => q.id !== opts.from);
+  return `<div class="myth" data-myth="${esc(m.id)}">
+    <span class="mk">${t(opts.kicker || 'True or myth?')}</span>
+    <p class="mc">${esc(t('“{claim}”', {claim: MT(m, 'claim')}))}</p>
+    <button type="button" class="rv">${t('Reveal')}</button>
+    <div class="ma" hidden>${vBadge(m.verdict)}<p>${esc(MT(m, 'answer'))}</p>
+      ${pl.map(q => `<a href="#/place/${q.id}" style="font-size:14px;font-weight:700;color:#7A4FB0">${esc(t('See {name}', {name: q.name}))} ›</a>`).join('')}
+      ${opts.more ? `<a href="#/myths" style="font-size:14px;font-weight:700;color:#7A4FB0">${t('More myths')} ›</a>` : ''}</div>
+  </div>`;
+}
+/* the Reveal buttons (any screen) */
+function wireMyths(root) {
+  root.querySelectorAll('.myth .rv').forEach(b => b.onclick = () => { const c = b.closest('.myth'); b.remove(); c.querySelector('.ma').hidden = false; STATS.ev('Myth revealed', {id: c.dataset.myth}); });
+}
+function mythsScreen(b) {
+  if (b === 'quiz') return quizScreen();
+  setTitle(t('Myth busters'));
+  const st = {v: VERDICTS.includes(b) ? b : ''};
+  app.innerHTML = `<div class="top"><div class="row">${backBtn('#/')}<div style="display:flex;flex-direction:column"><h1 style="margin:0;font-weight:800;font-size:22px">${t('Myth busters')}</h1><span style="font-size:14px;color:#C9D3E6">${t('London’s favourite stories, checked by a cabbie. True or myth?')}</span></div></div></div>
+    <div class="content">
+      <a class="bigbtn orange" href="#/myths/quiz" style="height:48px">${t('Take the quiz: 10 questions')} ${svg('arrow', 18, '#0F1E3D', 2.4)}</a>
+      <div class="chips" id="vf">${[''].concat(VERDICTS).map(v => `<button class="chip${v === st.v ? ' on' : ''}" data-v="${esc(v)}">${v ? esc(t(v)) : t('All')}</button>`).join('')}</div>
+      <div id="ml" style="display:flex;flex-direction:column;gap:10px"></div>
+      <p class="note" style="margin:0">${t('Every card was checked against reliable sources. Where the evidence is unclear, we say so.')}</p>
+    </div>${tabs('Explore')}`;
+  const draw = () => {
+    const L = MYTHS.filter(m => !st.v || m.verdict === st.v);
+    /* grouped by topic; A to Z by claim inside each */
+    document.getElementById('ml').innerHTML = L.length ? MYTH_TOPICS.concat([...new Set(L.map(m => m.topic))].filter(x => !MYTH_TOPICS.includes(x))).map(tp => {
+      const G = byTitle(L.filter(m => m.topic === tp), m => MT(m, 'claim'));
+      return G.length ? `<h2 style="margin:6px 0 0;font-size:16px;font-weight:800">${esc(t(tp))}</h2>` + G.map(m => mythCard(m)).join('') : '';
+    }).join('') : `<div class="empty">${t('Nothing here with those filters yet.')}</div>`;
+    wireMyths(app);
+  };
+  app.querySelectorAll('#vf .chip').forEach(c => c.onclick = () => { st.v = c.dataset.v; app.querySelectorAll('#vf .chip').forEach(x => x.classList.toggle('on', x === c)); draw(); });
+  draw();
+}
+/* quiz: 10 random claims; tap True or Myth ("Half true" and "Legend" count as Myth); the answer after each; a score to share */
+function quizScreen() {
+  setTitle(t('Myth busters quiz'));
+  const Q = MYTHS.slice().sort(() => Math.random() - .5).slice(0, 10), st = {i: 0, score: 0};
+  STATS.ev('Myth quiz: start');
+  const head = `<div class="top"><div class="row">${backBtn('#/myths')}<div style="display:flex;flex-direction:column"><h1 style="margin:0;font-weight:800;font-size:22px">${t('True or myth?')}</h1><span style="font-size:14px;color:#C9D3E6">${t('Half true and legends count as myths.')}</span></div></div></div>`;
+  const draw = () => {
+    if (!Q.length) { app.innerHTML = head + `<div class="content"><div class="empty">${t('Nothing here with those filters yet.')}</div></div>${tabs('Explore')}`; return; }
+    if (st.i >= Q.length) return done();
+    const m = Q[st.i];
+    app.innerHTML = head + `<div class="content">
+      <span class="kicker">${t('Question {n} of {total}', {n: st.i + 1, total: Q.length})} · ${t('Score: {n}', {n: st.score})}</span>
+      <div class="myth"><p class="mc" style="font-size:19px">${esc(t('“{claim}”', {claim: MT(m, 'claim')}))}</p>
+        <div class="qbtns" id="qb"><button data-a="True" style="background:#2E7D32">${t('True')}</button><button data-a="Myth" style="background:#C8102E">${t('Myth')}</button></div>
+        <div class="ma" id="qa" hidden></div></div>
+    </div>${tabs('Explore')}`;
+    app.querySelectorAll('#qb button').forEach(bt => bt.onclick = () => {
+      const right = (bt.dataset.a === 'True') === (m.verdict === 'True');
+      if (right) st.score++;
+      document.getElementById('qb').remove();
+      const a = document.getElementById('qa'); a.hidden = false;
+      a.innerHTML = `<b class="disp" style="font-size:18px;color:${right ? '#2E7D32' : '#C8102E'}">${right ? t('Right!') : t('Not quite')}</b>${vBadge(m.verdict)}<p>${esc(MT(m, 'answer'))}</p>
+        <button class="bigbtn orange" id="qn" style="height:46px">${st.i + 1 < Q.length ? t('Next question') : t('See my score')} ${svg('arrow', 18, '#0F1E3D', 2.4)}</button>`;
+      document.getElementById('qn').onclick = () => { st.i++; window.scrollTo(0, 0); draw(); };
+    });
+  };
+  const done = () => {
+    STATS.ev('Myth quiz: done', {score: st.score});
+    const n = st.score, of = Q.length, msg = n === of ? t('Perfect! You could drive a black cab.') : n >= of * .7 ? t('Very good – you know your London.') : n >= of * .4 ? t('Not bad – a few more trips round London and you’ll have it.') : t('London fooled you – now you know the truth.');
+    app.innerHTML = head + `<div class="content">
+      <div style="background:#EEE6F8;border-radius:18px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center">
+        <span class="mk" style="font-size:12px;font-weight:800;color:#7A4FB0;text-transform:uppercase;letter-spacing:.5px">${t('Your score')}</span>
+        <b class="disp" style="font-size:44px;line-height:1">${n}/${of}</b>
+        <span style="font-size:16px;font-weight:600">${esc(msg)}</span></div>
+      <button class="bigbtn" id="qshare">${svg('share', 18, '#F28C38', 2.2)} ${t('Share my score')}</button>
+      <div class="row" style="gap:8px"><button class="ghost" id="qagain" style="flex:1">${t('Play again')}</button><a class="ghost" href="#/myths" style="flex:1">${t('All the myths')}</a></div>
+    </div>${tabs('Explore')}`;
+    document.getElementById('qagain').onclick = () => quizScreen();
+    document.getElementById('qshare').onclick = async () => {
+      const url = SITE_URL + '#/myths/quiz', text = t('I scored {n} out of {total} on the London true-or-myth quiz in Explore London. Can you beat me?', {n, total: of});
+      STATS.ev('Myth quiz: share', {score: n});
+      try { if (navigator.share) { await navigator.share({title: t('True or myth?'), text, url}); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+      try { await navigator.clipboard.writeText(text + ' ' + url); toast('Copied – paste it anywhere'); } catch { toast('Couldn’t share from here'); }
+    };
+  };
+  draw();
+}
+/* Home: today's myth (Reveal, then "More myths") */
+function mythHomeCard() { const m = mythOfDay(); return m ? mythCard(m, {more: true, places: false}) : ''; }
+
+/* ---------- Haunted London: places tagged "Haunted" and the two ghost walks.
+   On Home from 1 to 31 October; all year as a collection (History & Curiosities pill) and on the Walks page.
+   A place's ghost story is labelled (place.ghost): legend, hoax, or the real history behind the ghost. */
+const GHOST_LBL = {legend: 'Legend', hoax: 'Hoax', history: 'Real history behind the ghost'};
+const ghostLbl = g => GHOST_LBL[g] ? `<span class="gl">👻 ${esc(t('Ghost story: {label}', {label: t(GHOST_LBL[g])}))}</span>` : '';
+const isOctober = () => new Date().getMonth() === 9;
+const hauntedList = () => byAZ(P.filter(p => tagIs(p, 'Haunted')));
+function hauntedCard() {
+  return `<a href="#/haunted" style="display:flex;align-items:center;gap:12px;background:#2B2140;border-radius:14px;padding:9px 12px;color:#fff;text-decoration:none"><img src="img/d/ghost.svg" alt="" style="width:34px;height:34px;flex-shrink:0"><span style="display:flex;flex-direction:column;flex:1;min-width:0"><b class="disp" style="font-size:16px">${t('Haunted London')}</b><span style="font-size:13px;color:#D9CFF0">${t('Ghost walks and haunted places, for October')}</span></span>${svg('chev', 16, '#fff')}</a>`;
+}
+function hauntedScreen() {
+  setTitle(t('Haunted London'));
+  const W = byTitle(WALKS.filter(w => w.tag === 'Ghosts'));
+  app.innerHTML = `<div class="top"><div class="row">${backBtn('#/')}<div style="display:flex;flex-direction:column"><h1 style="margin:0;font-weight:800;font-size:22px;display:flex;align-items:center;gap:8px"><img src="img/d/ghost.svg" alt="" style="width:28px;height:28px">${t('Haunted London')}</h1><span style="font-size:14px;color:#C9D3E6">${t('Ghosts, hoaxes and the real history behind them. Each story says which it is.')}</span></div></div></div>
+    <div class="content">
+      ${W.map(w => `<a class="row-card" href="#/walk/${w.id}"><span class="thumb" style="background:${w.color}">${svg('ghost', 24, '#F5D9A8')}</span><span class="rc-t"><span class="rc-n">${esc(w.title)}</span><span class="rc-m">${esc(w.meta)}</span><span class="rc-l">${esc(w.intro)}</span></span></a>`).join('')}
+      <h2 style="margin:6px 0 0;font-size:16px;font-weight:800">${t('Haunted places')}</h2>
+      <div style="display:flex;flex-direction:column;gap:6px">${hauntedList().map(p => row(p)).join('')}</div>
+    </div>${tabs('Explore')}`;
+}
+
 function home() {
   setTitle();
   const strip = [
@@ -1665,7 +1800,7 @@ function home() {
     <div class="content">
       <div id="results" style="display:none;flex-direction:column;gap:6px"></div>
       <div id="homebody" style="display:flex;flex-direction:column;gap:14px">
-        ${a2Strip()}${langCollCard(LANG)}${stayCard()}
+        ${a2Strip()}${isOctober() ? hauntedCard() : ''}${langCollCard(LANG)}${stayCard()}
         <div class="hquick"><a class="qbtn" href="#/map">${svg('near', 20, '#F28C38', 2.2)}<span>${t('Near me now')}</span></a><a class="qbtn red" href="#/around">${svg('train', 20, '#fff', 2)}<span>${t('Tube &amp; Trains')}</span></a></div>
         <h2 class="hh">${t('Things to do in London')}</h2>
         <div class="hgl">${HOME_GROUPS.map(([g, ks], i) => { const c0 = CAT[ks[0]], on = i === homeOpen; return `<div class="hgrp">
@@ -1679,6 +1814,7 @@ function home() {
           ['#/never', 'search', '#EEE6F8', '#7A4FB0', t('Curious London'), t('Odd, hidden and surprising')]
         ].map(([h, ic, bg, col, ti, sub]) => `<a class="pcard" href="${h}" style="background:${bg}"><span class="pi">${svg(ic, 22, col, 2)}</span><b class="disp">${ti}</b><span>${sub}</span></a>`).join('')}</div>
         ${otdStrip}
+        ${mythHomeCard()}
         <a href="#/oldest" style="display:flex;align-items:center;gap:10px;background:#FBE0C8;border-radius:14px;padding:8px 12px;color:var(--ink);text-decoration:none"><img src="img/d/oldest.svg" alt="" style="width:30px;height:30px;flex-shrink:0"><span style="display:flex;flex-direction:column;flex:1;min-width:0"><b class="disp" style="font-size:15px">${t('London’s oldest')}</b><span style="font-size:13px;color:var(--muted)">${t('The oldest of everything, in one place')}</span></span>${svg('chev', 16)}</a>
         <div class="sec"><h2>${t('Walks &amp; Guides')}</h2><a href="#/walks">${t('See all')}</a></div>
         <div class="hscroll">${walkCards}</div>
@@ -1687,7 +1823,7 @@ function home() {
         <p class="note" style="margin:0">${t('{n} places, picked by London cabbies.', {n: P.length})}</p>
       </div>
     </div>${tabs('Explore')}`;
-  a2Wire();
+  a2Wire(); wireMyths(app);
   /* the 4 groups: one open at a time, tap again to close */
   app.querySelectorAll('.hgb').forEach(b => b.onclick = () => {
     const i = +b.dataset.hg; homeOpen = homeOpen === i ? -1 : i;
@@ -1854,7 +1990,8 @@ function place(id) {
       <div id="gt"></div>
     </div>
     <div class="content" style="padding-top:10px">
-      ${p.story ? `<div class="story" style="gap:8px"><span class="row" style="gap:10px"><img src="img/matt.jpg" alt="" style="width:40px;height:40px;border-radius:20px;object-fit:cover;background:var(--orange)"><span style="display:flex;flex-direction:column"><b class="disp" style="font-size:15px">${t('The Cabbie’s Story')}</b><span style="font-size:12.5px;color:#6B5440">${t('from the cabbies')}</span></span></span><p style="margin:0;font-size:14.5px;line-height:1.4">${esc(PT(p, 'story'))}</p></div>` : ''}
+      ${p.story ? `<div class="story" style="gap:8px"><span class="row" style="gap:10px"><img src="img/matt.jpg" alt="" style="width:40px;height:40px;border-radius:20px;object-fit:cover;background:var(--orange)"><span style="display:flex;flex-direction:column"><b class="disp" style="font-size:15px">${t('The Cabbie’s Story')}</b><span style="font-size:12.5px;color:#6B5440">${t('from the cabbies')}</span></span></span>${ghostLbl(p.ghost)}<p style="margin:0;font-size:14.5px;line-height:1.4">${esc(PT(p, 'story'))}</p></div>` : ''}
+      ${MYTHS.filter(m => (m.places || []).includes(p.id)).map(m => mythCard(m, {from: p.id})).join('')}
       ${near.length ? `<h2 style="margin:4px 0 0;font-size:15px;font-weight:800">${t('Also nearby')}</h2><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">${near.map(([q, m]) => `<a href="#/place/${q.id}" style="display:flex;align-items:center;gap:8px;background:#fff;border-radius:12px;padding:8px;text-decoration:none;box-shadow:0 1px 2px rgba(15,30,61,.08)">${catTile(q, q.cats[0], 34).replace('class="thumb', 'class="thumb sm')}<span style="display:flex;flex-direction:column;min-width:0"><span style="font-weight:700;font-size:13.5px;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(q.name)}</span><span style="font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(q.cats[0] === 'Blue Plaques' ? t('Blue plaque') : (collOf(q, q.cats[0]) ? shortLabel(collOf(q, q.cats[0]).label) : t((CAT[q.cats[0]] || CATS[0]).s)))} · ${t('{n} min', {n: mins(m)})}</span></span></a>`).join('')}</div>` : ''}
       ${p.cats.includes('Blue Plaques') ? '' : suggestLink('place-' + p.id)}
     </div>${tabs('Explore')}`;
@@ -1863,6 +2000,7 @@ function place(id) {
   paint();
   sv.onclick = () => { saved.has(p.id) ? saved.delete(p.id) : saved.add(p.id); persist(); paint(); toast(saved.has(p.id) ? 'Saved to My List' : 'Removed from My List'); };
   document.getElementById('share').onclick = async () => { const u = NATIVE ? SITE_URL + location.hash : location.href, d = {title: p.name, text: t('{name} – worth a visit, from Explore London', {name: p.name}), url: u}; try { if (navigator.share) await navigator.share(d); else { await navigator.clipboard.writeText(u); toast('Link copied'); } } catch {} };
+  wireMyths(app);
   loadPhoto(p);
   gettingThere(p);
 }
@@ -2091,7 +2229,7 @@ const INTERESTS = {
   'Old pubs': p => p.cats.includes('Pubs') && (p.tags.includes('Historic pub') || /\b1[4-7]\d\d\b|oldest/i.test(p.why)),
   'LGBTQ+': p => p.tags.includes('LGBTQ+'),
 };
-const WICON = {'Curiosities':'search','Historic shops':'shop','History':'tower','Seasonal':'leaf','Writers':'scroll','Royal':'arch','Royal Parks':'tree','Film & TV':'bolt','Day out':'arch','Music':'note','LGBTQ+':'heart'};
+const WICON = {'Ghosts':'ghost','Curiosities':'search','Historic shops':'shop','History':'tower','Seasonal':'leaf','Writers':'scroll','Royal':'arch','Royal Parks':'tree','Film & TV':'bolt','Day out':'arch','Music':'note','LGBTQ+':'heart'};
 /* ---------- Make My Walk: where the walk starts and (if wanted) finishes ----------
    Kept on the phone: el_wstart / el_wend = {k: 'here' | 'stay' | 'stn' | 'place' | 'map', lat, lng, label, id}.
    'here' = the phone's location (as before); 'stay' always uses the current saved STAY. */
@@ -2204,8 +2342,8 @@ async function shareWalk(w) {
 function walkRows(all) {
   const hp = WALKS.filter(w => w.id.startsWith('hp-'));
   const items = all ? byTitle(WALKS.filter(w => !w.series)).map(w => ({href:'#/walk/' + w.id, title:w.title, meta:w.meta, line:w.intro, color:w.color, tag:w.tag, isNew:w.isNew}))
-    : byTitle([WALKS.find(w => w.id === 'christmas-lights'), WALKS.find(w => w.id === 'covent-garden'), WALKS.find(w => w.id === 'hyde-park'), {id:'hp', title:t('Harry Potter in London'), meta:t('Film & TV') + ' · ' + t('{n} walks', {n: hp.length}), intro:t('King’s Cross, Westminster and the City.'), color:'#3B2F5C', tag:'Film & TV', isNew:true}, WALKS.find(w => w.id === 'greenwich'), WALKS.find(w => w.id === 'ted-lasso'), WALKS.find(w => w.id === 'dickens'), WALKS.find(w => w.id === 'music-trail'), WALKS.find(w => w.id === 'lgbtq-soho'), WALKS.find(w => w.id === 'changing-guard')].filter(Boolean))
-      .map(w => ({href: w.id === 'hp' ? '#/walks/all' : '#/walk/' + w.id, title:w.title, meta: w.id === 'hp' ? w.meta : t(w.tag) + ' · ' + w.meta.replace(/^About /, '').split(' · ')[0] + (w.id === 'greenwich' ? ' · ' + t('through the foot tunnel') : w.id === 'hyde-park' ? ' · ' + t('{n} stops', {n: w.stops.length}) : ''), line: w.id === 'changing-guard' ? t('Foot guards and mounted guard, with the times to be in each spot.') : w.intro, color:w.color, tag:w.tag, isNew:w.isNew}));
+    : byTitle([WALKS.find(w => w.id === 'christmas-lights'), WALKS.find(w => w.id === 'covent-garden'), WALKS.find(w => w.id === 'hyde-park'), {id:'hp', title:t('Harry Potter in London'), meta:t('Film & TV') + ' · ' + t('{n} walks', {n: hp.length}), intro:t('King’s Cross, Westminster and the City.'), color:'#3B2F5C', tag:'Film & TV', isNew:true}, WALKS.find(w => w.id === 'greenwich'), WALKS.find(w => w.id === 'ted-lasso'), WALKS.find(w => w.id === 'dickens'), WALKS.find(w => w.id === 'music-trail'), WALKS.find(w => w.id === 'lgbtq-soho'), WALKS.find(w => w.id === 'changing-guard'), WALKS.some(w => w.tag === 'Ghosts') && {id:'haunted', title:t('Haunted London'), meta:t('Ghosts') + ' · ' + t('{n} walks', {n: WALKS.filter(w => w.tag === 'Ghosts').length}), intro:t('The West End after dark, and the City’s ghosts from Cock Lane to the Tower.'), color:'#2B2140', tag:'Ghosts'}].filter(Boolean))
+      .map(w => ({href: w.id === 'hp' ? '#/walks/all' : w.id === 'haunted' ? '#/haunted' : '#/walk/' + w.id, title:w.title, meta: w.id === 'hp' || w.id === 'haunted' ? w.meta : t(w.tag) + ' · ' + w.meta.replace(/^About /, '').split(' · ')[0] + (w.id === 'greenwich' ? ' · ' + t('through the foot tunnel') : w.id === 'hyde-park' ? ' · ' + t('{n} stops', {n: w.stops.length}) : ''), line: w.id === 'changing-guard' ? t('Foot guards and mounted guard, with the times to be in each spot.') : w.intro, color:w.color, tag:w.tag, isNew:w.isNew}));
   return items.map(w => `<a class="row-card" href="${w.href}"><span class="thumb" style="background:${w.color}">${svg(WICON[w.tag] || 'walk', 24, '#F5D9A8')}</span><span class="rc-t"><span class="rc-n">${esc(w.title)}${w.isNew ? ' <span class="badge" style="background:var(--orange);font-size:10.5px;vertical-align:2px">' + t('NEW') + '</span>' : ''}</span><span class="rc-m">${esc(w.meta)}</span><span class="rc-l">${esc(w.line)}</span></span></a>`).join('');
 }
 function walks(all) {
@@ -2320,7 +2458,7 @@ function walkScreen(id) {
       ${w.stops.length ? `<button class="bigbtn orange" id="alerts" style="height:46px">${svg('walk', 18, '#0F1E3D', 2.2)} <span id="alertlbl">${t('Start walk: buzz me at each stop')}</span></button><span class="note" id="alertnote" style="display:none"></span>` : ''}
       ${w.legend ? `<div class="row" style="gap:14px;flex-wrap:wrap">${w.legend.map(([l, c]) => `<span style="display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700"><i style="width:22px;height:5px;border-radius:3px;background:${c}"></i>${esc(t('{name} route', {name: t(l)}))}</span>`).join('')}</div>` : ''}
       ${w.routes ? '' : w.stops.length ? `<div class="row" style="gap:8px"><a class="bigbtn" style="flex:1;height:46px" target="_blank" rel="noopener" href="${gm}">${svg('walk', 18, '#F28C38', 2.2)} ${t('Open in Google Maps')}</a>${id === 'mine' ? `<a class="ghost" href="#/mywalk" onclick="setTimeout(()=>route(),0)">${t('Rebuild')}</a>` : ''}</div>${!ready && canSave ? `<div class="row" style="gap:8px"><button class="ghost" id="wsave2" style="flex:1">${svg('heart', 18, 'currentColor', 2.2)}&nbsp;<span id="wsave2l"></span></button><button class="ghost" id="wshare" style="flex:1">${svg('share', 18)}&nbsp;${t('Share')}</button></div>` : ''}` : `<div class="empty">${t('No matching places close enough. Try more interests or more time.')}</div>`}
-      ${w.stops.map((s, i) => `<div class="stop"><span class="num" style="flex-shrink:0${s.route ? ';' + numSty(s) : ''}">${i + 1}</span><span style="display:flex;flex-direction:column;gap:2px"><b class="disp" style="font-size:15px">${s.id ? `<a href="#/place/${s.id}" style="text-decoration:none">${esc(s.name)}</a>` : esc(s.name)}</b><span style="font-size:14px;line-height:1.4">${esc(s.note)}</span></span></div>`).join('')}
+      ${w.stops.map((s, i) => `<div class="stop"><span class="num" style="flex-shrink:0${s.route ? ';' + numSty(s) : ''}">${i + 1}</span><span style="display:flex;flex-direction:column;gap:2px"><b class="disp" style="font-size:15px">${s.id ? `<a href="#/place/${s.id}" style="text-decoration:none">${esc(s.name)}</a>` : esc(s.name)}</b>${s.ghost ? ghostLbl(s.ghost) : ''}<span style="font-size:14px;line-height:1.4">${esc(s.note)}</span></span></div>`).join('')}
       ${(w.related || []).map(r => WALKS.find(x => x.id === r)).filter(Boolean).map(r => `<a href="#/walk/${r.id}" class="row-card" style="padding:8px"><span class="thumb" style="width:44px;height:44px;background:${r.color}">${svg(WICON[r.tag] || 'walk', 22, '#F5D9A8')}</span><span class="rc-t"><span class="rc-m" style="font-weight:700;color:#A8551A">${t('Try this walk too')}</span><span class="rc-n">${esc(r.title)}</span></span></a>`).join('')}
       ${(w.further || []).length ? `<div class="story" style="gap:8px"><b class="k">${t('Further afield')}</b>${w.further.map(x => `<span style="font-size:14px;line-height:1.4">${x.id ? `<a href="#/place/${x.id}" style="font-weight:700;color:inherit">${esc(x.name)}</a>` : `<b>${esc(x.name)}</b>`} · ${esc(x.note)}</span>`).join('')}</div>` : ''}
       <p class="note">${w.routes ? t('Routes are a guide to where the guards go. Timings are for a weekday ceremony day.') : t('Route lines are drawn straight between stops. Google Maps gives the real walking route.')}</p>
@@ -2640,6 +2778,8 @@ function route() {
   if (a === 'nearstay') return nearStayScreen();
   if (a === 'never') return never();
   if (a === 'oldest') return oldestScreen();
+  if (a === 'myths') return mythsScreen(b);
+  if (a === 'haunted') return hauntedScreen();
   if (a === 'coll') return langCollScreen(b);
   if (a === 'about') return about(b);
   if (a === 'otd') return otdScreen(b);
