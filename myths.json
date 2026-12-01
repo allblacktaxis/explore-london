@@ -1,0 +1,316 @@
+[
+ {
+  "id": "hay-bale",
+  "topic": "Cabbies",
+  "claim": "Cabbies must carry a bale of hay for the horse.",
+  "verdict": "Myth",
+  "answer": "Not today, and never quite like that. A Victorian law of 1831 only said you couldn't feed your horse in the street except from a nosebag or hay held in your hand. That rule was finally scrapped in the 1970s, long after the last horse cab left London's streets in 1947.",
+  "places": [],
+  "checked": "2026-12-01"
+ },
+ {
+  "id": "back-wheel",
+  "topic": "Cabbies",
+  "claim": "A cabbie can legally relieve himself against his back wheel.",
+  "verdict": "Myth",
+  "answer": "I'm afraid not. No law has ever given a cabbie that right: the story changes from wheel to wheel every time it's told, which tells you it was never written down. Try it today and you'd be in trouble like anyone else.",
+  "places": [],
+  "checked": "2026-12-01"
+ },
+ {
+  "id": "hat-height",
+  "topic": "Cabbies",
+  "claim": "Black cabs are tall so a gentleman could keep his hat on.",
+  "verdict": "Half true",
+  "answer": "There's something in it. The strict rules every London cab has to meet, the Conditions of Fitness, have always demanded plenty of headroom, and hats came up when Parliament was asked about cab design in the 1950s. But there's no written 'top hat rule', and today the height is really about getting in and out easily, wheelchairs included.",
+  "places": [],
+  "checked": "2026-12-01"
+ },
+ {
+  "id": "bat-cave",
+  "topic": "Cabbies",
+  "claim": "Lower Robert Street is shut at night because cabbies are scared of its ghost.",
+  "verdict": "Half true",
+  "answer": "The road is real and it is gated overnight, and the ghost story of 'Poor Jenny' is genuine London folklore. But nobody official has ever said the gates are there because of a ghost, and cabbies aren't scared of it: we call it the Bat Cave and use it as a handy cut-through to the Embankment.",
+  "places": [
+   1519
+  ],
+  "checked": "2026-12-01"
+ },
+ {
+  "id": "knowledge-years",
+  "topic": "Cabbies",
+  "claim": "The Knowledge takes three or four years.",
+  "verdict": "True",
+  "answer": "For most of us, yes. You learn 320 set routes and around 25,000 streets within six miles of Charing Cross, then sit a long run of one-to-one oral tests called 'appearances' before you get your green badge.",
+  "places": [],
+  "checked": "2026-12-01"
+ },
+ {
+  "id": "take-anywhere",
+  "topic": "Cabbies",
+  "claim": "A black cab has to take you wherever you want to go.",
+  "verdict": "Half true",
+  "answer": "Within limits. Unless he has a good reason, a London cabbie has to take a job of up to 12 miles (20 from Heathrow) or up to an hour, as long as it ends inside Greater London. Anything further out is up to the driver, and you can agree the fare first.",
+  "places": [],
+  "checked": "2026-12-01"
+ },
+ {
+  "id": "big-ben",
+  "topic": "Landmarks",
+  "claim": "Big Ben is the name of the clock tower.",
+  "verdict": "Myth",
+  "answer": "Big Ben is the great bell inside, the one that strikes the hours. The tower was plain 'the Clock Tower' until 2012, when it was renamed the Elizabeth Tower for Queen Elizabeth II's Diamond Jubilee. Mind you, everyone, me included, still calls the whole lot Big Ben.",
+  "places": [
+   349
+  ],
+  "checked": "2026-12-01"
+ },
+ {
+  "id": "london-bridge",
+  "topic": "Landmarks",
+  "claim": "An American bought London Bridge thinking it was Tower Bridge.",
+  "verdict": "Myth",
+  "answer": "Robert McCulloch knew exactly what he was getting: the plain granite London Bridge of 1831, which was being replaced. He bought it in 1968 and rebuilt it stone by stone at Lake Havasu City in Arizona, where it opened in 1971. He and the man who sold it both always denied the mix-up.",
+  "places": [
+   6
+  ],
+  "checked": "2026-12-01"
+ },
+ {
+  "id": "monument-height",
+  "topic": "Landmarks",
+  "claim": "The Monument is as tall as its distance from where the Great Fire started.",
+  "verdict": "True",
+  "answer": "Spot on, and it was done on purpose. The Monument is 202 feet tall and stands 202 feet from the spot in Pudding Lane where Thomas Farriner's bakery caught fire in 1666. Lay it down and the tip would just about reach the bakery.",
+  "places": [
+   362,
+   414
+  ],
+  "checked": "2026-12-01"
+ },
+ {
+  "id": "cleopatra",
+  "topic": "Landmarks",
+  "claim": "Cleopatra's Needle belonged to Cleopatra.",
+  "verdict": "Myth",
+  "answer": "It's about 1,400 years older than her: it was carved for the pharaoh Thutmose III around 1450 BC. The Romans moved it to Alexandria years after Cleopatra died, so she never owned it. When it went up on the Embankment in 1878, a time capsule went under it, with Bibles, a picture of Queen Victoria, a set of coins and photos of twelve English women.",
+  "places": [
+   418
+  ],
+  "checked": "2026-12-01"
+ },
+ {
+  "id": "mall-red",
+  "topic": "Landmarks",
+  "claim": "The Mall is red to look like a red carpet.",
+  "verdict": "True",
+  "answer": "Yes. Since the 1950s the road up to Buckingham Palace has been coloured red on purpose, with iron oxide in the surface, so it looks like a giant red carpet leading to the palace.",
+  "places": [
+   350
+  ],
+  "checked": "2026-12-01"
+ },
+ {
+  "id": "mall-runway",
+  "topic": "Landmarks",
+  "claim": "The Mall was built as an emergency runway for the royals.",
+  "verdict": "Myth",
+  "answer": "The Mall was laid out in the 1600s as a fashionable place to walk, and rebuilt as a grand royal route around 1911, before anyone was flying planes into town. It's long, straight and wide, so the story sticks, but there's no evidence in any official record that it was ever meant as a runway.",
+  "places": [
+   350
+  ],
+  "checked": "2026-12-01"
+ },
+ {
+  "id": "trafalgar-police",
+  "topic": "Landmarks",
+  "claim": "Trafalgar Square has a tiny police station.",
+  "verdict": "Half true",
+  "answer": "There's a tiny police post in the south-east corner, built inside a hollowed-out granite lamp stand in 1926, with slit windows and a phone line to Scotland Yard. It was only ever a lookout for one officer, never a proper station, and these days it's used for storage.",
+  "places": [
+   354
+  ],
+  "checked": "2026-12-01"
+ },
+ {
+  "id": "admiralty-nose",
+  "topic": "Landmarks",
+  "claim": "The nose on Admiralty Arch is the Duke of Wellington's.",
+  "verdict": "Myth",
+  "answer": "The little nose inside the arch was put there in 1997 by the artist Rick Buckley as part of an art prank, with noses dotted round London. Because he kept quiet, stories grew up: Wellington's famous nose, or a dig at Napoleon, or a lucky nose the Household Cavalry rub as they ride through. All good fun, none of it true.",
+  "places": [
+   429
+  ],
+  "checked": "2026-12-01"
+ },
+ {
+  "id": "savoy-court",
+  "topic": "Landmarks",
+  "claim": "Savoy Court is the only road in Britain where you drive on the right.",
+  "verdict": "Half true",
+  "answer": "It's the best-known one. In the little lane up to the Savoy everyone keeps right, so cabs can drop guests straight at the hotel door. But it isn't the only one: a few bus stations, like Hammersmith's, have traffic keeping right too, and the often-told story of a special Act of Parliament is hard to pin down.",
+  "places": [
+   248
+  ],
+  "checked": "2026-12-01"
+ },
+ {
+  "id": "bus-jump",
+  "topic": "Landmarks",
+  "claim": "A bus jumped the gap as Tower Bridge was opening.",
+  "verdict": "True",
+  "answer": "It really happened, on 30 December 1952. Albert Gunter was driving a number 78 double-decker over the bridge when the road in front of him started to rise, so he put his foot down and the bus leapt the gap onto the other side. Nobody died, and he got £10 and a day off.",
+  "places": [
+   6
+  ],
+  "checked": "2026-12-01"
+ },
+ {
+  "id": "nelson-mast",
+  "topic": "Landmarks",
+  "claim": "Nelson's Column is as tall as the mainmast of HMS Victory.",
+  "verdict": "Myth",
+  "answer": "A nice idea, but the numbers don't add up. The column is about 169 feet tall, while Victory's mainmast reaches about 205 feet above the water. It only works if you start measuring the mast from the deck.",
+  "places": [
+   354
+  ],
+  "checked": "2026-12-01"
+ },
+ {
+  "id": "london-stone",
+  "topic": "Landmarks",
+  "claim": "If London Stone is destroyed, London will fall.",
+  "verdict": "Legend",
+  "answer": "It sounds ancient, but the saying first turns up in 1862 and was most likely made up by an eccentric Welsh vicar. The stone itself really is old and nobody knows quite what it was for. You can see it behind a grille on Cannon Street.",
+  "places": [
+   413
+  ],
+  "checked": "2026-12-01"
+ },
+ {
+  "id": "ravens",
+  "topic": "Royals",
+  "claim": "If the ravens leave the Tower, the kingdom will fall.",
+  "verdict": "Legend",
+  "answer": "A lovely story, but probably a Victorian one: the Tower's own historian doubts the tale of Charles II ordering the ravens to be kept. Nobody's taking any chances, though. There are always at least six, plus spares (eight at the last count), looked after by the Ravenmaster.",
+  "places": [
+   347
+  ],
+  "checked": "2026-12-01"
+ },
+ {
+  "id": "swans",
+  "topic": "Royals",
+  "claim": "The King owns all the swans.",
+  "verdict": "Half true",
+  "answer": "Not all of them. The Crown claims the unmarked mute swans on open water, but two old City livery companies, the Vintners and the Dyers, own swans on the Thames too. Every July they row up the river together for Swan Upping, which today is really a count and health check of the birds.",
+  "places": [],
+  "checked": "2026-12-01"
+ },
+ {
+  "id": "palace-flag",
+  "topic": "Royals",
+  "claim": "The flag on Buckingham Palace shows whether the King is home.",
+  "verdict": "True",
+  "answer": "Yes. If the Royal Standard is flying, the King is in; if it's the Union Flag, he's out. The Union Flag has flown when the monarch is away only since 1997, after Princess Diana died, because before that there was no flag at all when the Queen was out.",
+  "places": [
+   350,
+   351
+  ],
+  "checked": "2026-12-01"
+ },
+ {
+  "id": "ring-roses",
+  "topic": "History",
+  "claim": "Ring a Ring o' Roses is about the Plague.",
+  "verdict": "Myth",
+  "answer": "Sorry to spoil it. The rhyme doesn't appear in print until 1881, more than 200 years after the Great Plague, and nobody linked it to the plague until after the Second World War. Older versions don't even have the sneezing, and 'all fall down' was probably just a curtsy.",
+  "places": [],
+  "checked": "2026-12-01"
+ },
+ {
+  "id": "whittington",
+  "topic": "History",
+  "claim": "Dick Whittington was a poor boy with a cat.",
+  "verdict": "Half true",
+  "answer": "Richard Whittington was real and was Mayor of London four times between 1397 and 1420. But he was no penniless lad: he was the son of a well-off Gloucestershire family and became a rich cloth merchant. There's no sign of a cat; that came from plays and, later, pantomime.",
+  "places": [],
+  "checked": "2026-12-01"
+ },
+ {
+  "id": "fire-six",
+  "topic": "History",
+  "claim": "Only six people died in the Great Fire.",
+  "verdict": "Half true",
+  "answer": "Six is the number of recorded deaths, but the records are patchy. Poor people and those with no home often weren't written down, and the fire was hot enough to leave little behind. Most historians think the real number was higher, though nobody knows by how much.",
+  "places": [
+   414,
+   362
+  ],
+  "checked": "2026-12-01"
+ },
+ {
+  "id": "bow-bells",
+  "topic": "History",
+  "claim": "A real Cockney is born within the sound of Bow Bells.",
+  "verdict": "True",
+  "answer": "That's the old rule, written down as far back as 1617. But the bells are at St Mary-le-Bow on Cheapside in the City, not in Bow. With today's traffic noise, a 2012 study found you'd only hear them out to about Shoreditch.",
+  "places": [],
+  "checked": "2026-12-01"
+ },
+ {
+  "id": "fire-plague",
+  "topic": "History",
+  "claim": "The Great Fire of London wiped out the Plague.",
+  "verdict": "Myth",
+  "answer": "A tidy story, but no. Plague deaths were already falling before the fire, people still died of plague afterwards, and the fire mostly burned the City itself, not the poor suburbs where the plague was worst.",
+  "places": [
+   414
+  ],
+  "checked": "2026-12-01"
+ },
+ {
+  "id": "tube-oldest",
+  "topic": "History",
+  "claim": "The London Underground is the oldest underground railway in the world.",
+  "verdict": "True",
+  "answer": "It is. The Metropolitan Railway opened in January 1863, running steam trains underground between Paddington and Farringdon, a little over three miles. Nowhere else had anything like it.",
+  "places": [
+   1434,
+   77
+  ],
+  "checked": "2026-12-01"
+ },
+ {
+  "id": "rats",
+  "topic": "Everyday London",
+  "claim": "You're never more than six feet from a rat.",
+  "verdict": "Myth",
+  "answer": "No. The idea goes back to a 1909 guess of about one rat per acre of countryside, and over the years that somehow became 'six feet away'. Nobody has ever measured it, and rats stay near sewers, bins and food, so most of the time you're much further away.",
+  "places": [],
+  "checked": "2026-12-01"
+ },
+ {
+  "id": "speakers-corner",
+  "topic": "Everyday London",
+  "claim": "At Speakers' Corner you can say anything without being arrested.",
+  "verdict": "Myth",
+  "answer": "It's a grand tradition, but not a law-free zone. Up on your box the same laws apply as on any street: threats, stirring up hatred or causing a breach of the peace can still get you arrested. What makes it special is the custom and the crowd, not any legal protection.",
+  "places": [
+   128
+  ],
+  "checked": "2026-12-01"
+ },
+ {
+  "id": "die-parliament",
+  "topic": "Everyday London",
+  "claim": "It's illegal to die in the Houses of Parliament.",
+  "verdict": "Myth",
+  "answer": "One of the most famous daft laws that never was. The Law Commission, which tidies up old laws, has said there's no such rule. The add-on, that anyone who dies there gets a state funeral, is made up too.",
+  "places": [
+   349
+  ],
+  "checked": "2026-12-01"
+ }
+]
