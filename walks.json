@@ -839,7 +839,7 @@
     "lat": 51.51788,
     "lng": -0.10367,
     "id": 396,
-    "note": "Piranhas, the police box Banksy turned into a fish tank on Ludgate Hill in 2024, is on show free inside. The museum opens here on 28 November 2026."
+    "note": "Piranhas, the police box Banksy turned into a fish tank on Ludgate Hill in 2024, is on show free inside the new London Museum, which opened here on 28 November 2026 (book a free timed ticket)."
    },
    {
     "name": "Barbican Basquiat pieces",
@@ -2268,6 +2268,11 @@
     "name": "Beigel Bake, 159 Brick Lane",
     "id": 1518,
     "note": "Five minutes up Brick Lane, the 24-hour beigel bakery: get the hot salt beef beigel with mustard."
+   },
+   {
+    "name": "Arnold Circus and Rochelle Canteen",
+    "id": 1531,
+    "note": "Five minutes north-west of Brick Lane: a quiet bandstand garden on London's first council estate, with Rochelle Canteen hidden behind the school wall for lunch."
    }
   ],
   "related": [
@@ -2476,6 +2481,104 @@
     "name": "The Ten Bells, Spitalfields",
     "id": 991,
     "note": "A Victorian pub opposite Christ Church, about 20 minutes' walk north. Two of the women murdered in Whitechapel in 1888 are said to have known it; go for the history and the old tiles."
+   }
+  ]
+ },
+ {
+  "id": "bermondsey-rotherhithe",
+  "title": "Bermondsey & Rotherhithe",
+  "tag": "Cabbie's walks",
+  "series": "Cabbie's walks",
+  "meta": "About 2½ hours · 4 km · 10 stops",
+  "color": "#2F6F6A",
+  "isNew": true,
+  "intro": "From Borough Market's crowds to the quiet old riverside most visitors never find: Bermondsey Street's restaurants, a royal ruin, the pub where the Mayflower's crew drank, and the shaft of the world's first tunnel under a river. Maltby Street Market is weekends only, so Saturday is the best day.",
+  "related": [
+   "bankside",
+   "greenwich"
+  ],
+  "stops": [
+   {
+    "name": "Borough Market",
+    "lat": 51.505376,
+    "lng": -0.090604,
+    "id": 42,
+    "note": "Start among the food stalls, London's oldest market. Then head south-east to Bermondsey Street."
+   },
+   {
+    "name": "Bermondsey Street",
+    "lat": 51.50081,
+    "lng": -0.08209,
+    "id": 915,
+    "note": "One of London's best food streets, in an old tanning and leather district. José and Pizarro are here, and Five Feet, a new award-winning pizzeria, is just off it on Tanner Street."
+   },
+   {
+    "name": "Fashion and Textile Museum",
+    "lat": 51.502005,
+    "lng": -0.082206,
+    "id": 65,
+    "note": "You can't miss the pink and orange building. Changing fashion exhibitions, Tuesday to Saturday."
+   },
+   {
+    "name": "Maltby Street Market",
+    "lat": 51.49925,
+    "lng": -0.07583,
+    "id": 517,
+    "note": "Street food under the railway arches on Ropewalk. Weekends only; on other days, just walk through towards the river."
+   },
+   {
+    "name": "Dr Salter's Daydream",
+    "lat": 51.5012,
+    "lng": -0.061,
+    "id": 1526,
+    "note": "Statues of a Bermondsey doctor, his wife and the daughter they lost, looking out over the Thames."
+   },
+   {
+    "name": "King Edward III's manor house",
+    "lat": 51.500425,
+    "lng": -0.059548,
+    "id": 1525,
+    "note": "The ruins of a royal manor house from about 1350, in a garden by the river. The Thames once lapped right up to its moat."
+   },
+   {
+    "name": "The Angel",
+    "lat": 51.50135,
+    "lng": -0.0593,
+    "id": 1527,
+    "note": "Right opposite the ruins: a drink on the river balcony with the view up to Tower Bridge."
+   },
+   {
+    "name": "St Mary's Rotherhithe",
+    "lat": 51.50095,
+    "lng": -0.0537,
+    "id": 1528,
+    "note": "The sea captains' church, where the Mayflower's master, Christopher Jones, was buried in 1622."
+   },
+   {
+    "name": "The Mayflower",
+    "lat": 51.501755,
+    "lng": -0.053356,
+    "id": 157,
+    "note": "The riverside pub near where the Mayflower set off for America in 1620. Look out from the jetty at the back."
+   },
+   {
+    "name": "Brunel Museum",
+    "lat": 51.501835,
+    "lng": -0.052221,
+    "id": 72,
+    "note": "Finish at the top of the shaft of Brunel's Thames Tunnel, the first ever dug under a river. To walk under the Thames yourself, try the Greenwich walk's foot tunnel."
+   }
+  ],
+  "further": [
+   {
+    "name": "Sands Films",
+    "id": 1529,
+    "note": "Round the corner from St Mary's: a film studio in an old granary, with a free picture library and cinema club."
+   },
+   {
+    "name": "Legare",
+    "id": 1524,
+    "note": "Back by Tower Bridge on Shad Thames, if you want a proper Italian dinner after."
    }
   ]
  }

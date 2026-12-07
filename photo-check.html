@@ -58,6 +58,8 @@ main{max-width:640px;margin:0 auto;padding:12px 16px 120px;display:flex;flex-dir
 <div class="foot"><div>
   <button id="send">Send my list</button>
   <span id="sent" hidden>Thanks, your list has been sent.</span>
+  <button id="copy" type="button" style="margin-top:8px;height:44px;border-radius:22px;border:2px solid var(--navy);background:#fff;color:var(--navy);font-size:16px;font-weight:700;width:100%">Copy my list for Claude</button>
+  <span id="copied" hidden>Copied. Now paste it into your Claude chat.</span>
 </div></div>
 <script>
 const KEY = 'pc_wrong', KEY_SENT = 'pc_sent';
@@ -112,6 +114,13 @@ document.getElementById('send').onclick = async () => {
     btn.textContent = 'Send my list';
   }
   btn.disabled = false;
+};
+/* lets Matt paste his list straight into a Claude chat, since Claude can't read Netlify form entries */
+document.getElementById('copy').onclick = async () => {
+  const ids = [...wrong].sort((a, b) => a - b);
+  const txt = 'Photo check – wrong photos (' + ids.length + ' of ' + ITEMS.length + '): ' + (ids.map(id => { const x = ITEMS.find(y => y.id === id); return (x ? x.p.name : '?') + ' #' + id; }).join('; ') || 'none');
+  try { await navigator.clipboard.writeText(txt); document.getElementById('copied').hidden = false; }
+  catch { prompt('Copy this and paste it into your Claude chat:', txt); }
 };
 Promise.all([fetch('places.json').then(r => r.json()), fetch('photo-check.json', {cache: 'no-cache'}).then(r => r.json())]).then(([places, pc]) => {
   const byId = Object.fromEntries(places.map(p => [p.id, p]));
