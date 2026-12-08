@@ -859,10 +859,10 @@
   "id": "banksy-west-end",
   "title": "Banksy: West End",
   "tag": "Street art",
-  "meta": "About 1 hour · 3 km · 3 stops",
+  "meta": "About 1½ hours · 4 km · 4 stops",
   "color": "#2E3A46",
   "isNew": true,
-  "intro": "Banksy from Marble Arch to St James's, ending with his newest piece in London. Banksy pieces can vanish overnight. Last checked 12 November 2026. Further afield: the elephants in Chelsea, the pelicans in Walthamstow, the rhino in Charlton and the Royal Family balcony on Stoke Newington Church Street. Check they're still there before you go.",
+  "intro": "Banksy from Marble Arch to Whitehall, ending with his newest piece in London, a tribute to Michael Caine. Banksy pieces can vanish overnight. Last checked 8 December 2026. Further afield: the elephants in Chelsea, the pelicans in Walthamstow, the rhino in Charlton and the Royal Family balcony on Stoke Newington Church Street. Check they're still there before you go.",
   "stops": [
    {
     "name": "Moco Museum, Marble Arch",
@@ -881,7 +881,14 @@
     "name": "Waterloo Place, St James's",
     "lat": 51.5072,
     "lng": -0.1324,
-    "note": "Banksy's flag statue, a suited man striding off his plinth with a flag over his face, which appeared in April 2026 beside Edward VII, Florence Nightingale and the Crimean War Memorial. Westminster Council has spent tens of thousands of pounds protecting it."
+    "note": "Banksy's flag statue, a suited man striding off his plinth with a flag over his face, which appeared in April 2026 beside Edward VII, Florence Nightingale and the Crimean War Memorial. Westminster Council has spent tens of thousands of pounds protecting it. Then head through Admiralty Arch and down Whitehall."
+   },
+   {
+    "name": "Banksy's Michael Caine, Whitehall",
+    "lat": 51.5037,
+    "lng": -0.1258,
+    "id": 1556,
+    "note": "Banksy's tribute to Michael Caine, who died in December 2026: two CCTV cameras on Gwydyr House became his heavy-lidded eyes, with a sprayed-on nose and smile. It's on the left, next to the Banqueting House, where Whitehall Gardens turns off."
    }
   ]
  },
@@ -2552,7 +2559,7 @@
     "lat": 51.50095,
     "lng": -0.0537,
     "id": 1528,
-    "note": "The sea captains' church, where the Mayflower's master, Christopher Jones, was buried in 1622."
+    "note": "The sea captains' church, where the Mayflower's master, Christopher Jones, was buried in 1622. Michael Caine was born in Rotherhithe in 1933."
    },
    {
     "name": "The Mayflower",
