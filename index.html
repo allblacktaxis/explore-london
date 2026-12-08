@@ -480,6 +480,15 @@ const openToday = p => { const t = TXT(p), d = DAYS[new Date().getDay()]; return
 /* Car hire banner: the Congestion Charge and ULEZ in a nutshell (checked 24 Nov 2026 on tfl.gov.uk) */
 /* Luggage storage banner (researched 7–8 Dec 2026: Excess Baggage desks, Stasher, Bounce, LuggageHero, Radical Storage) */
 const LUG_INFO = "Staying in a hotel? Ask them first: most hotels will hold your bags for free after you check out. Staying in an Airbnb or a flat? Ask your host about a late checkout, but expect a no if new guests are arriving. Then you have two choices. The big train stations have staffed left-luggage desks (not lockers – London has hardly any public lockers, so don't go looking): about £10 a bag for up to 3 hours and £15 for up to 24 hours. Best if you're heading to the airport by train anyway: Paddington for Heathrow, Victoria for Gatwick, Liverpool Street for Stansted. Or book a spot near you on an app such as Stasher, Bounce, LuggageHero or Radical Storage: they use local shops, cafés and hotels all over London, usually from about £2 to £5 a bag a day, so there's normally one a few minutes from where you're staying. Prices change, so check when you book.";
+/* Luggage booking apps: hundreds of shops, cafés and hotels across London, booked in their own apps.
+   ref: when Matt joins their (free) partner schemes, put his link here and every booking from the app earns him about 10%. */
+const LUG_APPS = [
+  {name: 'Stasher', url: 'https://stasher.com/', ref: '', sub: 'about 640 spots in London, from about £1.50 a bag a day'},
+  {name: 'Bounce', url: 'https://bounce.com/', ref: '', sub: 'about 580 spots in London, from about £2 a bag a day'}
+];
+function lugApps() {
+  return `<div style="background:#fff;color:var(--ink);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:8px"><b class="disp" style="font-size:15px">${t('Find a shop or café near you')}</b><span style="font-size:13.5px;color:var(--muted);line-height:1.35">${t('These apps use local shops, cafés and hotels all over London, so there’s usually one a few minutes away. Book and pay in their app.')}</span>${LUG_APPS.map(a => `<a class="bigbtn orange" href="${esc(a.ref || a.url)}" target="_blank" rel="noopener" style="height:auto;min-height:46px;padding:6px 14px;flex-direction:column;gap:0"><span>${esc(t('Find one on {app}', {app: a.name}))}</span><span style="font-size:12.5px;font-weight:600">${esc(t(a.sub))}</span></a>`).join('')}</div>`;
+}
 const CC_INFO = "Two daily charges catch out visitors in a hire car. The Congestion Charge is £18 a day to drive in central London (roughly inside Marylebone Road, Euston Road and Pentonville Road down to Elephant & Castle). It applies Monday to Friday 7am–6pm and noon–6pm at weekends and on bank holidays. Pay on the TfL website by midnight the same day, or £21 up to three days later. The ULEZ covers the whole of London, 24 hours a day, at £12.50, but hire cars almost always meet the standard. Cabbie’s tip: pick up at Heathrow, Stratford, Paddington, Marylebone or King’s Cross and you can leave town without entering the zone.";
 const COLL = {
   'Restaurants': {banner: {label: 'Michelin-star restaurants', icon: D('61fe58775991c6dd07eec57a2a06c832'), bg: '#FCDCD3', test: kw(/michelin/)}, cuisine: true, def: D('d26d7ae73cc6f83cede2d3048469a31f'),
@@ -1941,6 +1950,7 @@ function category(k) {
       <div class="row" style="gap:12px">${backBtn('#/')}<span class="ic" style="width:40px;height:40px;border-radius:20px;background:${c.t};display:flex;align-items:center;justify-content:center;flex-shrink:0">${catIcon(k, 26)}</span>
       <div style="display:flex;flex-direction:column"><h1 style="margin:0;font-weight:800;font-size:22px;line-height:1.1">${esc(t(k))}</h1><span style="font-size:14px;color:#C9D3E6">${t('{n} places', {n: list.length})}</span></div></div>
       ${banHTML}
+      ${k === 'Luggage storage' ? lugApps() : ''}
       <div id="info" style="display:none;background:#fff;color:var(--ink);border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.4"></div>
       <div class="cpills">${pills.map((x, i) => `<button class="cpill" data-i="${i}"><span class="ci" style="background:${x.bg}">${x.icon ? `<img src="${x.icon}" alt="">` : '<span class="plaquedot" style="width:18px;height:18px;display:block"></span>'}</span><span>${esc(t(x.label))}</span></button>`).join('')}</div>
     </div>
