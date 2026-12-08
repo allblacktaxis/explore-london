@@ -406,11 +406,12 @@ const CATS = [
   {k:'Shopping', s:'Shopping', c:'#C2457A', t:'#F8DDEE', g:'See', i:'bag'},
   {k:'Spas & Wellness', s:'Spas', c:'#7A6BC2', t:'#E6DBF4', g:'See', i:'leaf'},
   {k:'Games & Activities', s:'Games', c:'#2E8C9A', t:'#CFF0EB', g:'See', i:'dart'},
-  {k:'Car hire', s:'Car hire', c:'#55606E', t:'#E4E7EC', g:'See', i:'car'}
+  {k:'Car hire', s:'Car hire', c:'#55606E', t:'#E4E7EC', g:'See', i:'car'},
+  {k:'Luggage storage', s:'Luggage', c:'#7A5230', t:'#F1E4D3', g:'See', i:'bag'}
 ];
 const IMG = {'Restaurants':'restaurants','Pubs':'pubs','Bars & Nightlife':'bars','Landmarks':'landmarks','Museums & Galleries':'museums','History & Curiosities':'history','Parks & Gardens':'parks','Markets & Food Halls':'markets','Shopping':'shopping','Spas & Wellness':'spas'};
 const CAT = Object.fromEntries(CATS.map(c => [c.k, c]));
-const DICON = {'Theatre & Shows':'img/d/a4b73c15e57c3170abb1bc5f9d0e8363.svg','Sport':'img/d/337270876bb9d500838834e266439ebb.svg','Games & Activities':'img/d/11d63a230318c745cd74adea87118dd6.svg','Car hire':'img/d/car.svg'};
+const DICON = {'Theatre & Shows':'img/d/a4b73c15e57c3170abb1bc5f9d0e8363.svg','Sport':'img/d/337270876bb9d500838834e266439ebb.svg','Games & Activities':'img/d/11d63a230318c745cd74adea87118dd6.svg','Car hire':'img/d/car.svg','Luggage storage':'img/d/bag.svg'};
 const catIcon = (k, size) => DICON[k] ? `<img src="${DICON[k]}" alt="" style="width:${size}px;height:${size}px;object-fit:contain">` : IMG[k] ? `<img src="img/ic-${IMG[k]}.png" alt="" style="width:${size}px;height:${size}px;object-fit:contain">` : k === 'Blue Plaques' ? `<span class="plaquedot" style="width:${Math.round(size*.9)}px;height:${Math.round(size*.9)}px;display:block"></span>` : svg((CAT[k] || CATS[0]).i, size, '#0F1E3D', 1.8);
 const ICONS = {
   menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
@@ -477,6 +478,8 @@ const ROYAL8 = /^(hyde park|kensington gardens|the green park|green park|st\.? j
 const DAYS = ['sunday','monday','tuesday','wednesday','thursday','friday','saturday'];
 const openToday = p => { const t = TXT(p), d = DAYS[new Date().getDay()]; return /daily|every day|seven days|7 days|open all week/.test(t) || t.includes(d) || t.includes(d.slice(0, 3) + ' ') || t.includes(d.slice(0, 3) + '–') || t.includes(d.slice(0, 3) + '-') || ((d === 'saturday' || d === 'sunday') && /weekend/.test(t)); };
 /* Car hire banner: the Congestion Charge and ULEZ in a nutshell (checked 24 Nov 2026 on tfl.gov.uk) */
+/* Luggage storage banner (researched 7–8 Dec 2026: Excess Baggage desks, Stasher, Bounce, LuggageHero, Radical Storage) */
+const LUG_INFO = "Staying in a hotel? Ask them first: most hotels will hold your bags for free after you check out. Staying in an Airbnb or a flat? Ask your host about a late checkout, but expect a no if new guests are arriving. Then you have two choices. The big train stations have staffed left-luggage desks (not lockers – London has hardly any public lockers, so don't go looking): about £10 a bag for up to 3 hours and £15 for up to 24 hours. Best if you're heading to the airport by train anyway: Paddington for Heathrow, Victoria for Gatwick, Liverpool Street for Stansted. Or book a spot near you on an app such as Stasher, Bounce, LuggageHero or Radical Storage: they use local shops, cafés and hotels all over London, usually from about £2 to £5 a bag a day, so there's normally one a few minutes from where you're staying. Prices change, so check when you book.";
 const CC_INFO = "Two daily charges catch out visitors in a hire car. The Congestion Charge is £18 a day to drive in central London (roughly inside Marylebone Road, Euston Road and Pentonville Road down to Elephant & Castle). It applies Monday to Friday 7am–6pm and noon–6pm at weekends and on bank holidays. Pay on the TfL website by midnight the same day, or £21 up to three days later. The ULEZ covers the whole of London, 24 hours a day, at £12.50, but hire cars almost always meet the standard. Cabbie’s tip: pick up at Heathrow, Stratford, Paddington, Marylebone or King’s Cross and you can leave town without entering the zone.";
 const COLL = {
   'Restaurants': {banner: {label: 'Michelin-star restaurants', icon: D('61fe58775991c6dd07eec57a2a06c832'), bg: '#FCDCD3', test: kw(/michelin/)}, cuisine: true, def: D('d26d7ae73cc6f83cede2d3048469a31f'),
@@ -507,6 +510,8 @@ const COLL = {
     pills: [['Hotel spas', '27ec7e2abcee3a721f638d7bca10c32c', '#CFF0EB', p => tagIs(p, 'Luxury hotel spas') || /hotel/.test(TXT(p))], ['Historic baths', 'd74acca3ed3a07a60017eee95d61c7dc', '#FDEBC2', p => tagIs(p, 'Historic baths') || /turkish|victorian/.test(TXT(p))], ['Saunas', '2fd931d11a9c65afd647a115421bab59', '#D3E6F8', kw(/sauna|steam|banya|thermal/)], ['For two', 'f5409f56485722699fd851dc6a42936c', '#F8D3E1', kw(/couple|for two|together/)], ['Swimming', 'f4a32c141b24d3cf5b6d0a40db2b1d6b', '#CFF0EB', kw(/pool|swim/)], ['Day passes', '65b03e7a22f5305da805c49c2f22c353', '#FBE0C8', p => tagIs(p, 'Spa days') || /day pass|spa day/.test(TXT(p))]]},
   'Games & Activities': {banner: {label: 'Rainy day?', sub: 'all indoors', icon: D('b0e9cf614cec29c038568c91862946ae'), bg: '#E6DBF4', test: p => !/outdoor|open-air/.test(TXT(p))}, def: null,
     pills: [['Darts & shuffle', '3773b159d5301af0bbf76627f8184a67', '#FBE0C8', p => tagIs(p, 'Darts & shuffle')], ['Golf', '6082fc283ad50eb0bba3f122cdcac09d', '#D5EBD6', p => tagIs(p, 'Golf')], ['Bowling', '1a211fcf55eee4b012d3c9665889fff3', '#D3E6F8', p => tagIs(p, 'Bowling')], ['Escape rooms', '0b67105a17a6706259914b737ed523ac', '#FDEBC2', p => tagIs(p, 'Escape rooms')], ['Karaoke', 'img/d/mic.svg', '#F8D3E1', p => tagIs(p, 'Karaoke')], ['VR & gaming', 'img/d/vr.svg', '#D3E6F8', p => tagIs(p, 'VR & gaming')], ['Arcades', '0791164ec37aca5385fa5fde1e00b2c6', '#E6DBF4', p => tagIs(p, 'Arcade & karaoke') && (!tagIs(p, 'Karaoke') || /arcade|pinball|claw/.test(TXT(p)))], ['Kids & family', 'ccc6eead6f553c36c86805040c10c01f', '#F8D3E1', p => tagIs(p, 'Kids & family', 'Family fun')]]},
+  'Luggage storage': {banner: {label: 'Hotel or Airbnb? Read this first', sub: 'where to leave your bags', icon: 'img/d/bag.svg', bg: '#FFFFFF', info: LUG_INFO}, def: null,
+    pills: [['By the stations', 'img/d/station.svg', '#D5EBD6', p => !tagIs(p, 'Airport')], ['Airports', 'img/d/plane.svg', '#D3E6F8', p => tagIs(p, 'Airport')]]},
   'Car hire': {banner: {label: 'Driving in London?', sub: 'charges to know', icon: 'img/d/ccharge.svg', bg: '#FFFFFF', info: CC_INFO}, def: null,
     pills: [['Airports', 'img/d/plane.svg', '#D3E6F8', p => tagIs(p, 'Airport')], ['By the stations', 'img/d/station.svg', '#D5EBD6', p => !tagIs(p, 'Airport')], ['Outside the Congestion Charge', 'img/d/ccharge.svg', '#FDEBC2', p => tagIs(p, 'Outside Congestion Charge')],
       ...['Enterprise', 'Hertz', 'Avis', 'Europcar', 'Sixt'].map(f => [f, 'img/d/car.svg', '#E4E7EC', p => p.name.startsWith(f)])]},
@@ -940,6 +945,8 @@ const PIN_ART = {
   'Spas & Wellness': {fill: '#A070D6', art: '<path d="M12 15.6c-2.7 0-5.8-2-6.6-6 3.1.2 5.6 2.3 6.6 6zM12 15.6c2.7 0 5.8-2 6.6-6-3.1.2-5.6 2.3-6.6 6z" fill="#fff"/><path d="M12 4.8c2.3 2.7 2.3 7.2 0 10.8-2.3-3.6-2.3-8.1 0-10.8z" fill="#fff" stroke="#A070D6" stroke-width=".9"/><rect x="6.4" y="17.2" width="11.2" height="1.5" rx=".75" fill="#fff"/>'},
   /* a dartboard */
   'Games & Activities': {fill: '#37474F', art: '<circle cx="12" cy="11.8" r="6.5" fill="#fff"/><circle cx="12" cy="11.8" r="4.3" fill="#37474F"/><circle cx="12" cy="11.8" r="2.3" fill="#fff"/><circle cx="12" cy="11.8" r=".95" fill="#37474F"/>'},
+  /* a suitcase with a handle */
+  'Luggage storage': {fill: '#5D4024', art: '<rect x="6.2" y="8.6" width="11.6" height="8.4" rx="1.6" fill="#fff"/><path d="M9.6 8.6V6.9c0-.6.4-1 1-1h2.8c.6 0 1 .4 1 1v1.7" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M9.4 9.6v6.4M14.6 9.6v6.4" stroke="#5D4024" stroke-width="1.1"/>'},
   /* a hire car, side on */
   'Car hire': {fill: '#263238', art: '<path d="M4.6 15.4v-2.6l1.6-.4 2.3-3.6h6.1l3 3.6 1.8.5v2.5z" fill="#fff"/><path d="M9.1 9.6l-1.7 2.7h4v-2.7zM12.4 9.6v2.7h3.5l-2.2-2.7z" fill="#263238"/><circle cx="8.3" cy="15.6" r="1.9" fill="#fff" stroke="#263238" stroke-width="1"/><circle cx="15.7" cy="15.6" r="1.9" fill="#fff" stroke="#263238" stroke-width="1"/>'}
 };
@@ -1522,6 +1529,12 @@ const STAY_GROUPS = {
   live: [['Food Shops', 'Food shops'], ['Pubs', 'Your locals'], ['Restaurants', 'Eat'], ['Parks & Gardens', 'Parks'], ['Theatre & Shows', 'Cinemas & shows'], ['Markets & Food Halls', 'Markets'], ['Bars & Nightlife', 'Bars'], ['Spas & Wellness', 'Spas & pools'], ['Games & Activities', 'Things to do']]
 };
 const nearStay = (k, n = 5, max = 2500) => STAY ? P.filter(p => p.lat != null && p.cats.includes(k) && !p.cats.includes('Blue Plaques')).map(p => [p, dist(STAY.lat, STAY.lng, p.lat, p.lng)]).filter(x => x[1] <= max).sort((a, b) => a[1] - b[1]).slice(0, n) : [];
+/* "Last day?" prompt: shows on Home only on the day a visitor said they're leaving (My stay → Leaving London on) */
+const todayISO = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+function bagCard() {
+  if (!STAY || STAY.who === 'live' || STAY.leave !== todayISO()) return '';
+  return `<a href="#/cat/${encodeURIComponent('Luggage storage')}" style="display:flex;align-items:center;gap:12px;background:#F1E4D3;border-radius:14px;padding:10px 12px;text-decoration:none;color:var(--ink);border-left:5px solid #7A5230"><img src="img/d/bag.svg" alt="" style="width:34px;height:34px;flex-shrink:0"><span style="flex:1;display:flex;flex-direction:column;gap:1px"><b class="disp" style="font-size:16px">${t('Last day? Store your bags')}</b><span style="font-size:13.5px;color:var(--muted)">${t('Where to leave your luggage until your flight or train')}</span></span>${svg('chev', 16)}</a>`;
+}
 function stayCard() {
   if (!STAY) return `<a href="#/stay" style="display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:9px 12px;text-decoration:none;color:var(--ink);box-shadow:0 1px 3px rgba(15,30,61,.1);border-left:5px solid var(--orange)">${svg('home2', 22, '#0F1E3D', 1.9)}<span style="flex:1;font-size:15px;line-height:1.2"><b>${t('Where are you staying?')}</b> <span style="color:var(--muted);font-size:13.5px">${t('See what’s near you')}</span></span>${svg('chev', 16)}</a>`;
   const picks = STAY_GROUPS[STAY.who || 'visit'].map(([k, l]) => { const x = nearStay(k, 1)[0]; return x && [x[0], l, x[1]]; }).filter(Boolean);
@@ -1535,6 +1548,7 @@ function stayScreen(back) {
   app.innerHTML = `<div class="top"><div class="row">${backBtn('#/')}<div style="display:flex;flex-direction:column"><h1 style="margin:0;font-weight:800;font-size:22px">${t('Where are you staying?')}</h1><span style="font-size:14px;color:#C9D3E6">${t('We’ll show what’s close by')}</span></div></div></div>
     <div class="content">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${[['visit', t('I’m visiting'), t('hotel or Airbnb')], ['live', t('I live here'), t('or I’ve just moved')]].map(([v, ti, sub]) => `<button class="who" data-v="${v}" style="display:flex;flex-direction:column;align-items:flex-start;gap:2px;border-radius:14px;padding:10px 12px;border:2px solid #E1E6EE;background:#fff;color:var(--ink);text-align:left"><b style="font-size:15.5px">${ti}</b><span style="font-size:12.5px;color:var(--muted)">${sub}</span></button>`).join('')}</div>
+      <label id="leavebox" style="display:flex;flex-direction:column;gap:6px;background:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 1px 3px rgba(15,30,61,.08)"><b style="font-size:15px">${t('Leaving London on')} <span style="font-weight:400;color:var(--muted);font-size:13.5px">${t('(optional)')}</span></b><input id="leave" type="date" value="${esc(STAY && STAY.leave || '')}" style="height:44px;border-radius:12px;border:1px solid #C9D1DE;padding:0 10px;font-size:16px;background:#fff"><span style="font-size:13px;color:var(--muted)">${t('On the day, we’ll show you where to leave your bags.')}</span></label>
       <div style="background:#fff;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 3px rgba(15,30,61,.08)">
         <label style="display:flex;flex-direction:column;gap:6px"><b style="font-size:15px">${t('Postcode')}</b><input id="pc" placeholder="${esc(t('e.g. WC2N 5DU'))}" autocomplete="postal-code" style="height:46px;border-radius:12px;border:1px solid #C9D1DE;padding:0 12px;font-size:17px;text-transform:uppercase" value="${esc(STAY && STAY.pc || '')}"></label>
         <button class="bigbtn" id="savepc">${t('Show what’s near')}</button>
@@ -1546,13 +1560,15 @@ function stayScreen(back) {
       <p class="note" style="margin:0">${t('This stays on your phone only. We don’t send it anywhere, apart from looking up the postcode with the free postcodes.io service.')}</p>
       ${STAY ? `<button class="ghost" id="clearstay">${t('Forget where I’m staying')}</button>` : ''}
     </div>${tabs('Explore')}`;
-  const paint = () => app.querySelectorAll('.who').forEach(b => { const on = b.dataset.v === who; b.style.borderColor = on ? '#F28C38' : '#E1E6EE'; b.style.background = on ? '#FFF4E8' : '#fff'; });
+  let leave = (STAY && STAY.leave) || '';
+  const paint = () => { app.querySelectorAll('.who').forEach(b => { const on = b.dataset.v === who; b.style.borderColor = on ? '#F28C38' : '#E1E6EE'; b.style.background = on ? '#FFF4E8' : '#fff'; }); const lb = document.getElementById('leavebox'); if (lb) lb.style.display = who === 'live' ? 'none' : 'flex'; };
+  document.getElementById('leave').onchange = e => { leave = e.target.value || ''; if (STAY) { STAY.leave = leave; store.set('el_stay', STAY); } };
   app.querySelectorAll('.who').forEach(b => b.onclick = () => { who = b.dataset.v; paint(); if (STAY) { STAY.who = who; store.set('el_stay', STAY); } });
   paint();
   const msg = x => document.getElementById('stmsg').textContent = t(x);
   const done = (lat, lng, label, pc) => {
     if (!(lat > 51.25 && lat < 51.75 && lng > -0.6 && lng < 0.35)) return msg('That’s outside London. Try a London postcode or pick an area.');
-    STAY = {lat, lng, label, who, pc: pc || ''}; store.set('el_stay', STAY); location.hash = back === 'walks' ? '#/walks' : '#/nearstay';
+    STAY = {lat, lng, label, who, pc: pc || '', leave}; store.set('el_stay', STAY); location.hash = back === 'walks' ? '#/walks' : '#/nearstay';
   };
   document.getElementById('savepc').onclick = async () => {
     const pc = document.getElementById('pc').value.trim().toUpperCase().replace(/\s+/g, ' ');
@@ -1800,7 +1816,7 @@ function home() {
     <div class="content">
       <div id="results" style="display:none;flex-direction:column;gap:6px"></div>
       <div id="homebody" style="display:flex;flex-direction:column;gap:14px">
-        ${a2Strip()}${isOctober() ? hauntedCard() : ''}${langCollCard(LANG)}${stayCard()}
+        ${a2Strip()}${isOctober() ? hauntedCard() : ''}${langCollCard(LANG)}${bagCard()}${stayCard()}
         <div class="hquick"><a class="qbtn" href="#/map">${svg('near', 20, '#F28C38', 2.2)}<span>${t('Near me now')}</span></a><a class="qbtn red" href="#/around">${svg('train', 20, '#fff', 2)}<span>${t('Tube &amp; Trains')}</span></a></div>
         <h2 class="hh">${t('Things to do in London')}</h2>
         <div class="hgl">${HOME_GROUPS.map(([g, ks], i) => { const c0 = CAT[ks[0]], on = i === homeOpen; return `<div class="hgrp">
@@ -2026,7 +2042,7 @@ async function gettingThere(p) {
 /* photos Matt has checked and rejected (place ids): never show one for these */
 const PHOTO_BLOCK = new Set([298]);
 /* businesses rarely have their own Wikipedia article, so a "near and sounds similar" match is usually a different building */
-const BIZ = ['Restaurants', 'Pubs', 'Bars & Nightlife', 'Food Shops', 'Shopping', 'Games & Activities', 'Spas & Wellness', 'Markets & Food Halls', 'Theatre & Shows', 'Sport', 'Car hire'];
+const BIZ = ['Restaurants', 'Pubs', 'Bars & Nightlife', 'Food Shops', 'Shopping', 'Games & Activities', 'Spas & Wellness', 'Markets & Food Halls', 'Theatre & Shows', 'Sport', 'Car hire', 'Luggage storage'];
 /* "Wrong photo?" also tells us, quietly (Netlify form "photocheck"), so every report reaches the team */
 function reportBadPhoto(p, ph) {
   try {
