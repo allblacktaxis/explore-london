@@ -1679,7 +1679,7 @@ function langCollScreen(l) {
 }
 
 /* ---------- London's oldest (Home collection): every place tagged "London's oldest", with its claim ---------- */
-const oldestList = () => P.filter(p => tagIs(p, 'London\'s oldest')).sort((a, b) => (a.since || yearOf(a) || 9999) - (b.since || yearOf(b) || 9999));
+const oldestList = () => byAZ(P.filter(p => tagIs(p, 'London\'s oldest')));   /* A to Z (Matt, 13 Dec); each row still shows its date */
 function oldestScreen() {
   setTitle(t('London’s oldest'));
   app.innerHTML = `<div class="top"><div class="row">${backBtn('#/')}<div style="display:flex;flex-direction:column"><h1 style="margin:0;font-weight:800;font-size:22px">${t('London’s oldest')}</h1><span style="font-size:14px;color:#C9D3E6">${t('The oldest of everything, in one place')}</span></div></div></div>
@@ -1965,7 +1965,7 @@ function category(k) {
   const draw = () => {
     const pl = st.pill != null ? pills[st.pill] : null;
     let L = list.filter(p => (!st.area || p.area === st.area) && (!st.cuisine || (p.cuisine || '').includes(st.cuisine)) && (!st.price || p.price === st.price) && (!pl || pl.test(p)) && (!st.banner || (bset && bset.has(p.id))));
-    if (st.sort === 'old' || (st.banner && b && b.test === 'oldest10')) L = L.slice().sort((a, b) => (yearOf(a) || 9999) - (yearOf(b) || 9999));
+    if (st.sort === 'old') L = L.slice().sort((a, b) => (yearOf(a) || 9999) - (yearOf(b) || 9999));
     else if (st.sort === 'stay' && STAY) L = L.slice().sort((a, b) => (a.lat == null) - (b.lat == null) || dist(STAY.lat, STAY.lng, a.lat ?? 0, a.lng ?? 0) - dist(STAY.lat, STAY.lng, b.lat ?? 0, b.lng ?? 0));
     else if (st.sort === 'near') L = L.slice().sort((a, b) => (a.lat == null) - (b.lat == null) || dist(...here().slice(0,2), a.lat ?? 0, a.lng ?? 0) - dist(...here().slice(0,2), b.lat ?? 0, b.lng ?? 0));
     else L = byAZ(L);

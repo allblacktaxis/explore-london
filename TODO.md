@@ -69,6 +69,7 @@ Tick items off (`- [x]`) when they're done, and add anything new Matt asks for.
 - [ ] Making money
 
 ## Done
+- [x] London's oldest A to Z (13 Dec, Matt: everything alphabetical): the London's oldest page and the "London's oldest pubs" list on Pubs now A to Z, each row still showing its date; "Oldest first" stays as a sort people can pick themselves. CLAUDE.md rule updated
 - [x] Curious London page now A to Z (13 Dec, Matt spotted it was shuffled daily). Only the Home "Did you know?" card still changes each day. Checked every other list in the app: all category lists, language collections, day plans, day trips are A to Z; walks are A to Z within each section (Christmas lights walk on top while it's showing); Haunted London lists its walks, then its places, each A to Z
 - [x] The Big Ben phone boxes (13 Dec, Matt's idea): new place #1557 (K2s on Parliament Street by the Whitehall corner, K6 pair on Great George Street; tag "Photo spot"; pin approximate) and a stop on the Whitehall Statues walk after the Cenotaph (now 13 stops); all in 5 languages
 - [x] Banksy's Michael Caine (8 Dec, put live on its own because it may be removed): new place #1556 (Gwydyr House, Whitehall; Banksy confirmed it 7 Dec); 4th stop on the Banksy: West End walk (now Marble Arch to Whitehall, about 1½ hours, last checked 8 Dec); Bermondsey & Rotherhithe walk notes Caine was born in Rotherhithe; all in 5 languages. Also idea for the first Instagram/Facebook post
