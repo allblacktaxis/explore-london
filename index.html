@@ -1644,10 +1644,12 @@ function neverList() {
   for (let i = L.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [L[i], L[j]] = [L[j], L[i]]; }
   return L;
 }
+/* the Curious London page itself is A to Z; only the Home "Did you know?" card changes daily */
+const neverAZ = () => { const L = neverAll(), k = x => azKey(x[0].name); return L.sort((a, b) => AZ_COLL ? AZ_COLL.compare(k(a), k(b)) : k(a).localeCompare(k(b))); };
 function never() {
   setTitle(t('Curious London'));
   app.innerHTML = `<div class="top"><div class="row">${backBtn('#/')}<div style="display:flex;flex-direction:column"><h1 style="margin:0;font-weight:800;font-size:22px">${t('Curious London')}</h1><span style="font-size:14px;color:#C9D3E6">${t('Odd, hidden and surprising – picked by cabbies. New picks on Home every day.')}</span></div></div></div>
-    <div class="content"><div style="display:flex;flex-direction:column;gap:6px">${neverList().map(([p, hook]) => row(p, undefined, t(hook))).join('')}</div></div>${tabs('Explore')}`;
+    <div class="content"><div style="display:flex;flex-direction:column;gap:6px">${neverAZ().map(([p, hook]) => row(p, undefined, t(hook))).join('')}</div></div>${tabs('Explore')}`;
 }
 
 /* ---------- language collections: French, Spanish, German, Italian and Chinese London (places tagged e.g. "French London").
