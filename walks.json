@@ -498,7 +498,7 @@
   "id": "whitehall-statues",
   "title": "Whitehall Statues",
   "tag": "Statues & monuments",
-  "meta": "About 1½ hours · 12 stops",
+  "meta": "About 1½ hours · 13 stops",
   "color": "#0F1E3D",
   "intro": "From Nelson down Whitehall, round the riverside memorials behind it and into Parliament Square: kings, generals, airmen and the women of the war, and the stories behind them. And a few minutes' walk from Trafalgar Square, in Waterloo Place, stands Banksy's 2026 flag statue.",
   "stops": [
@@ -561,6 +561,13 @@
     "lat": 51.50268,
     "lng": -0.12612,
     "note": "Lutyens' memorial to 'The Glorious Dead', made in stone in 1920. It looks straight, but its sides lean very slightly – if you carried the lines on up they would meet about 300 metres in the sky. Downing Street's gates are just opposite."
+   },
+   {
+    "name": "The Big Ben phone boxes",
+    "lat": 51.5014,
+    "lng": -0.1264,
+    "id": 1557,
+    "note": "London's most photographed phone boxes, with Big Ben behind. The old K2 boxes are right here on Parliament Street, and another pair is round the corner on Great George Street. Expect a queue for the photo."
    },
    {
     "name": "Parliament Square statues",
