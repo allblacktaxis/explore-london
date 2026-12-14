@@ -2595,5 +2595,89 @@
     "note": "Back by Tower Bridge on Shad Thames, if you want a proper Italian dinner after."
    }
   ]
+ },
+ {
+  "id": "camden-music",
+  "title": "Camden Music Walk",
+  "tag": "Music",
+  "meta": "About 1½ hours · 2 km · 9 stops",
+  "color": "#4A2C5E",
+  "isNew": true,
+  "intro": "From the old Camden Palace to the Roundhouse: the pub where Coldplay played their first gig, Madness's home stage, Amy Winehouse's local and her statue, and the Victorian engine shed where Hendrix and Pink Floyd played. Go in the late afternoon and finish with a gig.",
+  "stops": [
+   {
+    "name": "KOKO",
+    "lat": 51.5348,
+    "lng": -0.1384,
+    "id": 451,
+    "note": "Start at the old Camden Palace, a grand theatre where Madonna played her first UK gig in 1983. Then head up Bayham Street, just east of Camden High Street."
+   },
+   {
+    "name": "The Laurel Tree",
+    "lat": 51.5388,
+    "lng": -0.1408,
+    "id": 1558,
+    "note": "Coldplay's first ever gig, as Starfish, was upstairs here in January 1998, to about 100 people."
+   },
+   {
+    "name": "Jazz Cafe",
+    "lat": 51.538533,
+    "lng": -0.143363,
+    "id": 112,
+    "note": "One of the world's great live music venues, on Parkway. Check what's on tonight."
+   },
+   {
+    "name": "The Dublin Castle",
+    "lat": 51.53742,
+    "lng": -0.14572,
+    "id": 82,
+    "note": "Madness made their name here, Coldplay played their first gig under that name here in February 1998, and Amy Winehouse was a regular."
+   },
+   {
+    "name": "The Music Walk of Fame Camden",
+    "lat": 51.5395,
+    "lng": -0.1426,
+    "id": 84,
+    "note": "Back on Camden High Street, look down: plaques for music legends are set into the pavement."
+   },
+   {
+    "name": "Electric Ballroom",
+    "lat": 51.53975,
+    "lng": -0.14301,
+    "id": 1260,
+    "note": "An Irish dance hall from 1938 that became a home for punk and indie bands. Still putting on gigs."
+   },
+   {
+    "name": "The Hawley Arms",
+    "lat": 51.5421,
+    "lng": -0.14507,
+    "id": 1257,
+    "note": "Amy Winehouse's local, by Camden Lock, rebuilt after the 2008 market fire."
+   },
+   {
+    "name": "Amy Winehouse statue",
+    "lat": 51.5418,
+    "lng": -0.1468,
+    "id": 460,
+    "note": "Her life-size bronze statue, in the Stables Market."
+   },
+   {
+    "name": "The Roundhouse",
+    "lat": 51.5434,
+    "lng": -0.152,
+    "id": 450,
+    "note": "Finish at the Victorian engine shed where Jimi Hendrix, the Doors and Pink Floyd played in the 1960s. Still one of London's best places to see a gig."
+   }
+  ],
+  "related": [
+   "music-trail"
+  ],
+  "further": [
+   {
+    "name": "O2 Forum Kentish Town",
+    "id": 954,
+    "note": "A short bus ride north: a 1930s cinema turned into one of London's best-loved gig venues."
+   }
+  ]
  }
 ]

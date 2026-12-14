@@ -3,8 +3,6 @@
 Tick items off (`- [x]`) when they're done, and add anything new Matt asks for.
 
 ## Time-sensitive
-- [ ] NEXT BATCH – Coldplay's first gig (Matt, 14 Dec): new place The Laurel Tree, 113 Bayham Street, Camden – Coldplay's first ever gig, as "Starfish", upstairs here in January 1998 to about 100 people. Pub closed 1999; London's first BrewDog from 2011; reported to be reopening under its old name (check it's open, and the date, before adding; History & Curiosities, tag Music, Pubs once it reopens). Also add to The Dublin Castle (#82): first gig under the name Coldplay, 22 Feb 1998. Sources: secretldn.com/the-laurel-tree-pub-reopening/, Daily Telegraph 11 Jan 2018
-- [ ] To discuss – Camden music walk (Claude's idea, 14 Dec): Laurel Tree, Dublin Castle, Electric Ballroom, Roundhouse, Amy Winehouse statue and more
 - [ ] NEXT BATCH (agreed 13 Dec, held for later): re-check Christmas/NYE prices (below), fix round 7 approximate pins, split the remaining chains by branch
 - [ ] Banksy's Michael Caine (Whitehall, added 8 Dec): check it's still there every week or so; if it's scrubbed off, remove place #1556 and the 4th stop on the Banksy: West End walk. Pin is approximate (Gwydyr House, next to the Banqueting House)
 - [ ] Re-check Christmas Day prices nearer the day: Le Pont de la Tour (no price yet), Gaucho (£125 not confirmed), The Alexandra (free lunch not yet announced for 2026), Claridge's / Kerridge's / Holly Bush / Red Lion & Sun / Mad Hatter / Prince Albert / Hand & Flower (price on booking)
@@ -71,6 +69,7 @@ Tick items off (`- [x]`) when they're done, and add anything new Matt asks for.
 - [ ] Making money
 
 ## Done
+- [x] Coldplay's first gig and Camden Music Walk (14 Dec, Matt's idea + Claude's): new place #1558 The Laurel Tree, 113 Bayham Street (Coldplay's first gig as Starfish, Jan 1998; now BrewDog, due to reopen under its old name – pin approximate; add 'Pubs' and check details once it reopens). The Dublin Castle (#82) story: first gig as Coldplay, 22 Feb 1998. New walk 'camden-music' (Music, 9 stops: KOKO, Laurel Tree, Jazz Cafe, Dublin Castle, Music Walk of Fame, Electric Ballroom, Hawley Arms, Amy Winehouse statue, Roundhouse; further: O2 Forum Kentish Town), listed with the themed walks. All in 5 languages
 - [x] London's oldest A to Z (13 Dec, Matt: everything alphabetical): the London's oldest page and the "London's oldest pubs" list on Pubs now A to Z, each row still showing its date; "Oldest first" stays as a sort people can pick themselves. CLAUDE.md rule updated
 - [x] Curious London page now A to Z (13 Dec, Matt spotted it was shuffled daily). Only the Home "Did you know?" card still changes each day. Checked every other list in the app: all category lists, language collections, day plans, day trips are A to Z; walks are A to Z within each section (Christmas lights walk on top while it's showing); Haunted London lists its walks, then its places, each A to Z
 - [x] The Big Ben phone boxes (13 Dec, Matt's idea): new place #1557 (K2s on Parliament Street by the Whitehall corner, K6 pair on Great George Street; tag "Photo spot"; pin approximate) and a stop on the Whitehall Statues walk after the Cenotaph (now 13 stops); all in 5 languages
