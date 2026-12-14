@@ -3,6 +3,8 @@
 Tick items off (`- [x]`) when they're done, and add anything new Matt asks for.
 
 ## Time-sensitive
+- [ ] NEXT BATCH – Coldplay's first gig (Matt, 14 Dec): new place The Laurel Tree, 113 Bayham Street, Camden – Coldplay's first ever gig, as "Starfish", upstairs here in January 1998 to about 100 people. Pub closed 1999; London's first BrewDog from 2011; reported to be reopening under its old name (check it's open, and the date, before adding; History & Curiosities, tag Music, Pubs once it reopens). Also add to The Dublin Castle (#82): first gig under the name Coldplay, 22 Feb 1998. Sources: secretldn.com/the-laurel-tree-pub-reopening/, Daily Telegraph 11 Jan 2018
+- [ ] To discuss – Camden music walk (Claude's idea, 14 Dec): Laurel Tree, Dublin Castle, Electric Ballroom, Roundhouse, Amy Winehouse statue and more
 - [ ] NEXT BATCH (agreed 13 Dec, held for later): re-check Christmas/NYE prices (below), fix round 7 approximate pins, split the remaining chains by branch
 - [ ] Banksy's Michael Caine (Whitehall, added 8 Dec): check it's still there every week or so; if it's scrubbed off, remove place #1556 and the 4th stop on the Banksy: West End walk. Pin is approximate (Gwydyr House, next to the Banqueting House)
 - [ ] Re-check Christmas Day prices nearer the day: Le Pont de la Tour (no price yet), Gaucho (£125 not confirmed), The Alexandra (free lunch not yet announced for 2026), Claridge's / Kerridge's / Holly Bush / Red Lion & Sun / Mad Hatter / Prince Albert / Hand & Flower (price on booking)
