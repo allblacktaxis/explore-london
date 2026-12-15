@@ -3,6 +3,7 @@
 Tick items off (`- [x]`) when they're done, and add anything new Matt asks for.
 
 ## Time-sensitive
+- [ ] NEXT BATCH – Space Invaders / FlashInvaders (Matt, 15 Dec): add a Curious London entry 'Space Invaders: look up!' – the French street artist Invader's pixel tile mosaics (since 1998), hundreds in London; the free FlashInvaders app lets you photograph ('flash') them for points and a high-score table (apps.apple.com/gb/app/flashinvaders/id895180919, space-invaders.com/flashinvaders). Where known, add 'look up for a Space Invader' tips on the Shoreditch, Soho and Banksy walks. Also an Instagram 'Did you know?' post idea
 - [ ] NEXT BATCH – Salt Whisky Bar & Dining Room (Matt, 15 Dec): 82 Seymour Street, W2 2JB, corner of Edgware Road by Marble Arch. Whisky bar with about 200 whiskies, Indian food, shisha patio. Story: the pub here was originally the Tyburn, then the Hanging Tree, a nod to the Tyburn gallows nearby (CAMRA). Bars & Nightlife; tags Whisky? check. Sources: timeout.com, londonist.com best whisky bars, camra.org.uk/pubs/129572
 - [ ] NEXT BATCH (agreed 13 Dec, held for later): re-check Christmas/NYE prices (below), fix round 7 approximate pins, split the remaining chains by branch
 - [ ] Banksy's Michael Caine (Whitehall, added 8 Dec): check it's still there every week or so; if it's scrubbed off, remove place #1556 and the 4th stop on the Banksy: West End walk. Pin is approximate (Gwydyr House, next to the Banqueting House)
