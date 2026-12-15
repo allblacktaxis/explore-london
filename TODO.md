@@ -3,6 +3,7 @@
 Tick items off (`- [x]`) when they're done, and add anything new Matt asks for.
 
 ## Time-sensitive
+- [ ] NEXT BATCH – Salt Whisky Bar & Dining Room (Matt, 15 Dec): 82 Seymour Street, W2 2JB, corner of Edgware Road by Marble Arch. Whisky bar with about 200 whiskies, Indian food, shisha patio. Story: the pub here was originally the Tyburn, then the Hanging Tree, a nod to the Tyburn gallows nearby (CAMRA). Bars & Nightlife; tags Whisky? check. Sources: timeout.com, londonist.com best whisky bars, camra.org.uk/pubs/129572
 - [ ] NEXT BATCH (agreed 13 Dec, held for later): re-check Christmas/NYE prices (below), fix round 7 approximate pins, split the remaining chains by branch
 - [ ] Banksy's Michael Caine (Whitehall, added 8 Dec): check it's still there every week or so; if it's scrubbed off, remove place #1556 and the 4th stop on the Banksy: West End walk. Pin is approximate (Gwydyr House, next to the Banqueting House)
 - [ ] Re-check Christmas Day prices nearer the day: Le Pont de la Tour (no price yet), Gaucho (£125 not confirmed), The Alexandra (free lunch not yet announced for 2026), Claridge's / Kerridge's / Holly Bush / Red Lion & Sun / Mad Hatter / Prince Albert / Hand & Flower (price on booking)
