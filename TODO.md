@@ -42,6 +42,8 @@ Tick items off (`- [x]`) when they're done, and add anything new Matt asks for.
 - [ ] Batch 24 Nov – still to confirm: The Bull is in Charlbury, Oxfordshire (added under Beyond London – keep or remove?); "Virtual Arena" at Battersea doesn't exist (checked again 29 Nov: the name is only a news column title), DNA VR Battersea is in instead; Veeraswamy lease case in court (Nov 2026) – re-check it's still open; car hire opening hours came from search results, not the firms' own pages – spot-check (Enterprise Paddington and Europcar Heathrow hours unknown); "Arcades" pill still includes bingo/board-game bars (Hijingo, Dabbers, Draughts, Fairgame) – rename to "Arcades & games"?
 
 ## To discuss
+- [ ] Reviews of the app (Matt, 20 Dec – a suggestion someone made): let people rate the app (stars + comment) inside it, e.g. a Netlify form like 'suggest'; later an App Store rating prompt in the store builds
+- [ ] Space Invaders: shortlist of 12 spots on our walks is in the review doc for Matt to check when passing; add confirmed ones as 'look up!' tips on the walks
 - [ ] "Photo spots" collection (Claude's idea, 11 Dec): places for the classic London photo – Big Ben phone boxes (done, tagged "Photo spot"), Notting Hill painted houses, Leadenhall Market, Primrose Hill view and more
 - [ ] Instagram / Facebook pages (8 Dec): ideas doc https://claude.ai/artifact/ANXjLcMp4AmfJJBq72zHkB – Matt to answer the decisions at the bottom, then set up the pages; first post idea: Banksy's Michael Caine
 - [ ] Stasher / Bounce partner links: Matt to sign up and send links → put in LUG_APPS ref in index.html
