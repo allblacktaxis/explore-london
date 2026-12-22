@@ -259,6 +259,7 @@ html[lang|=zh] h1,html[lang|=zh] h2,html[lang|=zh] h3,html[lang|=zh] .disp{font-
 <body>
 <!-- "Suggest a place": this hidden copy lets Netlify find the form; the real one is drawn by suggest() -->
 <form name="suggest" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="type"><input name="place"><input name="where"><input name="good_for"><textarea name="comment"></textarea><input name="first_name"><input name="ok_to_quote"><input name="from_page"></form>
+<form name="rate" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="stars"><textarea name="comment"></textarea><input name="first_name"><input name="ok_to_quote"><input name="language"><input name="device"></form>
 <!-- photo check: the check sheet (photo-check.html) and the "Wrong photo?" link both send to this Netlify form -->
 <form name="photocheck" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="source"><input name="wrong_ids"><input name="wrong_names"><input name="total_checked"><input name="place"><input name="from_page"></form>
 <div id="launch" aria-hidden="true"><picture>
@@ -1827,6 +1828,7 @@ function home() {
     <div class="content">
       <div id="results" style="display:none;flex-direction:column;gap:6px"></div>
       <div id="homebody" style="display:flex;flex-direction:column;gap:14px">
+        <a id="wx" hidden style="display:flex;align-items:center;gap:12px;background:#E6F2FF;border-radius:14px;padding:8px 12px;color:var(--ink);text-decoration:none"></a>
         ${a2Strip()}${isOctober() ? hauntedCard() : ''}${langCollCard(LANG)}${bagCard()}${stayCard()}
         <div class="hquick"><a class="qbtn" href="#/map">${svg('near', 20, '#F28C38', 2.2)}<span>${t('Near me now')}</span></a><a class="qbtn red" href="#/around">${svg('train', 20, '#fff', 2)}<span>${t('Tube &amp; Trains')}</span></a></div>
         <h2 class="hh">${t('Things to do in London')}</h2>
@@ -1847,10 +1849,11 @@ function home() {
         <div class="hscroll">${walkCards}</div>
         ${(() => { const L = neverList(); const x = L[8] || L[0]; if (!x) return ''; const [q, hook] = x; return `<a href="#/place/${q.id}" style="display:flex;align-items:center;gap:12px;background:#E6F2FF;border-radius:16px;padding:10px 12px;color:var(--ink);text-decoration:none">${thumb(q, 40)}<span style="display:flex;flex-direction:column;gap:1px;flex-grow:1;min-width:0"><span style="font-size:12px;font-weight:700;color:#2E6FD8;text-transform:uppercase;letter-spacing:.5px">${t('Did you know?')}</span><span style="font-size:15px;font-weight:600;line-height:1.25">${esc(t(hook))}</span><span style="font-size:13px;color:#2E6FD8;font-weight:700">${esc(q.name.replace(/, Fortnum & Mason$/, ''))}</span></span>${svg('chev', 18)}</a>`; })()}
         ${suggestLink()}
+        ${rateLink()}
         <p class="note" style="margin:0">${t('{n} places, picked by London cabbies.', {n: P.length})}</p>
       </div>
     </div>${tabs('Explore')}`;
-  a2Wire(); wireMyths(app);
+  a2Wire(); wireMyths(app); wxFill();
   /* the 4 groups: one open at a time, tap again to close */
   app.querySelectorAll('.hgb').forEach(b => b.onclick = () => {
     const i = +b.dataset.hg; homeOpen = homeOpen === i ? -1 : i;
@@ -2607,6 +2610,89 @@ function transfers(toId) {
   paint();
 }
 
+/* ---------- London weather (Open-Meteo: free, no key, no cookies): a strip on Home and a page of ideas for the weather ---------- */
+const WX_URL = 'https://api.open-meteo.com/v1/forecast?latitude=51.5072&longitude=-0.1276&current=temperature_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FLondon&forecast_days=3';
+let WX = null;
+function wxLoad() {
+  try { const c = JSON.parse(localStorage.getItem('el_wx') || 'null'); if (c && Date.now() - c.at < 30 * 60e3) return Promise.resolve(WX = c.d); } catch {}
+  return fetch(WX_URL).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(d => { if (!d || !d.current || !d.daily) throw 0; WX = d; try { localStorage.setItem('el_wx', JSON.stringify({at: Date.now(), d})); } catch {} return d; });
+}
+const WX_KIND = (c, day = 1) => c === 0 ? (day ? ['☀️', 'Sunny'] : ['🌙', 'Clear']) : c <= 2 ? (day ? ['⛅', 'Sunny spells'] : ['☁️', 'Some cloud']) : c === 3 ? ['☁️', 'Cloudy'] : c <= 48 ? ['🌫️', 'Foggy'] : c <= 57 ? ['🌦️', 'Drizzle'] : c <= 67 ? ['🌧️', 'Rain'] : c <= 77 ? ['❄️', 'Snow'] : c <= 82 ? ['🌦️', 'Showers'] : c <= 86 ? ['🌨️', 'Snow showers'] : ['⛈️', 'Thunderstorms'];
+/* today is "wet" if it's raining now or rain is likely later */
+const wxWet = d => d.current.weather_code >= 51 || (d.daily.precipitation_probability_max[0] || 0) >= 60;
+const deg = n => Math.round(n) + '°';
+function wxFill() {
+  const el = document.getElementById('wx'); if (!el) return;
+  wxLoad().then(d => {
+    if (!document.body.contains(el)) return;
+    const c = d.current, dl = d.daily, [ic, word] = WX_KIND(c.weather_code, c.is_day), wet = wxWet(d), warm = dl.temperature_2m_max[0] >= 18;
+    const tip = wet ? (c.weather_code >= 51 ? t('Raining? Indoor ideas') : t('Rain later? Indoor ideas')) : warm ? t('Sunny day ideas') : t('Dry today: ideas outdoors');
+    el.href = '#/weather/' + (wet ? 'rain' : 'dry');
+    el.innerHTML = `<span style="font-size:30px;line-height:1;flex-shrink:0" aria-hidden="true">${ic}</span><span style="display:flex;flex-direction:column;gap:1px;flex:1;min-width:0"><b style="font-size:15px">${t('London now')} ${deg(c.temperature_2m)} · ${esc(t(word))}</b><span style="font-size:13px;color:var(--muted)">${t('High {h} · Low {l} · Rain {r}%', {h: deg(dl.temperature_2m_max[0]), l: deg(dl.temperature_2m_min[0]), r: dl.precipitation_probability_max[0] || 0})}</span><span style="font-size:13px;font-weight:700;color:#2E6FD8">${esc(tip)}</span></span>${svg('chev', 16)}`;
+    el.hidden = false;
+  }).catch(() => {});
+}
+function weatherScreen(k) {
+  setTitle(t('London weather'));
+  if (!WX) { app.innerHTML = `<div class="top"><div class="row">${backBtn('#/')}<h1 style="margin:0;font-weight:800;font-size:22px">${t('London weather')}</h1></div></div><div class="content"><p class="note">${t('Loading…')}</p></div>${tabs('Explore')}`; wxLoad().then(() => weatherScreen(k)).catch(() => { const n = app.querySelector('.content .note'); if (n) n.textContent = t('Sorry, the weather didn’t load. Please check your connection.'); }); return; }
+  const d = WX, dl = d.daily;
+  let mode = k === 'rain' || k === 'dry' ? k : wxWet(d) ? 'rain' : 'dry';
+  const days = dl.time.slice(0, 3).map((iso, i) => { const [ic, word] = WX_KIND(dl.weather_code[i]); const name = i === 0 ? t('Today') : i === 1 ? t('Tomorrow') : new Date(iso + 'T12:00').toLocaleDateString(LOCALE(), {weekday: 'long'}); return `<div style="flex:1;min-width:0;background:#fff;border-radius:14px;padding:10px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;box-shadow:0 1px 3px rgba(15,30,61,.08)"><span style="font-size:13px;font-weight:700;color:var(--muted)">${esc(name)}</span><span style="font-size:28px;line-height:1.1" aria-hidden="true">${ic}</span><span style="font-size:13px;font-weight:600">${esc(t(word))}</span><span style="font-size:14px"><b>${deg(dl.temperature_2m_max[i])}</b> <span style="color:var(--muted)">${deg(dl.temperature_2m_min[i])}</span></span><span style="font-size:12.5px;color:#2E6FD8;font-weight:600">${t('Rain {r}%', {r: dl.precipitation_probability_max[i] || 0})}</span></div>`; }).join('');
+  const inCats = (p, ...cs) => p.cats.some(c => cs.includes(c));
+  const sec = (title, L) => !L.length ? '' : `<div class="sec"><h2>${esc(title)}</h2></div><div style="display:flex;flex-direction:column;gap:6px">${byAZ(L).map(p => row(p)).join('')}</div>`;
+  const draw = () => {
+    app.querySelectorAll('.chip[data-m]').forEach(b => { b.classList.toggle('on', b.dataset.m === mode); b.setAttribute('aria-pressed', b.dataset.m === mode); });
+    document.getElementById('wxideas').innerHTML = mode === 'rain'
+      ? sec(t('Indoor ideas for a rainy day'), P.filter(p => tagIs(p, 'Rainy day')))
+      : `<a class="bigbtn" href="#/walks">${svg('walk', 20, '#fff', 2)} ${t('Walks &amp; Guides')}</a>` + sec(t('Beer gardens'), P.filter(p => inCats(p, 'Pubs', 'Bars & Nightlife', 'Restaurants') && (tagIs(p, 'Beer garden') || /beer garden/.test(TXT(p))))) + sec(t('Rooftops and views'), P.filter(p => tagIs(p, 'Rooftop', 'Best views'))) + `<a class="bigbtn" href="#/cat/${encodeURIComponent('Parks & Gardens')}">${t('Parks')}</a>`;
+  };
+  app.innerHTML = `<div class="top"><div class="row">${backBtn('#/')}<div style="display:flex;flex-direction:column"><h1 style="margin:0;font-weight:800;font-size:22px">${t('London weather')}</h1><span style="font-size:14px;color:#C9D3E6">${t('Ideas to suit the weather')}</span></div></div></div>
+    <div class="content"><div style="display:flex;gap:8px">${days}</div>
+      <div class="chips" role="group" style="display:flex;gap:6px">${[['rain', t('If it rains')], ['dry', t('If it’s dry')]].map(([v, l]) => `<button type="button" class="chip" data-m="${v}">${l}</button>`).join('')}</div>
+      <div id="wxideas" style="display:flex;flex-direction:column;gap:10px"></div>
+      <p class="note" style="margin:0">${t('Forecast from Open-Meteo.com.')}</p></div>${tabs('Explore')}`;
+  app.querySelectorAll('.chip[data-m]').forEach(b => b.onclick = () => { mode = b.dataset.m; draw(); });
+  draw();
+}
+
+/* ---------- rate the app: stars and a comment, sent to Netlify Forms like "suggest" ---------- */
+function rateLink() {
+  if (store.get('el_rated', 0)) return '';
+  return `<a class="suggestlink" href="#/rate" style="background:#FFF8DC"><span style="font-size:22px;line-height:1;color:#E0A800;width:20px;text-align:center" aria-hidden="true">★</span><span style="display:flex;flex-direction:column;gap:1px"><b class="disp" style="font-size:15.5px">${t('Rate Explore London')}</b><span style="font-size:13px;color:var(--muted)">${t('Tell us what you think of the app')}</span></span></a>`;
+}
+function rateScreen() {
+  setTitle(t('Rate Explore London'));
+  let stars = 0;
+  app.innerHTML = `<div class="top"><div class="row" style="gap:12px">${backBtn('#/')}<h1 style="margin:0;font-weight:800;font-size:22px;line-height:1.1">${t('Rate Explore London')}</h1></div>
+      <p style="margin:0;font-size:14.5px;line-height:1.4;color:#C9D3E6">${t('How are you finding the app? Your stars and comments help us make it better.')}</p></div>
+    <form class="content sg" id="rt" autocomplete="off">
+      <div style="display:flex;flex-direction:column;gap:6px"><b style="font-size:15px">${t('Your rating')}</b>
+        <div id="stars" role="radiogroup" style="display:flex;gap:6px">${[1, 2, 3, 4, 5].map(n => `<button type="button" class="star" data-n="${n}" role="radio" aria-checked="false" aria-label="${esc(t('{n} out of 5', {n}))}" style="width:52px;height:52px;border-radius:14px;border:1px solid var(--line);background:#fff;font-size:30px;line-height:1;color:#D5DAE3;padding:0">★</button>`).join('')}</div></div>
+      <label>${t('What do you like, or what could be better?')} <span style="font-weight:400;color:var(--muted)">${t('(optional)')}</span><textarea name="comment" maxlength="800"></textarea></label>
+      <label>${t('Your first name')} <span style="font-weight:400;color:var(--muted)">${t('(optional)')}</span><input type="text" name="first_name" maxlength="40"></label>
+      <label style="flex-direction:row;align-items:flex-start;gap:10px;font-weight:600;font-size:14.5px"><input type="checkbox" name="ok_to_quote" style="width:22px;height:22px;flex-shrink:0;margin:0"> ${t('Happy for Explore London to quote my comment')}</label>
+      <input type="text" name="bot-field" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+      <button class="bigbtn orange" type="submit" id="rtsend">${t('Send rating')}</button>
+      <p class="note" style="margin:0">${t('Ratings go to the Explore London team. We read every one.')}</p>
+    </form>${tabs('Explore')}`;
+  const btns = [...app.querySelectorAll('.star')];
+  btns.forEach(b => b.onclick = () => { stars = +b.dataset.n; btns.forEach(x => { const on = +x.dataset.n <= stars; x.style.color = on ? '#F5B83D' : '#D5DAE3'; x.style.borderColor = on ? '#F5B83D' : ''; x.setAttribute('aria-checked', +x.dataset.n === stars); }); });
+  const f = document.getElementById('rt');
+  f.onsubmit = async e => {
+    e.preventDefault();
+    if (!stars) return toast('Please tap the stars to give a rating');
+    const fd = new FormData(f);
+    const body = new URLSearchParams({'form-name': 'rate', 'bot-field': fd.get('bot-field') || '', stars: String(stars), comment: fd.get('comment') || '', first_name: fd.get('first_name') || '', ok_to_quote: fd.get('ok_to_quote') ? 'Yes' : 'No', language: LANG, device: NATIVE ? 'Phone app' : 'Website'});
+    const btn = document.getElementById('rtsend'); btn.disabled = true; btn.textContent = t('Sending…');
+    try {
+      const r = await fetch(NATIVE ? SITE_URL : '/', {method: 'POST', mode: NATIVE ? 'no-cors' : 'same-origin', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: body.toString()});
+      if (!NATIVE && !r.ok) throw new Error(r.status);
+      store.set('el_rated', 1); STATS.ev('Rated the app', {stars});
+      app.querySelector('.content').outerHTML = `<div class="content"><div class="story" style="align-items:center;text-align:center;padding:22px 16px;gap:8px"><b class="disp" style="font-size:20px">${t('Thank you!')}</b><span style="font-size:15px;line-height:1.45">${t('Thanks for rating Explore London. We read every comment.')}</span></div><a class="bigbtn" href="#/">${t('Back to exploring')}</a></div>`;
+    } catch (err) { btn.disabled = false; btn.textContent = t('Send rating'); toast('Sorry, that didn’t send. Please check your connection and try again.'); }
+  };
+}
+
 /* ---------- suggest a place: goes to Netlify Forms, which emails it on ---------- */
 function suggestLink(k) {
   return `<a class="suggestlink" href="#/suggest${k ? '/' + encodeURIComponent(k) : ''}">${svg('plus', 20, '#A8551A', 2.2)}<span style="display:flex;flex-direction:column;gap:1px"><b class="disp" style="font-size:15.5px">${t('Share a London favourite')}</b><span style="font-size:13px;color:var(--muted)">${t('A place you love, or an idea for the app')}</span></span></a>`;
@@ -2716,6 +2802,7 @@ function about(b) {
   app.innerHTML = `<div class="top"><div class="row">${backBtn('#/')}<h1 style="margin:0;font-weight:800;font-size:22px">${t('About Explore London')}</h1></div></div>
     <div class="content" style="font-size:15px;line-height:1.5">
       <p style="margin:0">${t('Explore London is a cabbie’s guide to the city, from All Black Taxis. Every place is picked by London cabbies who learned the city doing the Knowledge.')}</p>
+      <a class="ghost" href="#/rate"><span style="color:#E0A800;font-size:18px" aria-hidden="true">★</span> ${t('Rate Explore London')}</a>
       ${A2.want() ? `<button class="ghost" id="a2about">${svg('share', 18)} ${t('How to add this app to your home screen')}</button>` : ''}
       <div class="story"><b class="disp">${t('In this version')}</b><span>${t('{n} places in {c} categories · {w} ready-made walks · Make My Walk · My List · Airport transfers', {n: P.length, c: CATS.length, w: WALKS.length})}</span></div>
       <p style="margin:0">${t('<b>Stations</b> from open TfL data, compiled by Oliver O’Brien (github.com/oobrien/vis). Line colours are TfL’s.')}</p>
@@ -2812,6 +2899,8 @@ function route() {
   if (a === 'about') return about(b);
   if (a === 'otd') return otdScreen(b);
   if (a === 'suggest') return suggest(b);
+  if (a === 'weather') return weatherScreen(b);
+  if (a === 'rate') return rateScreen();
   home();
 }
 addEventListener('hashchange', route);
