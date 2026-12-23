@@ -27,6 +27,7 @@ Tick items off (`- [x]`) when they're done, and add anything new Matt asks for.
 - [ ] Search still only understands English words (the box says so) – making it work in other languages, especially Chinese, is a bigger job; ask Matt if wanted
 
 ## Content
+- [ ] Next batch (Matt, 23 Dec): JWD Hand-Pulled Noodle Bar – two entries, one per branch: 155 Bishopsgate EC2 (Liverpool Street, next to Eataly) and Unit 2, 40 Bank Street E14 5DA (Canary Wharf). Lanzhou-style beef noodle soup and spicy biang biang noodles; halal food; self-order counter. Check alcohol (sources disagree) and opening hours
 - [ ] Notes-to-self showing in place descriptions (in English and now all 5 languages): Harry Potter flagship store (#541, "check address and opening before publishing" – it opened 4 Nov), SPYSCAPE (#576, "Check location before publishing"), The Umi (#722, "Address to confirm"), and a "(Matt's pick – spelt Caddi.)" note. Check the facts, then remove the notes in English and the translations
 - [ ] Oldest pubs: set a `year` for other old pubs that still have none (e.g. The Anchor Bankside, The Dove, The Gatehouse, The Grenadier, The Gun) – check dates first
 - [x] Photos – replaced by the photo check sheet (29 Nov, see Photos above). The 24 Nov checklist is no longer needed
