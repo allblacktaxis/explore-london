@@ -27,6 +27,8 @@ Tick items off (`- [x]`) when they're done, and add anything new Matt asks for.
 - [ ] Search still only understands English words (the box says so) – making it work in other languages, especially Chinese, is a bigger job; ask Matt if wanted
 
 ## Content
+- [ ] Ready for next batch (saved on GitHub, not live yet): #1597 Avis Prestige Kensington, 18 Petersham Mews SW7 5NR (Matt, 1 Jan; pin approximate); #347 Tower of London story – Rudolf Hess (last state prisoner, May 1941) and the Kray twins (1952) (Matt, 2 Jan)
+- [ ] Working note: saved-but-not-live changes are pushed with [skip netlify] in the commit message, so they're safe on GitHub without using a build
 - [ ] Idea: 15 August 'On this day' – Josef Jakobs, last execution at the Tower (1941); check the 366 facts list
 - [ ] Ask Matt (28 Dec): add The Walmer Castle, Notting Hill (Guy Ritchie & David Beckham) and The Princess Victoria, Shepherd's Bush (The Gentlemen film pub)? Daniel Craig's The Horseshoe, Clerkenwell – add when it reopens in 2027
 - [ ] Notes-to-self showing in place descriptions (in English and now all 5 languages): Harry Potter flagship store (#541, "check address and opening before publishing" – it opened 4 Nov), SPYSCAPE (#576, "Check location before publishing"), The Umi (#722, "Address to confirm"), and a "(Matt's pick – spelt Caddi.)" note. Check the facts, then remove the notes in English and the translations
